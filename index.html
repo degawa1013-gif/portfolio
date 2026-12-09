@@ -1,0 +1,1907 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>作品一覧 | 出川 貴久</title>
+<meta name="description" content="出川 貴久（日産栃木自動車大学校 一級自動車工学科）の作ったもの。自動運転AIチャレンジ、MAGP、3Dプリント自動運転カート、SUPER GT 学生広報ほか。">
+<meta name="theme-color" content="#0134A3">
+<!-- スマホのホーム画面に追加したときのアイコン＝折り鶴（チームロゴを描き直した SVG から 180px で書き出し） -->
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<!-- ファビコン：ミウラ折りの面2枚（紙の裏の青に、白と空色の平行四辺形） -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230134A3'/%3E%3Cpath fill='%23fff' d='M6 6h14l3.9 9.4h-14z'/%3E%3Cpath fill='%23A7D3F2' d='M9.9 16.6h14L20 26H6z'/%3E%3C/svg%3E">
+<!-- フォント：本文・UI は YakuHanJPs（約物半角）＋ Noto Sans JP（300/500/700）。どちらも公開CDN（Google Fonts・jsDelivr）。
+     オフラインでは端末の日本語ゴシック＋プロポーショナル（palt）で組む -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/yakuhanjp@4.1.1/dist/cdn/yakuhanjp_s.css">
+<script>
+/* 動きの設定（文字のパラパラ・折りの動き）と配色を描画前に反映。保存がなければ OS の「視差効果を減らす」に従う
+   文字のパラパラ：fold＝折り紙（紙片が返る）／scramble＝文字化け（英数字）／off */
+(()=>{const d=document.documentElement;let s={},c='white';try{s=JSON.parse(localStorage.getItem('motion2')||'{}');c=localStorage.getItem('scheme')==='blue'?'blue':'white'}catch(e){}
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+d.dataset.motionText=['fold','scramble','off'].includes(s.text)?s.text:(rm?'off':'fold');
+d.dataset.motionFold=['on','off'].includes(s.fold)?s.fold:(rm?'off':'on');d.dataset.scheme=c})();
+</script>
+<style>
+/* ============================================================
+   一枚の紙：このサイトは「表と裏で色がちがう一枚の折り紙」として組んである（決まりは DESIGN.md）。
+   ・紙の表＝白、裏＝チームロゴの鶴の青。青は「折り返して裏が見えている所」と鶴にだけ出る
+   ・区切りは折り目（1px の線・3px のすき間）、強調は折り返し、奥行きは面ごとの明るさの差（影は使わない）
+   ・斜めの線は 22.5° の系列（鶴の基本形の角度）。動きは「折る・開く」だけ
+   ・設定の「配色」＝紙を裏返す（青い表に白い折り返し）
+   なめらかに動かすための決まり：
+   ・斜めの形は「傾けた四角形（skew）」で作る。切り抜き（clip-path）は、動く部品には使わない
+   ・動かすのは transform と opacity だけ。止まっているときは平らに戻す（立体のままにしない）
+   ============================================================ */
+:root{
+  --paper:#FFFFFF;          /* 紙の表 */
+  --paper-2:#F4F6FA;        /* 折り面（明るい側） */
+  --paper-3:#EAEFF6;        /* 折り面（陰の側） */
+  --crease:#DCE2EA;         /* 折り目の線 */
+  --ink:#161616;            /* 本文・見出し（白地で 18.1:1） */
+  --muted:#525252;          /* 年・分類・補足（白地で 7.8:1、陰の面で 6.8:1） */
+  --subtle:#6E6E6E;         /* 控えめな文字（白地で 5.1:1）。陰の面には置かない */
+  --back:#0134A3;           /* 紙の裏＝鶴の青 */
+  --back-2:#012A86;         /* 裏の陰の面 */
+  --back-3:#0A3EB4;         /* 裏の明るい面 */
+  --back-edge:#001741;      /* 紙のふち（ロゴの紺） */
+  --on-back:#FFFFFF;        /* 裏の上の文字（10.4:1） */
+  --on-back-muted:#C9D8EE;  /* 裏の上の補足（7.2:1） */
+  --accent:#0134A3;         /* リンク・フォーカス */
+  --accent-hover:#001741;
+  --tile:#BFD0EE;           /* 文字が開く前の紙片（表の上） */
+  --tile-back:#5C7FCB;      /* 文字が開く前の紙片（裏の上） */
+  --sel:#A7D3F2;--on-sel:#161616;
+  /* 折り鶴（折り返しの上に置くので白。ロゴの紺の部分は空色、くちばしは金） */
+  --crane-a:#FFFFFF;--crane-b:#A7D3F2;--crane-g:#C9A96B;
+  --cp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 102 102'%3E%3Cpath d='M0 0H100V100H0ZM0 0 100 100M100 0 0 100M50 0V100M0 50H100M0 0 100 41.42M0 0 41.42 100M100 0 0 41.42M100 0 58.58 100M100 100 0 58.58M100 100 58.58 0M0 100 100 58.58M0 100 41.42 0' fill='none' stroke='%23DFE5EE' stroke-width='.2'/%3E%3C/svg%3E");  /* 鶴の基本形の展開図（広い画面の右の余白に薄く置く） */
+  --pop-shadow:0 8px 24px rgba(22,22,22,.08);
+  --ease:cubic-bezier(.2,0,0,1);
+  --dur:.36s;
+  --sa:22.5deg;             /* 折り線の角度 */
+  --sk:30px;--rs:22.5deg;   /* 一覧の行：左右の辺の横のずれと傾き（高さ 72px で 30px） */
+  --flap-w:268px;--slant:44px;
+  --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='square'%3E%3Cpath d='M4.5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+  --font:"YakuHanJPs","Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Yu Gothic","YuGothic",Meiryo,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  color-scheme:light;
+}
+/* 紙を裏返した配色：表が青、折り返しが白。鶴はロゴの色（青・紺・金） */
+:root[data-scheme="blue"]{
+  --paper:#0134A3;--paper-2:#0B3EAE;--paper-3:#012C8E;--crease:rgba(255,255,255,.24);
+  --ink:#FFFFFF;--muted:#C9D8EE;--subtle:#A9BFDF;
+  --back:#FFFFFF;--back-2:#E6EDF7;--back-3:#FFFFFF;--back-edge:#A7D3F2;--on-back:#0134A3;--on-back-muted:#3D5A8A;
+  --accent:#A7D3F2;--accent-hover:#FFFFFF;
+  --tile:#5C7FCB;--tile-back:#BFD0EE;
+  --sel:#FFFFFF;--on-sel:#0134A3;
+  --crane-a:#0134A3;--crane-b:#001741;--crane-g:#AC905E;
+  --cp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 102 102'%3E%3Cpath d='M0 0H100V100H0ZM0 0 100 100M100 0 0 100M50 0V100M0 50H100M0 0 100 41.42M0 0 41.42 100M100 0 0 41.42M100 0 58.58 100M100 100 0 58.58M100 100 58.58 0M0 100 100 58.58M0 100 41.42 0' fill='none' stroke='%232F5CC4' stroke-width='.2'/%3E%3C/svg%3E");
+  --pop-shadow:0 8px 24px rgba(0,10,40,.34);
+  color-scheme:dark;
+}
+*,::before,::after{box-sizing:border-box}
+html{scrollbar-gutter:stable;scrollbar-color:var(--subtle) var(--paper)}
+body,h1,h2,h3,p,ul,figure{margin:0}
+body{min-height:100vh;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.9;font-weight:300;letter-spacing:.04em;font-feature-settings:"palt";-webkit-font-smoothing:antialiased}
+::selection{background:var(--sel);color:var(--on-sel)}
+a{color:inherit}
+button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:8px;top:8px;z-index:50;padding:12px 16px;border:1px solid var(--accent);background:var(--paper);color:var(--accent);font-size:14px;font-weight:500;text-decoration:none}
+time,.meta,.label,.tl,.no,.fc-tag{font-variant-numeric:tabular-nums}
+/* 動きを切ったとき（設定・OS）はすべて止める */
+:root[data-motion-fold=off] *,:root[data-motion-fold=off] ::before,:root[data-motion-fold=off] ::after,:root[data-motion-fold=off] ::backdrop{transition:none!important;animation:none!important}
+
+/* ===== 文字のパラパラ（折り紙）：文字を2字ほどのかたまりに分け、紙片（平行四辺形）が縦に返って文字が出る =====
+   .sc-wait＝画面に入るまで待っている文字。.fl＝かたまり（待っている間は紙片）。.go が付くと返る。終わったら元の文字に戻す */
+.sc-wait{opacity:0}
+.fl{display:inline-block;-webkit-text-fill-color:transparent;background:linear-gradient(112.5deg,transparent 12%,var(--tile) 12% 88%,transparent 88%) no-repeat 50% 56%/100% 74%}
+.fl.go{animation:fl-t .32s var(--ease) both,fl-c .32s linear both}
+.fl-fast .fl.go{animation-duration:.24s}
+.flap,.flapface,.cta{--tile:var(--tile-back)}
+@keyframes fl-t{0%{transform:scaleY(1)}46%,54%{transform:scaleY(.04)}100%{transform:none}}
+@keyframes fl-c{0%,49.9%{-webkit-text-fill-color:transparent;background-image:linear-gradient(112.5deg,transparent 12%,var(--tile) 12% 88%,transparent 88%)}50%,100%{-webkit-text-fill-color:currentColor;background-image:none}}
+
+/* ===== 全体の枠：左に「折り返し」（紙の左の端を表へ折った帯＝裏の青）、右に紙の表 ===== */
+.frame{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+.main{flex:1 0 auto;min-width:0;padding:20px 16px 56px;overflow-x:clip}
+/* ホームの幅：写真のシートの高さが画面の 6 割ほどに収まる幅（広い画面でも 1160px まで） */
+.wrap{max-width:min(1160px,max(640px,(100vh - 300px)*1.74))}
+.footer{padding:0 16px 32px;font-size:13px;line-height:20px;letter-spacing:.04em;color:var(--subtle)}
+
+/* ----- 折り返し（裏）：鶴・名前と所属・メニュー ----- */
+.flap{color:var(--on-back)}
+.ident{position:relative}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.crane{display:block;width:100%;height:auto;overflow:visible}
+.crane-link{display:block;color:inherit;text-decoration:none}
+.pc{fill:var(--crane-a)}
+.pc.pb{fill:var(--crane-b)}
+.pc.pg{fill:var(--crane-g)}
+/* 返ったピース＝紙の裏（地の色に線だけ）。分解図のような線画になる */
+.pc.is-back{fill:var(--back);stroke:var(--crane-a);stroke-width:1.5px}
+.pc.pb.is-back{stroke:var(--crane-b)}
+.pc.pg.is-back{stroke:var(--crane-g)}
+.who{position:relative}
+.who-team{font-size:11px;line-height:16px;font-weight:500;letter-spacing:.3em;color:var(--on-back-muted)}
+.who-n{margin-top:10px;font-size:22px;line-height:1.4;font-weight:500;letter-spacing:.1em}
+.who-a{margin-top:6px;font-size:13px;line-height:1.75;font-weight:300;color:var(--on-back-muted)}
+.tabs{list-style:none;margin:0;padding:0}
+/* メニューの1行：触れると、白い紙片（表）が上の折り目から降りてきて、文字とアイコンが青になる */
+.tab{position:relative;isolation:isolate;display:flex;align-items:center;gap:14px;width:100%;min-height:44px;color:var(--on-back);text-decoration:none;perspective:500px;transition:color .16s var(--ease) .08s}
+.tab::before{content:"";position:absolute;inset:0 10px 0 -40px;z-index:-1;background:var(--paper);transform-origin:50% 0;transform:rotateX(96deg) skewX(-22.5deg);backface-visibility:hidden;transition:transform var(--dur) var(--ease)}
+.tab:hover,.tab:focus-visible,.tab[aria-expanded=true]{color:var(--accent)}
+:root[data-scheme=blue] .tab:hover,:root[data-scheme=blue] .tab:focus-visible,:root[data-scheme=blue] .tab[aria-expanded=true]{color:#FFFFFF}
+.tab:hover::before,.tab:focus-visible::before,.tab[aria-expanded=true]::before{transform:rotateX(0deg) skewX(-22.5deg)}
+.tab:focus-visible{outline-color:var(--on-back);outline-offset:-3px}
+.tab svg{flex:none;display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square;stroke-linejoin:miter}
+.tab .lbl{font-size:13px;line-height:20px;font-weight:500;letter-spacing:.08em;white-space:nowrap}
+#rail-home .ic-works,#rail-home[data-to=works] .ic-profile{display:none}
+#rail-home[data-to=works] .ic-works{display:block}
+
+/* せまい画面：上に青い帯（メニュー、画面の上端に固定）、その下に鶴と名前の折り返し（下の辺が斜め） */
+@media (max-width:1079px){
+  .flap,.flap-in{display:contents}
+  .flap nav{order:0;position:sticky;top:0;z-index:20;background:var(--back);color:var(--on-back);border-bottom:1px solid var(--back-2)}
+  .ident{order:1;display:flex;align-items:center;gap:18px;padding:18px 16px 34px;background:var(--back);color:var(--on-back);clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),0 100%)}
+  .main{order:2}.footer{order:3}
+  .crane-zone{flex:none;width:112px}
+  .who-n{margin-top:4px;font-size:18px}
+  .who-a{font-size:12px}
+  .tabs{display:flex;align-items:center;justify-content:space-between;gap:2px;padding:2px 8px}
+  .tab{justify-content:center;min-width:44px;min-height:48px}
+  .tab::before{inset:0;transform:rotateX(96deg)}
+  .tab:hover::before,.tab:focus-visible::before,.tab[aria-expanded=true]::before{transform:rotateX(0deg)}
+  .tab .lbl{display:none}
+  .flip{display:none}
+}
+@media (min-width:1080px){
+  .frame{display:grid;grid-template-columns:var(--flap-w) minmax(0,1fr);grid-template-rows:1fr auto}
+  /* 帯の右のふちは斜め（上が広く、下がせまい）。その外側に紙のふち（紺）を 3px のぞかせる。
+     帯の中は面が3つ：右上が明るく、下の端はもう一度折れて陰になる */
+  .flap{grid-area:1/1/span 2;position:sticky;top:0;z-index:6;align-self:start;height:100vh;height:100dvh}
+  .flap::before,.flap::after{content:"";position:absolute;inset:0 calc(var(--slant)*-1) 0 0;clip-path:polygon(0 0,100% 0,calc(100% - var(--slant)) 100%,0 100%)}
+  .flap::after{z-index:-2;background:var(--back-edge);transform:translateX(3px)}
+  .flap::before{z-index:-1;background:linear-gradient(157.5deg,var(--back-3) 0 118px,transparent 118px calc(100% - 132px),var(--back-2) calc(100% - 132px)) var(--back)}
+  .flap-in{position:relative;display:flex;flex-direction:column;height:100%}
+  .crane-zone{position:relative;height:clamp(170px,27vh,250px)}
+  .crane-link{position:absolute;left:32px;top:50%;width:208px;margin-top:-36px}
+  .who{padding:0 24px 0 34px}
+  .flap nav{margin-top:clamp(14px,3.4vh,36px)}
+  .tab{padding:0 24px 0 34px}
+  .main{grid-area:1/2;padding:36px 40px 72px calc(var(--slant) + 44px)}
+  .footer{grid-area:2/2;padding:0 40px 32px calc(var(--slant) + 44px)}
+}
+/* 広い画面：右の余白に、鶴の展開図（折る前の一枚の紙）を薄く置く */
+@media (min-width:1640px){.main{background:var(--cp) no-repeat right 56px top 150px/min(30vw,520px) auto}}
+@media (min-width:1080px) and (max-height:719px){.flap-in{overflow-y:auto;scrollbar-width:none}.who-a{display:none}}
+
+/* 右上の折れた角：押すと紙を裏返す（配色の切替）。角の外側は机の色、内側の三角が紙の裏 */
+.flip{position:fixed;top:0;right:0;z-index:30;width:56px;height:56px;background:linear-gradient(to bottom left,var(--crease) calc(50% - .5px),var(--back) calc(50% + .5px));transform-origin:100% 0;transition:transform var(--dur) var(--ease)}
+.flip:hover,.flip:focus-visible{transform:scale(1.32)}
+.flip:focus-visible{outline-offset:-4px;outline-color:var(--on-back)}
+.flip svg{position:absolute;left:8px;bottom:8px;width:18px;height:18px;fill:none;stroke:var(--on-back);stroke-width:1.8;stroke-linecap:square}
+/* 紙を裏返すときに画面を横切る一枚（次の配色の紙の色） */
+.turn{position:fixed;inset:0;z-index:40;background:var(--paper);pointer-events:none;transform-origin:0 50%;transform:perspective(2400px) rotateY(92deg);backface-visibility:hidden}
+
+/* ===== ポップアップ（検索・設定）：上の折り目から開く紙。右上の角が折れている ===== */
+.pop{position:fixed;inset:72px auto auto 16px;margin:0;width:min(24rem,100vw - 2rem);max-height:calc(100vh - 6rem);overflow:auto;padding:28px 24px 24px;border:1px solid var(--crease);background:var(--paper) linear-gradient(to bottom left,var(--back) calc(50% - .5px),transparent calc(50% + .5px)) no-repeat 100% 0/20px 20px;color:var(--ink);box-shadow:var(--pop-shadow);transform-origin:50% 0;opacity:1;transform:none;transition:opacity .2s var(--ease),transform var(--dur) var(--ease),overlay var(--dur) allow-discrete,display var(--dur) allow-discrete}
+@starting-style{.pop:popover-open{opacity:0;transform:perspective(900px) rotateX(-70deg)}}
+@media (min-width:1080px){.pop{inset:24px auto auto calc(var(--flap-w) + var(--slant) + 20px);max-height:calc(100vh - 3rem)}}
+.pop-t{margin-bottom:24px;font-size:24px;line-height:1.4;font-weight:300;letter-spacing:.04em}
+.pop-s{min-height:20px;margin-top:8px;font-size:13px;line-height:20px;color:var(--muted)}
+.pop-a{display:flex;justify-content:flex-end;margin-top:24px}
+.tbtn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 12px;color:var(--ink);font-size:14px;line-height:20px;font-weight:500;letter-spacing:.06em;text-decoration:none;transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease)}
+.tbtn:hover{background:var(--paper-3);color:var(--accent)}
+.tbtn svg{width:18px;height:18px}
+.search{display:flex;align-items:center;gap:12px;height:48px;padding:0 16px;background:var(--paper-2);box-shadow:inset 0 -1px 0 var(--ink);cursor:text;transition:box-shadow var(--dur) var(--ease)}
+.search:focus-within{box-shadow:inset 0 -2px 0 var(--accent)}
+.search svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square;stroke-linejoin:miter;color:var(--muted)}
+.search input{flex:1;min-width:0;height:100%;border:0;background:none;color:var(--ink);font:inherit;letter-spacing:.04em;outline:none}
+.search input::placeholder{color:var(--muted);opacity:1}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px;border-bottom:1px solid var(--crease)}
+.pop-t+.srow{border-top:1px solid var(--crease)}
+.srow-t{display:block;font-size:14px;line-height:20px;font-weight:500;letter-spacing:.04em}
+.srow-d{display:block;margin-top:2px;font-size:13px;line-height:20px;color:var(--muted)}
+.switch{position:relative;flex:none;width:48px;height:28px;border:1px solid var(--subtle);background:var(--paper);transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.switch::before{content:"";position:absolute;inset:-9px -4px}
+.switch .h{position:absolute;top:50%;left:6px;width:11px;height:11px;margin-top:-5.5px;background:var(--muted);transform:rotate(45deg);transition:left var(--dur) var(--ease),background-color var(--dur) var(--ease)}
+.switch[aria-checked=true]{background:var(--back);border-color:var(--back)}
+.switch[aria-checked=true] .h{left:29px;background:var(--on-back)}
+.seg{display:flex;flex:none}
+.seg button{height:44px;padding:0 11px;border:1px solid var(--subtle);font-size:13px;line-height:1;font-weight:500;letter-spacing:.04em;color:var(--ink);background:var(--paper);white-space:nowrap;transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease)}
+.seg button+button{margin-left:-1px}
+.seg button:hover{background:var(--paper-3);color:var(--accent)}
+.seg button[aria-pressed=true]{position:relative;background:var(--back);border-color:var(--back);color:var(--on-back)}
+
+/* ===== ホーム：写真のシート（ミウラ折り）＋作品の一覧（蛇腹） ===== */
+.home-l{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;font-size:13px;line-height:20px;font-weight:500;letter-spacing:.08em;color:var(--muted)}
+.home-l .hint{margin-left:auto;font-size:12px;font-weight:300;letter-spacing:.04em}
+@media (max-width:599px){.home-l .hint{flex-basis:100%;margin-left:0}}
+.home-l .k{color:var(--ink);font-size:15px;letter-spacing:.14em}
+.home-l .k::before{content:"";display:inline-block;width:11px;height:11px;margin-right:9px;background:var(--back);clip-path:polygon(0 0,100% 0,0 100%)}
+/* ----- ミウラ折り：平行四辺形の面を、行ごとに向きを変えて敷きつめた一枚の紙。面の間の 3px のすき間が折り目。
+        面（.fc）は「傾けた四角形」。中の写真（.fc-in）は逆向きに傾けて、まっすぐに戻している。
+        面の位置・大きさ・折れ角は下のスクリプトが計算する。止まっているときは平ら（立体にするのは、開く・たたむ間だけ） ----- */
+.miura-stage{margin-top:14px;perspective:2200px;perspective-origin:50% 42%;container-type:inline-size}
+.miura{position:relative;aspect-ratio:5.2142/3}
+@container (max-width:659.9px){.miura{aspect-ratio:3.8342/4}}
+.miura.is-3d{transform-style:preserve-3d}
+.fc{position:absolute;left:0;top:0;display:block;overflow:hidden;transform-origin:0 0;background:var(--paper-3);color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.miura.is-3d .fc{will-change:transform,filter}
+.fc-in{position:absolute;top:0;left:0;display:block;height:100%;transform-origin:0 0;pointer-events:none}
+.lean-a>.fc-in{transform:skewX(calc(var(--sa)*-1))}
+.lean-b>.fc-in{transform:skewX(var(--sa))}
+.fc-in img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.fc:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+/* 選んだ作品の面だけを残して、ほかを白くかすませる一枚（面の上に重ね、選んだ面だけをその上へ出す） */
+.mv{position:absolute;inset:-2px;z-index:1;background:var(--paper);opacity:0;pointer-events:none;transition:opacity var(--dur) var(--ease);will-change:opacity}
+.miura.dim .mv{opacity:.56}
+.miura.dim2 .mv{opacity:.8}
+.miura.is-3d .mv{display:none}
+.fc.lit{z-index:2}
+/* 面の左下の札：番号（常に見える）と短い名前（選んだ面だけ、番号の右の折り目から開く）。札は面と同じ傾き、文字だけまっすぐ */
+.fc-tag{position:absolute;left:0;bottom:0;display:flex;height:28px;font-size:12px;line-height:28px;font-weight:500;letter-spacing:.06em;white-space:nowrap;perspective:400px}
+.fc-tag b,.fc-tag span{display:block}
+.fc-tag i{display:inline-block;font-style:normal}
+.lean-a .fc-tag i{transform:skewX(calc(var(--sa)*-1))}
+.lean-b .fc-tag i{transform:skewX(var(--sa))}
+.fc-tag b{padding:0 11px 0 13px;background:var(--paper);color:var(--ink);font-weight:500;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.fc-tag span{margin-left:-1px;padding:0 15px 0 7px;background:var(--back);color:var(--on-back);transform-origin:0 50%;transform:rotateY(-96deg);backface-visibility:hidden;transition:transform var(--dur) var(--ease)}
+.fc.on .fc-tag b,.fc:focus-visible .fc-tag b{background:var(--back);color:var(--on-back)}
+.fc.on .fc-tag span,.fc:focus-visible .fc-tag span{transform:none}
+.miura.is-small .fc-tag{height:22px;font-size:11px;line-height:22px}
+.miura.is-small .fc-tag b{padding:0 8px 0 10px}
+.miura.is-small .fc-tag span{display:none}
+
+/* ----- 作品の一覧：1列のミウラ折り（平行四辺形の行を、交互に向きを変えて重ねた蛇腹）。行の間の 3px が折り目。
+        行の形は、うしろに置いた「傾けた四角形」（::before）。文字は傾けない。
+        選んだ行は、上の折り目から青い紙（裏）がパタンと降りてくる ----- */
+.list{list-style:none;margin:40px 0 0;padding:0}
+.list li{margin-top:3px}
+.item{position:relative;display:block;color:var(--ink);text-decoration:none;outline:0}
+.item::before,.flapface::before{content:"";position:absolute;inset:0 calc(var(--sk)/2);transform:skewX(var(--rs))}
+.item::before{background:var(--paper-2)}
+.alt .item::before{background:var(--paper-3)}
+.alt .item::before,.alt .flapface::before{transform:skewX(calc(var(--rs)*-1))}
+.row{position:relative;display:grid;grid-template-columns:2.25rem 3.25rem 7.25rem minmax(0,1fr);align-items:center;column-gap:16px;min-height:72px;padding:10px calc(var(--sk) + 44px) 10px calc(var(--sk) + 22px)}
+.row .no{font-size:13px;line-height:20px;font-weight:500;letter-spacing:.06em;color:var(--accent)}
+.row .meta{font-size:13px;line-height:20px;font-weight:500;letter-spacing:.04em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .tt{display:block;min-width:0}
+.row .t{display:block;font-weight:500;line-height:1.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .d{display:block;margin-top:1px;font-size:13px;line-height:1.6;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row::after{content:"";position:absolute;right:calc(var(--sk) + 16px);top:50%;width:16px;height:16px;margin-top:-8px;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;opacity:0}
+/* 降りてくる青い紙：行と同じ中身を白い文字で写したもの（スクリプトが複製する。読み上げには出さない） */
+/* 降りていないときは見えなくしておく（描く数を減らす。行が描かれなくなる不具合の回避にもなる）。遠近は transform の中で付ける */
+.flapface{position:absolute;inset:0;color:var(--on-back);transform-origin:50% 0;transform:perspective(1100px) rotateX(96deg);backface-visibility:hidden;visibility:hidden;transition:transform var(--dur) var(--ease),visibility 0s var(--dur)}
+.flapface::before{background:var(--back)}
+.flapface .no,.flapface .meta,.flapface .d{color:var(--on-back-muted)}
+.flapface .no{color:var(--on-back)}
+.flapface .row::after{opacity:1}
+.item[data-shown] .flapface{transform:perspective(1100px) rotateX(0deg);visibility:visible;transition:transform var(--dur) var(--ease),visibility 0s}
+.item:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* 開いた直後：行が上から順に、折り目を軸にパタパタと降りて並ぶ */
+.list.is-in li{animation:pleat-in .5s var(--ease) calc(var(--i,0)*55ms + 520ms) backwards;transform-origin:50% 0}
+@keyframes pleat-in{from{transform:perspective(1100px) rotateX(90deg)}}
+@media (max-width:719px){
+  :root{--sk:16px;--rs:8deg}
+  .row{grid-template-columns:1.75rem minmax(0,1fr);column-gap:10px;padding:12px calc(var(--sk) + 14px) 12px calc(var(--sk) + 12px)}
+  .row .meta{display:none}
+  .row .t,.row .d{white-space:normal}
+  .row::after{display:none}
+}
+.empty{margin-top:24px;color:var(--muted)}
+
+/* ===== 詳細の写真：二つ折りのカード。真ん中の折り目から左右に開く（開いたあとも、わずかに折れている） ===== */
+.holder{max-width:48rem;margin-bottom:8px}
+.card{position:relative;display:flex;aspect-ratio:16/9;perspective:2400px}
+.half{position:relative;display:block;flex:none;width:50%;overflow:hidden;background:var(--paper-3);transition:transform .9s var(--ease)}
+.half.l{transform-origin:100% 50%;transform:rotateY(3.5deg)}
+.half.r{transform-origin:0 50%;transform:rotateY(-3.5deg)}
+.half img{position:absolute;top:0;display:block;width:200%;max-width:none;height:100%;object-fit:cover}
+.half.l img{left:0}.half.r img{left:-100%}
+.half img.contain{object-fit:contain;background:#FFFFFF}
+.half.r::after{content:"";position:absolute;inset:0;background:#000;opacity:.07;pointer-events:none}
+.card.is-shut .half{transition:none}
+.card.is-shut .half.l{transform:rotateY(62deg)}
+.card.is-shut .half.r{transform:rotateY(-62deg)}
+/* 本の下：‹ 何枚目か・工程の名前 › */
+.bk{display:flex;align-items:center;gap:4px;margin-top:6px}
+.bk-b{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--ink);transition:color var(--dur) var(--ease)}
+.bk-b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square;stroke-linejoin:miter}
+.bk-b:hover{color:var(--accent)}
+.bk-b[aria-disabled=true]{color:var(--crease);cursor:default}
+.bk-c{flex:1;min-width:0;display:flex;align-items:baseline;gap:12px;margin:0;font-size:14px;line-height:1.5}
+.bk-n{flex:none;font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--accent);font-variant-numeric:tabular-nums}
+.bk-t{min-width:0;font-weight:500}
+/* カードの右上：折れた角に作品の番号 */
+.card-no{position:absolute;top:0;right:0;z-index:2;width:58px;height:58px;background:linear-gradient(to bottom left,var(--paper) calc(50% - .5px),var(--back) calc(50% + .5px));color:var(--on-back);font-size:13px;line-height:1;font-weight:500;letter-spacing:.04em;font-variant-numeric:tabular-nums;pointer-events:none}
+.card-no b{position:absolute;left:9px;bottom:9px;font-weight:500}
+
+/* ===== 詳細ページ：分類 → Light の大見出し（下に谷折り線）→ 導入文。節見出しは折り目と、折り返した小さな角 ===== */
+.work{max-width:48rem;margin-top:8px}
+.back{margin-left:-12px}
+.label{margin-top:20px;font-size:13px;line-height:20px;font-weight:500;letter-spacing:.04em;color:var(--muted)}
+h1.hero{margin-top:8px;font-size:32px;line-height:1.35;font-weight:300;letter-spacing:.04em}
+/* 見出しの下の印：折り図の「谷折り線」（破線） */
+h1.hero::after{content:"";display:block;width:88px;height:2px;margin-top:24px;background:repeating-linear-gradient(90deg,var(--accent) 0 12px,transparent 12px 19px);transform-origin:left center;animation:mark-in .5s var(--ease) .12s backwards}
+p.hero{margin-top:24px;font-size:18px;line-height:1.85}
+h1.hero,.body h2{word-break:auto-phrase;text-wrap:balance}
+p.hero,.body p,.body li{text-wrap:pretty}
+@keyframes mark-in{from{transform:scaleX(0)}}
+@media (min-width:768px){h1.hero{font-size:40px}}
+.body{margin-top:48px}
+.body>:first-child{margin-top:0}
+.body h2{position:relative;scroll-margin-top:24px;margin:64px 0 24px;padding-top:22px;border-top:1px solid var(--crease);font-size:24px;line-height:1.4;font-weight:300;letter-spacing:.04em}
+.body h2::before{content:"";position:absolute;left:0;top:-1px;width:15px;height:15px;background:var(--back);clip-path:polygon(0 0,100% 0,0 100%);transform-origin:0 0}
+.body p{margin-bottom:16px}
+.body ul{margin-bottom:16px;padding-left:1.25em;list-style:square}
+.body li+li{margin-top:4px}
+.body li::marker{color:var(--subtle)}
+.body figure{position:relative;margin:32px 0}
+.body img{display:block;width:100%;height:auto;outline:1px solid var(--crease);outline-offset:-1px}
+.body figcaption{margin-top:8px;font-size:13px;line-height:20px;letter-spacing:.04em;color:var(--muted)}
+/* 横に長い図：せまい画面では、読める大きさのまま横にスクロールする */
+.body .wide{overflow-x:auto}
+.body .wide img{min-width:620px}
+.body .note{font-size:13px;line-height:1.85;color:var(--muted)}
+.body p a,.body li a,.body figcaption a{color:var(--accent);text-decoration:underline 1px;text-underline-offset:4px;overflow-wrap:anywhere}
+.body p a:hover,.body li a:hover,.body figcaption a:hover{text-decoration-thickness:2px}
+/* 写真の右上の角は小さく折れて、裏の青がのぞく（1枚だけの写真） */
+.body figure.pic::after{content:"";position:absolute;top:0;right:0;width:22px;height:22px;background:linear-gradient(to bottom left,var(--paper) calc(50% - .5px),var(--back) calc(50% + .5px));pointer-events:none}
+/* 3枚組は蛇腹（山・谷・山に折った帯）。触れると平らに開く */
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;perspective:1300px}
+.strip img{aspect-ratio:4/3;object-fit:cover;transition:transform .5s var(--ease),filter .5s var(--ease)}
+.strip img:nth-child(odd){transform-origin:100% 50%;transform:rotateY(9deg)}
+.strip img:nth-child(even){transform-origin:0 50%;transform:rotateY(-9deg);filter:brightness(.93)}
+.strip:hover img,.strip:focus-within img{transform:none;filter:none}
+/* 2枚組（横に並べる）。.tall は縦長の写真用 */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.duo img{height:100%;aspect-ratio:5/3;object-fit:cover}
+.duo.tall img{aspect-ratio:4/5}
+.duo img.fit{object-fit:contain;background:#FFFFFF}
+/* 動画と写真を横に並べる（左に縦長の動画、右に写真を縦に2枚） */
+.mrow{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start;margin:32px 0}
+.body .mrow figure{margin:0}
+.mcol{display:grid;gap:20px}
+.vid{display:block;width:100%;height:auto;background:#000}
+@media (max-width:599px){.mrow{grid-template-columns:1fr}.clip{max-width:300px}}
+/* 画面に入ったとき、写真は上の折り目から開く（待っている間は透明にするだけ。形は変えない） */
+.unf.unf-wait{opacity:0}
+.unf.unf-go{transform-origin:50% 0;animation:unf-in .7s var(--ease) backwards}
+@keyframes unf-in{from{transform:perspective(1400px) rotateX(-72deg);opacity:0}25%{opacity:1}to{transform:none}}
+/* 動画（クリックで再生）：サムネイルの中央に、紙の裏の色の再生ボタン（平行四辺形） */
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+.yt img{width:100%;height:100%;object-fit:cover;outline:0}
+.yt::after{content:"";position:absolute;left:50%;top:50%;width:70px;height:60px;margin:-30px 0 0 -35px;background:var(--back);transform:skewX(-13deg);transition:transform var(--dur) var(--ease)}
+.yt::before{content:"";position:absolute;z-index:1;left:50%;top:50%;width:22px;height:26px;margin:-13px 0 0 -9px;background:var(--on-back);clip-path:polygon(0 0,100% 50%,0 100%)}
+.yt:hover::after{transform:skewX(-13deg) scale(1.12)}
+.video iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+
+/* ===== 記録：反転フラップ式の表示（駅や競技場の表示のように、1枚ずつめくれて数字が決まる） ===== */
+.rec{display:flex;flex-wrap:wrap;margin:36px 0 0;border-top:1px solid var(--crease);border-bottom:1px solid var(--crease)}
+.rec>div{padding:14px 24px 16px 0;margin-right:24px;border-right:1px solid var(--crease)}
+.rec>div:last-child{margin-right:0;border-right:0}
+.rec dt{font-size:12px;line-height:18px;font-weight:500;letter-spacing:.06em;color:var(--muted)}
+.rec dd{margin:8px 0 0;font-size:26px;line-height:1.2;font-weight:500;letter-spacing:0}
+.sfw{display:inline-flex;flex-wrap:wrap;gap:2px;perspective:320px}
+.sf{position:relative;display:inline-block;min-width:.64em;padding:.06em .08em;background:var(--paper-2);text-align:center;font-style:normal;font-variant-numeric:tabular-nums}
+.sf::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--paper)}
+.sf.p{min-width:0;padding-inline:0;background:none}
+.sf.p::after{display:none}
+.sf.h{color:transparent}
+@media (max-width:599px){
+  .rec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+  .rec>div{margin:0;padding:12px 0 14px;border-right:0;border-top:1px solid var(--crease)}
+  .rec>div:nth-child(-n+2){border-top:0}
+  .rec dd{font-size:22px}
+}
+
+/* ===== プロフィール：顔写真と名前 → 導入 → 活動ごとに「写真＋ひとことの説明＋年ごとのできごと」 ===== */
+.pf-head{display:flex;align-items:flex-end;gap:28px;margin-top:8px}
+.pf-photo{position:relative;flex:none;width:188px;aspect-ratio:6/5;overflow:hidden;background:var(--paper-3)}
+.pf-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.pf-photo::after{content:"";position:absolute;top:0;right:0;width:26px;height:26px;background:linear-gradient(to bottom left,var(--paper) calc(50% - .5px),var(--back) calc(50% + .5px))}
+.pf-name{min-width:0}
+.pf-name .label{margin-top:0}
+.pf-name p.hero{margin-top:20px}
+@media (max-width:599px){.pf-head{display:block}.pf-photo{width:156px;margin-bottom:20px}}
+.pf-group{margin-top:64px}
+.body .pf-h{margin:0;font-size:28px;line-height:1.4}
+.body .pf-h::before{width:19px;height:19px}
+.band.go::before{animation:corner-in .5s var(--ease) backwards}
+@keyframes corner-in{from{transform:scale(0)}}
+.org{display:grid;grid-template-columns:248px minmax(0,1fr);column-gap:32px;align-items:start;margin-top:36px}
+/* 活動の写真：平行四辺形（傾けた四角形に、逆向きに傾けた写真）。1つおきに向きを変える */
+.org-ph{position:relative;display:block;margin:5px 26px 0;aspect-ratio:8/5;overflow:hidden;background:var(--paper-3);transform:skewX(calc(var(--sa)*-1))}
+.org-ph img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;outline:0;transform:skewX(var(--sa)) scale(1.34)}
+.org:nth-of-type(even) .org-ph{transform:skewX(var(--sa))}
+.org:nth-of-type(even) .org-ph img{transform:skewX(calc(var(--sa)*-1)) scale(1.34)}
+/* 写真のない活動：紙の裏の色の面に、短い名前 */
+.org-ph.txt{display:flex;align-items:center;justify-content:center;background:var(--back);color:var(--on-back)}
+.org-ph.txt b{font-size:14px;line-height:1.4;font-weight:500;letter-spacing:.08em;white-space:nowrap;transform:skewX(var(--sa))}
+.org:nth-of-type(even) .org-ph.txt b{transform:skewX(calc(var(--sa)*-1))}
+.org-tx{min-width:0}
+.body .org-h{margin:0;font-size:17px;line-height:1.55;font-weight:500;letter-spacing:.04em}
+.body .org-p{margin:6px 0 0;font-size:15px;line-height:1.8}
+/* 年ごとのできごと：左に年、右に内容。行の間は折り目の線 */
+.body .tl{list-style:none;margin:12px 0 0;padding:0;border-bottom:1px solid var(--crease)}
+.body .tl li{display:grid;grid-template-columns:6.4em minmax(0,1fr);column-gap:14px;margin:0;padding:7px 0;border-top:1px solid var(--crease);font-size:15px;line-height:1.7}
+.tl time{font-size:13px;line-height:1.95;font-weight:500;color:var(--muted);white-space:nowrap}
+.body .tl.tools{margin-top:28px}
+.body .tl.tools li{grid-template-columns:9.6em minmax(0,1fr)}
+.body .org-l{display:flex;flex-wrap:wrap;gap:0 24px;margin:4px 0 0}
+.body .to-work{display:inline-block;padding:9px 0;font-size:13px;line-height:20px;font-weight:500;letter-spacing:.04em;color:var(--accent);text-decoration:underline 1px;text-underline-offset:4px}
+.body .to-work:hover{text-decoration-thickness:2px}
+@media (max-width:719px){.org{grid-template-columns:1fr;row-gap:16px}.org-ph{width:min(232px,64%)}}
+/* ボタン：紙の裏の色の平行四辺形 */
+.body .cta{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:12px;height:48px;margin:64px 0 0 12px;padding:0 30px;color:var(--on-back);font-size:14px;line-height:20px;font-weight:500;letter-spacing:.06em;text-decoration:none}
+.cta::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--back);transform:skewX(calc(var(--sa)*-1));transition:background-color var(--dur) var(--ease)}
+.cta:hover::before{background:var(--back-2)}
+.cta svg{width:18px;height:18px}
+
+/* ===== 折り順（詳細・プロフィールの右、広い画面だけ）：節の見出しを折り図の手順のように並べる。
+   読み進めると、済んだ節の四角は角が折れ（半分が裏の青）、いまの節は全部が青になる。縦の破線は折り図の「谷折り線」 ===== */
+.toc{position:fixed;top:112px;left:calc(var(--flap-w) + var(--slant) + 44px + 48rem + 64px);z-index:4;display:none;width:196px}
+@media (min-width:1400px){.toc:not([hidden]){display:block}}
+.toc-h{font-size:11px;line-height:16px;font-weight:500;letter-spacing:.3em;color:var(--muted)}
+.toc ol{position:relative;list-style:none;margin:12px 0 0;padding:0}
+.toc ol::before{content:"";position:absolute;left:6px;top:14px;bottom:14px;width:1px;background:repeating-linear-gradient(180deg,var(--subtle) 0 5px,transparent 5px 9px)}
+.toc a{position:relative;display:flex;align-items:flex-start;gap:12px;padding:6px 0;font-size:13px;line-height:20px;font-weight:300;color:var(--muted);text-decoration:none;transition:color var(--dur) var(--ease)}
+.toc a::before{content:"";flex:none;position:relative;width:13px;height:13px;margin-top:3.5px;border:1px solid var(--subtle);background:var(--paper)}
+.toc a:hover{color:var(--accent)}
+.toc .is-done a::before{border-color:var(--back);background:linear-gradient(to bottom left,var(--paper) calc(50% - .5px),var(--back) calc(50% + .5px))}
+.toc .is-cur a{color:var(--ink);font-weight:500}
+.toc .is-cur a::before{border-color:var(--back);background:var(--back)}
+
+@media print{.sc-wait{opacity:1!important}.unf.unf-wait{opacity:1}}
+</style>
+</head>
+<body>
+<a class="skip" href="#list">作品一覧へ移動</a>
+<!-- 折り鶴（チームロゴ NATC Tochigi Drive LAB）：受け取ったロゴを、ピースごとの多角形として描き直したもの
+     （座標は元画像 1024px からの切り出し基準。ピースの間のすき間＝折り目は形として残している）。色は CSS の --crane-a／--crane-b／--crane-g -->
+<svg class="sprite" aria-hidden="true" focusable="false"><defs>
+  <mask id="cr-wrench" maskUnits="userSpaceOnUse" x="600" y="200" width="220" height="150"><rect x="600" y="200" width="220" height="150" fill="#fff"/><path fill="#000" d="M707.5 261.5 699.5 264.5 695.5 268.5 693.5 272.5 693.5 280.5 696.5 287.5 670.6 324.3 690.7 317.4 706.5 294.5 714.5 293.5 722.5 287.5 724.5 283.5 724.5 276.5 717.5 283.5 710.5 283.5 701.5 274.5Z"/></mask>
+  <path id="cr-beak" vector-effect="non-scaling-stroke" d="M169.2 124.3 12.2 203.4 194.9 161.9Z"/>
+  <path id="cr-cap" vector-effect="non-scaling-stroke" d="M184 106V85A11 11 0 0 1 195 74H214A11 11 0 0 1 225 85V106Z"/>
+  <circle id="cr-eye" vector-effect="non-scaling-stroke" cx="205.8" cy="137.5" r="13.1"/>
+  <path id="cr-neck" vector-effect="non-scaling-stroke" d="M229.35 123.25 396.15 248.18 288.71 283.81 208.97 160.72A36.63 36.63 0 0 0 229.35 123.25Z"/>
+  <path id="cr-wingL" vector-effect="non-scaling-stroke" d="M178.3 340 335.9 340 394.8 258.1Z"/>
+  <path id="cr-core" vector-effect="non-scaling-stroke" d="M501.4 143.6 356 340 620.2 340Z"/>
+  <path id="cr-wingT" vector-effect="non-scaling-stroke" d="M515.3 134.5 623.8 313 728.7 13Z"/>
+  <path id="cr-tail" vector-effect="non-scaling-stroke" mask="url(#cr-wrench)" d="M675 217.9 633.1 331.9 799.1 272.4Z"/>
+  <path id="cr-rb" vector-effect="non-scaling-stroke" d="M645.3 340 768 340 817.2 280.2Z"/>
+  <path id="cr-wingR" vector-effect="non-scaling-stroke" d="M922.8 163 764.7 243.1 824 268.9Z"/>
+  <path id="cr-wheelL" vector-effect="non-scaling-stroke" d="M218.35 354.5A49.5 49.5 0 0 0 314.65 354.5H293.12A29 29 0 0 1 239.88 354.5Z"/>
+  <path id="cr-wheelR" vector-effect="non-scaling-stroke" d="M660.85 354.5A49.5 49.5 0 0 0 757.15 354.5H735.62A29 29 0 0 1 682.38 354.5Z"/>
+  <path id="cr-roadL" vector-effect="non-scaling-stroke" d="M14 364H185V376H14Z"/>
+  <path id="cr-roadM" vector-effect="non-scaling-stroke" d="M346 364H635V376H346Z"/>
+  <path id="cr-roadR" vector-effect="non-scaling-stroke" d="M780 364H912V376H780Z"/>
+</defs></svg>
+<div class="frame">
+
+<!-- ===== 折り返し：紙の左の端を表へ折った帯（紙の裏＝青）。鶴・名前と所属・メニュー ===== -->
+<aside class="flap" id="flap" aria-label="出川 貴久">
+  <div class="flap-in">
+    <div class="ident">
+      <div class="crane-zone">
+        <!-- 折り鶴。ページを下へ進めるほど、ピースが1枚ずつ返って分解図のように開く（上へ戻すと折り上がる）。
+             触れても開く。data-p＝ピースの名前（開き方は下のスクリプトの CRANE_PLAN） -->
+        <a class="crane-link" href="#/" aria-label="NATC Tochigi Drive LAB（作品一覧の先頭へ）">
+          <svg class="crane" viewBox="8 8 920 390" aria-hidden="true" focusable="false">
+            <g class="pc pb" data-p="roadL"><use href="#cr-roadL"/></g>
+            <g class="pc pb" data-p="roadM"><use href="#cr-roadM"/></g>
+            <g class="pc pb" data-p="roadR"><use href="#cr-roadR"/></g>
+            <g class="pc pb" data-p="wheelL"><use href="#cr-wheelL"/></g>
+            <g class="pc pb" data-p="wheelR"><use href="#cr-wheelR"/></g>
+            <g class="pc" data-p="wingL"><use href="#cr-wingL"/></g>
+            <g class="pc" data-p="core"><use href="#cr-core"/></g>
+            <g class="pc" data-p="wingT"><use href="#cr-wingT"/></g>
+            <g class="pc" data-p="rb"><use href="#cr-rb"/></g>
+            <g class="pc" data-p="wingR"><use href="#cr-wingR"/></g>
+            <g class="pc pb" data-p="tail"><use href="#cr-tail"/></g>
+            <g class="pc" data-p="neck"><use href="#cr-neck"/></g>
+            <g class="pc pg" data-p="beak"><use href="#cr-beak"/></g>
+            <g class="pc pb" data-p="cap"><use href="#cr-cap"/></g>
+            <g class="pc pb" data-p="eye"><use href="#cr-eye"/></g>
+          </svg>
+        </a>
+      </div>
+      <div class="who">
+        <p class="who-team">NATC Tochigi Drive LAB</p>
+        <p class="who-n">出川 貴久</p>
+        <p class="who-a">日産栃木自動車大学校 <br>一級自動車工学科</p>
+      </div>
+    </div>
+    <!-- メニュー。アイコンは「角度」（45°の斜線・直角・小さな角度の弧・ひし形）を共通モチーフにした線画。
+         24×24 グリッド・線幅 1.8・線端は四角。線の設定は CSS の .tab svg -->
+    <nav aria-label="メインメニュー">
+      <ul class="tabs">
+        <li><button type="button" class="tab" popovertarget="pop-search" aria-label="検索" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 20.5 20.5"/><path d="M7.5 10.5a3 3 0 0 1 3-3"/></svg><span class="lbl" aria-hidden="true">Search</span></button></li>
+        <!-- 一覧・詳細では「Profile」、プロフィールでは「Works」に切り替わる -->
+        <li><a id="rail-home" class="tab" href="#/profile" aria-label="プロフィール" data-to="profile"><svg class="ic-profile" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20.5 8.5 14.5h7l3.5 6"/></svg><svg class="ic-works" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3.5h7v7h-7zM13.5 3.5h7v7h-7zM3.5 13.5h7v7h-7zM13.5 20.5h7l-7-7z"/></svg><span id="rail-home-label" class="lbl" aria-hidden="true" data-scramble>Profile</span></a></li>
+        <li><a class="tab" href="https://github.com/degawa1013-gif" target="_blank" rel="noopener" aria-label="GitHub（新しいタブで開く）"><!-- 公式マークの猫の輪郭をそのまま線画にしたもの --><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(1.8 -.9) scale(1.32)"><path stroke-width="1.36" d="M6.02 16.4V15.21c0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2v1.19"/></g></svg><span class="lbl" aria-hidden="true">GitHub</span></a></li>
+        <li><a class="tab" href="https://zenn.dev/degawa" target="_blank" rel="noopener" aria-label="Zenn（新しいタブで開く）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5h13l-13 13h13"/><path d="M10.5 18.5a5 5 0 0 0-1.46-3.54"/></svg><span class="lbl" aria-hidden="true">Zenn</span></a></li>
+        <li><a class="tab" href="https://bestcarweb.jp/feature/column/1644552" target="_blank" rel="noopener" aria-label="ベストカーWebの寄稿記事（新しいタブで開く）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.1 16.5H3V15l9-5.5h4l5 4v3h-2.1M8.9 16.5h6.2"/><circle cx="7" cy="16.5" r="1.9"/><circle cx="17" cy="16.5" r="1.9"/></svg><span class="lbl" aria-hidden="true">Best Car</span></a></li>
+        <li><a class="tab" href="https://www.youtube.com/live/0LSKaUfbdlQ" target="_blank" rel="noopener" aria-label="YouTube の登壇映像（新しいタブで開く）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14l2.5 2.5v8L19 18.5H5L2.5 16V8z"/><path d="M10 9v6l5.5-3z"/></svg><span class="lbl" aria-hidden="true">YouTube</span></a></li>
+        <li><button type="button" class="tab" popovertarget="pop-settings" aria-label="設定" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8H6M12 8h8.5M3.5 16H12M18 16h2.5"/><path d="M9 5l3 3-3 3-3-3zM15 13l3 3-3 3-3-3z"/></svg><span class="lbl" aria-hidden="true">Setting</span></button></li>
+      </ul>
+    </nav>
+  </div>
+</aside>
+
+<main class="main" id="main">
+<div class="wrap">
+  <!-- 詳細ページの写真：真ん中の折り目で二つ折りにしたカード（左右の半分に同じ写真を半分ずつ見せている）。
+       ‹ › で工程の写真を入れ替える。写真と工程の名前は、下の <script id="steps"> の、その作品の並び -->
+  <div class="holder" hidden>
+    <div class="card is-shut" id="card">
+      <span class="half l"><img id="hero-l" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""></span><span class="half r"><img id="hero-r" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" aria-hidden="true"></span>
+      <span class="card-no" aria-hidden="true"><b id="card-no">01</b></span>
+    </div>
+    <div class="bk" id="bk">
+      <button type="button" class="bk-b" id="bk-prev" aria-label="前の工程へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+      <p class="bk-c"><span class="bk-n" id="bk-n">1/1</span><span class="bk-t" id="bk-t" aria-live="polite"></span></p>
+      <button type="button" class="bk-b" id="bk-next" aria-label="次の工程へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+    </div>
+  </div>
+
+  <div id="content">
+
+  <!-- ===== ホーム =====
+       写真のシート（.miura）：<a class="fc"> 1枚が1つの面。data-slug＝開く作品。並べた順に左上から敷きつめる（幅が広いと4列、せまいと3列）
+         面の中は <span class="fc-in"><img></span>（写真）と <span class="fc-tag"><b>番号</b><span>短い名前</span></span>（左下の札）
+       作品の一覧（#list）：<li> 1行が1作品。data-desc＝検索に使う言葉。行の順番を入れ替えると一覧の並びが変わる
+       （詳細ページの写真は、下の <script id="steps"> の工程の写真） -->
+  <section id="v-list" class="view">
+    <h1 class="sr-only">作品一覧</h1>
+    <p class="home-l"><span class="k" aria-hidden="true">Works</span><span aria-hidden="true">作ったもの 01–08</span></p>
+    <div class="miura-stage">
+      <div class="miura" id="miura">
+        <a class="fc" href="#/works/ai-challenge" data-slug="ai-challenge" data-step="5"><span class="fc-in"><img src="./assets/steps/640/ai-6.jpg" alt="自動運転AIチャレンジ：PCで走りを確かめる" style="object-position:50% 34%"></span><span class="fc-tag"><b>01</b><span>PCで走りを確かめる</span></span></a>
+        <a class="fc" href="#/works/ai-challenge" data-slug="ai-challenge" data-step="6" tabindex="-1"><span class="fc-in"><img src="./assets/steps/640/ai-7.jpg" alt="自動運転AIチャレンジ：4台で走る決勝" style="object-position:38% 26%"></span><span class="fc-tag"><b>01</b><span>4台で走る決勝</span></span></a>
+        <a class="fc" href="#/works/ai-challenge" data-slug="ai-challenge" data-step="7" tabindex="-1"><span class="fc-in"><img src="./assets/steps/640/ai-8.jpg" alt="自動運転AIチャレンジ：コラボ企画のメンバーと" style="object-position:50% 46%"></span><span class="fc-tag"><b>01</b><span>コラボ企画のメンバーと</span></span></a>
+        <a class="fc" href="#/works/monovision-2" data-slug="monovision-2" data-step="1"><span class="fc-in"><img src="./assets/steps/640/mv-2.jpg" alt="Monovision_2：車体に組み込む" style="object-position:50% 78%"></span><span class="fc-tag"><b>02</b><span>車体に組み込む</span></span></a>
+        <a class="fc" href="#/works/monovision-2" data-slug="monovision-2" data-step="4" tabindex="-1"><span class="fc-in"><img src="./assets/steps/640/mv-5.jpg" alt="Monovision_2：走らせる前の調整" style="object-position:40% 62%"></span><span class="fc-tag"><b>02</b><span>走らせる前の調整</span></span></a>
+        <a class="fc" href="#/works/magp-log" data-slug="magp-log" data-step="3"><span class="fc-in"><img src="./assets/steps/640/log-4.jpg" alt="MAGP 予選のログ解析：記録をグラフで確かめる" style="object-position:62% 18%"></span><span class="fc-tag"><b>03</b><span>記録をグラフで確かめる</span></span></a>
+        <a class="fc" href="#/works/openrc-kart" data-slug="openrc-kart" data-step="6"><span class="fc-in"><img src="./assets/steps/640/kart-7.jpg" alt="OpenRC Autonomous Kart：仮組み" style="object-position:50% 50%"></span><span class="fc-tag"><b>04</b><span>仮組み</span></span></a>
+        <a class="fc" href="#/works/openrc-kart" data-slug="openrc-kart" data-step="0" tabindex="-1"><span class="fc-in"><img src="./assets/steps/640/kart-1.jpg" alt="OpenRC Autonomous Kart：全体の設計" style="object-position:50% 50%"></span><span class="fc-tag"><b>04</b><span>全体の設計</span></span></a>
+        <a class="fc" href="#/works/supergt" data-slug="supergt" data-step="0"><span class="fc-in"><img src="./assets/steps/640/gt-1.jpg" alt="SUPER GT 2026 学生広報：最終戦のピット" style="object-position:50% 62%"></span><span class="fc-tag"><b>05</b><span>最終戦のピット</span></span></a>
+        <a class="fc" href="#/works/media" data-slug="media" data-step="1"><span class="fc-in"><img src="./assets/steps/640/media-2.jpg" alt="ベストカーWeb寄稿・JMS Bizweek登壇：モビリティショーで登壇" style="object-position:62% 50%"></span><span class="fc-tag"><b>06</b><span>モビリティショーで登壇</span></span></a>
+        <a class="fc" href="#/works/tsukuba" data-slug="tsukuba" data-step="1"><span class="fc-in"><img src="./assets/steps/640/tsukuba-2.jpg" alt="バーチャルからリアルへの道：実車で筑波を走る" style="object-position:50% 68%"></span><span class="fc-tag"><b>07</b><span>実車で筑波を走る</span></span></a>
+        <a class="fc" href="#/works/maintenance" data-slug="maintenance" data-step="1"><span class="fc-in"><img src="./assets/steps/640/maint-2.jpg" alt="実車整備・故障診断の実習：実車でブレーキを整備" style="object-position:50% 45%"></span><span class="fc-tag"><b>08</b><span>実車でブレーキを整備</span></span></a>
+      </div>
+    </div>
+    <!-- 工程（作品ごとの写真の流れ）：詳細ページの写真が、この順に1枚ずつ見せる。
+         id＝縮小版の名前（assets/steps/640/ と 1280/ の <id>.jpg。src の写真から tools/make_steps.py が作る）、
+         t＝工程の名前、pos＝見せる位置、fit:"contain"＝本では切り抜かずに全体を見せる。面の data-step＝最初に見せる工程（0から数える） -->
+    <script type="application/json" id="steps">
+{
+ "ai-challenge": [
+  {"id": "ai-1", "src": "./assets/slides/aichallenge-team-kart.jpg", "t": "車両をチームで調整", "pos": "50% 40%"},
+  {"id": "ai-2", "src": "./assets/photos_candidates/11_aichallenge_evkart_a3.jpg", "t": "大会で使う実車のEVカート", "pos": "50% 60%"},
+  {"id": "ai-3", "src": "./assets/photos_candidates/12_aichallenge_evkart_run.jpg", "t": "お台場のコース", "pos": "50% 50%"},
+  {"id": "ai-4", "src": "./assets/slides/aichallenge-telemetry.jpg", "t": "自動運転で走る", "pos": "15% 45%"},
+  {"id": "ai-5", "src": "./assets/site/ai-award.jpg", "t": "表彰式", "pos": "50% 58%"},
+  {"id": "ai-6", "src": "./assets/aichallenge/team-pc.jpg", "t": "PCで走りを確かめる", "pos": "50% 34%"},
+  {"id": "ai-7", "src": "./assets/aichallenge/booth.jpg", "t": "4台で走る決勝", "pos": "38% 26%"},
+  {"id": "ai-8", "src": "./assets/aichallenge/members.jpg", "t": "コラボ企画のメンバーと", "pos": "50% 46%"}
+ ],
+ "monovision-2": [
+  {"id": "mv-1", "src": "./assets/photos_candidates/07_magp_tt02_rpi_bench.jpg", "t": "机の上で配線を試す", "pos": "50% 50%"},
+  {"id": "mv-2", "src": "./assets/photos_candidates/06_magp_tt02_wiring_oct.jpg", "t": "車体に組み込む", "pos": "50% 78%"},
+  {"id": "mv-3", "src": "./assets/photos_candidates/09_magp_multimeter.jpg", "t": "テスターで電気を確かめる", "pos": "50% 38%"},
+  {"id": "mv-4", "src": "./assets/photos_candidates/08_magp_wiring_hands.jpg", "t": "コネクタをつなぐ", "pos": "50% 50%"},
+  {"id": "mv-5", "src": "./assets/site/magp-adjust.jpg", "t": "走らせる前の調整", "pos": "40% 62%"},
+  {"id": "mv-6", "src": "./assets/slides/magp-tt02-vehicle.jpg", "t": "大会のコースを走る", "pos": "50% 62%"},
+  {"id": "mv-7", "src": "./assets/site/magp-cars.jpg", "t": "大会に集まった車両", "pos": "50% 70%"}
+ ],
+ "magp-log": [
+  {"id": "log-1", "src": "./assets/slides/magp-frame-a.jpg", "t": "白線を追っている", "pos": "50% 50%"},
+  {"id": "log-2", "src": "./assets/slides/magp-frame-b.jpg", "t": "白線が見えなくなる", "pos": "50% 50%"},
+  {"id": "log-3", "src": "./assets/slides/magp-frame-c.jpg", "t": "接触の場面", "pos": "50% 50%"},
+  {"id": "log-4", "src": "./assets/slides/magp-contact-detail.png", "t": "記録をグラフで確かめる", "pos": "62% 18%", "fit": "contain"}
+ ],
+ "openrc-kart": [
+  {"id": "kart-1", "src": "./assets/slides/kart-render.png", "t": "全体の設計", "pos": "50% 50%"},
+  {"id": "kart-2", "src": "./assets/slides/kart-as5600-exploded.png", "t": "センサー台の設計", "pos": "50% 50%", "fit": "contain"},
+  {"id": "kart-3", "src": "./assets/photos_candidates/05_openrc_3dprint_plate.jpg", "t": "3Dプリントした部品", "pos": "50% 55%"},
+  {"id": "kart-4", "src": "./assets/photos_candidates/01_openrc_chassis.jpg", "t": "車体", "pos": "50% 50%"},
+  {"id": "kart-5", "src": "./assets/photos_candidates/03_openrc_steering.jpg", "t": "ハンドルまわり", "pos": "50% 45%"},
+  {"id": "kart-6", "src": "./assets/photos_candidates/04_openrc_wheel_hub.jpg", "t": "車輪の取り付け", "pos": "50% 50%"},
+  {"id": "kart-7", "src": "./assets/slides/openrc-sidepods.jpg", "t": "仮組み", "pos": "50% 50%"}
+ ],
+ "supergt": [
+  {"id": "gt-1", "src": "./assets/photos_candidates/15_supergt_pit_56.jpg", "t": "最終戦のピット", "pos": "50% 62%"},
+  {"id": "gt-2", "src": "./assets/photos_candidates/17_supergt_grid_push_56.jpg", "t": "スタート位置へ押し出す", "pos": "50% 40%"},
+  {"id": "gt-3", "src": "./assets/photos_candidates/18_supergt_yt_56.jpg", "t": "取材した動画", "pos": "50% 50%"},
+  {"id": "gt-4", "src": "./assets/photos_candidates/16_supergt_3dmodel_56.jpg", "t": "来季用の3Dモデル", "pos": "50% 50%"}
+ ],
+ "media": [
+  {"id": "media-1", "src": "./assets/talk/screen.jpg", "t": "会場のスクリーン", "pos": "50% 35%"},
+  {"id": "media-2", "src": "./assets/talk/panel.jpg", "t": "モビリティショーで登壇", "pos": "62% 50%"},
+  {"id": "media-3", "src": "./assets/talk/group.jpg", "t": "登壇者と", "pos": "50% 45%"}
+ ],
+ "tsukuba": [
+  {"id": "tsukuba-1", "src": "./assets/slides/gt-asia1-thumb.jpg", "t": "ゲームでアジア1位", "pos": "50% 50%"},
+  {"id": "tsukuba-2", "src": "./assets/photos_candidates/14_mazda_tsukuba_roadster.jpg", "t": "実車で筑波を走る", "pos": "50% 68%"}
+ ],
+ "maintenance": [
+  {"id": "maint-1", "src": "./assets/site/learning.jpg", "t": "教材で仕組みを学ぶ", "pos": "50% 40%"},
+  {"id": "maint-2", "src": "./assets/photos_candidates/13_school_brake_service.jpg", "t": "実車でブレーキを整備", "pos": "50% 45%"}
+ ]
+}
+    </script>
+    <ul id="list" class="list">
+      <li><a class="item" href="#/works/ai-challenge" data-desc="Autoware 実車 EVカート 自律走行 Rosbag Pure Pursuit 予選3位 決勝4位 プレゼン賞 プレゼンテーション賞 ベスト4 リーダー NATC Tochigi drive LAB Zenn iASL 岐阜大学 アレックス研究室 コラボ B-CORE 複数台 動画"><span class="row"><span class="no">01</span><span class="meta">2026</span><span class="meta">Autoware</span><span class="tt"><span class="t">自動運転AIチャレンジ</span><span class="d">2年連続で決勝ベスト4。学生チームのリーダー</span></span></span></a></li>
+      <li><a class="item" href="#/works/monovision-2" data-desc="MAGP TT-02 Raspberry Pi 単眼 カメラ 白線追従 ラジコン PWM DualSense 統合予選7位 決勝進出 GitHub"><span class="row"><span class="no">02</span><span class="meta">2026</span><span class="meta">RC Car</span><span class="tt"><span class="t">自動運転ラジコンカー Monovision_2</span><span class="d">第4回 MAGP で統合予選7位、決勝に進出</span></span></span></a></li>
+      <li><a class="item" href="#/works/magp-log" data-desc="MAGP 走行ログ 解析 接触 実舵角 対地速度 1,973件 記録"><span class="row"><span class="no">03</span><span class="meta">2026</span><span class="meta">Log Analysis</span><span class="tt"><span class="t">走行ログの解析</span><span class="d">予選での接触の前に何が起きたかを、走行中の記録から調べた</span></span></span></a></li>
+      <li><a class="item" href="#/works/openrc-kart" data-desc="OpenRC 自作カート 小型カート 自動運転AIチャレンジ Autoware コミュニティ 実機 3Dプリント AS5600 LiDAR Pico 2 W IMU 製作中 CAD"><span class="row"><span class="no">04</span><span class="meta">2026</span><span class="meta">Prototype</span><span class="tt"><span class="t">小型自動運転カート OpenRC Autonomous Kart</span><span class="d">自動運転AIチャレンジのシステムをそのまま走らせる小型カート。製作中</span></span></span></a></li>
+      <li><a class="item" href="#/works/supergt" data-desc="SUPER GT GT300 KONDO RACING 56 GT-R シリーズチャンピオン もてぎ 学生広報 YouTube Instagram リール 動画編集 音声 ノイズ除去 Blender 3Dモデル"><span class="row"><span class="no">05</span><span class="meta">2026</span><span class="meta">PR &amp; Media</span><span class="tt"><span class="t">SUPER GT 2026 学生広報</span><span class="d">チャンピオンになった KONDO RACING #56 を取材し、動画で発信</span></span></span></a></li>
+      <li><a class="item" href="#/works/media" data-desc="ベストカーWeb 寄稿 ジャパンモビリティショー Bizweek 登壇 東京モビリティ会議 Zenn 記事 八戸北高校 探究 iASL 岐阜大学 アレックス研究室 質問 コラボ 特番 対話するスポーツカー シャコタン 整備士"><span class="row"><span class="no">06</span><span class="meta">2026</span><span class="meta">Media</span><span class="tt"><span class="t">ベストカーWeb寄稿・JMS Bizweek登壇</span><span class="d">ベストカーWeb に3本寄稿。ジャパンモビリティショーで登壇</span></span></span></a></li>
+      <li><a class="item" href="#/works/tsukuba" data-desc="バーチャルからリアルへの道 マツダ 筑波サーキット グランツーリスモ eスポーツ 青森県代表 アジア1位 世界8位 Daily Race C 動画 YouTube"><span class="row"><span class="no">07</span><span class="meta">2025</span><span class="meta">Driving</span><span class="tt"><span class="t">バーチャルからリアルへの道</span><span class="d">マツダのプログラムに選ばれ、筑波サーキットを実車で走った</span></span></span></a></li>
+      <li><a class="item" href="#/works/maintenance" data-desc="実車整備 故障診断 ブレーキ 足回り 電装 EV e-POWER 一級自動車工学科 整備士"><span class="row"><span class="no">08</span><span class="meta">2026</span><span class="meta">Automotive</span><span class="tt"><span class="t">実車整備・故障診断の実習</span><span class="d">ブレーキ・足回り・電装・EV の点検と故障診断</span></span></span></a></li>
+    </ul>
+    <p id="no-result" class="empty" hidden>該当する作品がありません。</p>
+  </section>
+
+  <!-- ===== 詳細：自動運転AIチャレンジ（メイン） ===== -->
+  <article id="w-ai-challenge" class="view work" hidden>
+    <a class="tbtn back" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M19.5 12H5.5M11 6l-6 6 6 6"/></svg>一覧へ戻る</a>
+    <header>
+      <p class="label"><time>2025–2026</time> / Autoware</p>
+      <h1 class="hero"><span class="hero-box">自動運転AIチャレンジ</span></h1>
+      <p class="hero">実車のEVカートを自動運転で走らせる大会です。学生チーム NATC Tochigi drive LAB のリーダーとして、2年連続で決勝ベスト4に入りました。</p>
+    </header>
+    <!-- 記録：反転フラップ式の表示（画面に入ると、数字が1枚ずつめくれて決まる）。dt＝何の記録か、dd＝値 -->
+    <dl class="rec" aria-label="記録">
+      <div><dt>2025年 予選</dt><dd>3位</dd></div>
+      <div><dt>2025年 決勝</dt><dd>4位</dd></div>
+      <div><dt>プレゼンテーション賞</dt><dd>2位</dd></div>
+      <div><dt>2026年 決勝</dt><dd>ベスト4</dd></div>
+    </dl>
+    <div class="body">
+      <h2>結果</h2>
+      <figure>
+        <!-- 差し替え：src を変えるだけ（縦長の写真2枚） -->
+        <div class="duo tall">
+          <img src="./assets/site/ai-award.jpg" width="725" height="966" loading="lazy" decoding="async" alt="表彰式で賞状を持っているところ">
+          <img src="./assets/site/ai-live.jpg" width="727" height="884" loading="lazy" decoding="async" alt="大会の配信画面。3 の表示が NATC Tochigi drive LAB">
+        </div>
+        <figcaption>表彰式／大会の配信画面</figcaption>
+      </figure>
+      <h2>大会の様子</h2>
+      <div class="mrow">
+        <figure class="clip">
+          <!-- 動画の差し替え：src（MP4・H.264）と poster（最初に見せる画像）。画面に入ると音なしで再生し、出ると止まる -->
+          <video class="vid" src="./assets/video/ai-run.mp4" poster="./assets/video/ai-run-poster.jpg" width="720" height="1280" muted loop playsinline preload="metadata" controls aria-label="走っているカートと、手前のモニターの動画"></video>
+          <figcaption>走るカートと、手前のモニター</figcaption>
+        </figure>
+        <div class="mcol">
+          <figure>
+            <img src="./assets/aichallenge/booth.jpg" width="925" height="694" loading="lazy" decoding="async" alt="4台のカートの映像と順位が映る中継画面">
+            <figcaption>4台が同時に走るレースの中継画面</figcaption>
+          </figure>
+          <figure>
+            <img src="./assets/photos_candidates/11_aichallenge_evkart_a3.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="自動運転AIチャレンジの実車EVカート">
+            <figcaption>大会で使う実車のEVカート</figcaption>
+          </figure>
+        </div>
+      </div>
+      <figure>
+        <div class="strip">
+          <img src="./assets/slides/aichallenge-team-kart.jpg" width="925" height="484" loading="lazy" decoding="async" alt="大会車両をチームで調整しているところ">
+          <img src="./assets/photos_candidates/12_aichallenge_evkart_run.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="自動運転AIチャレンジのコース">
+          <img src="./assets/site/data-check.jpg" width="342" height="192" loading="lazy" decoding="async" alt="車両のそばで PC を使って確認しているところ">
+        </div>
+        <figcaption>車両の調整／コース／車両のそばで PC を使った確認</figcaption>
+      </figure>
+      <h2>やったこと</h2>
+      <p>プログラミングの経験がないところから、自分のPCに開発環境を入れるところから始めました。</p>
+      <ul>
+        <li>ほかのチームの走行記録を再生して、自分たちの走りと比べ、どこに差があるかを探す</li>
+        <li>コースをなぞって走る仕組みを学び、設定値を調整する</li>
+        <li>試す回数を増やせるようにする</li>
+      </ul>
+      <p>運転の感覚を、記録の数値と設定値に置き換えて確かめる、という進め方をとりました。</p>
+      <figure>
+        <!-- 差し替え：src を変えるだけ -->
+        <img src="./assets/slides/aichallenge-telemetry.jpg" width="925" height="439" loading="lazy" decoding="async" alt="大会中継の画面。自動運転中、走行速度16.1 km/h の表示">
+        <figcaption>大会中継の画面</figcaption>
+      </figure>
+      <h2>ほかの大学とのコラボ企画</h2>
+      <p>岐阜大学の研究室 iASL のチームと一緒に、大会のシミュレーション環境で複数台を同時に走らせる企画を、全4戦行いました。</p>
+      <ul>
+        <li>2台の対決から始めて、4台での追い越しまで段階を踏んで試した</li>
+        <li>1台では見えなかった、車どうしの接触という課題に取り組んだ</li>
+      </ul>
+      <figure>
+        <!-- 差し替え：src を変えるだけ -->
+        <img src="./assets/aichallenge/members.jpg" width="925" height="694" loading="lazy" decoding="async" alt="メンバーの集合写真">
+        <figcaption>iASL のメンバーと</figcaption>
+      </figure>
+      <h2>関連リンク</h2>
+      <ul>
+        <li><a href="https://zenn.dev/degawa/articles/be03defbc51d7c" target="_blank" rel="noopener">Zenn：eモータースポーツ経験者が自動運転AIチャレンジをやってみた話<span class="sr-only">（新しいタブで開く）</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=UIYBGalH2QQ&amp;t=705s" target="_blank" rel="noopener">YouTube：iASL とのコラボ企画の特番<span class="sr-only">（新しいタブで開く）</span></a></li>
+        <li><a href="https://zenn.dev/p/iasl" target="_blank" rel="noopener">Zenn：岐阜大学 iASL<span class="sr-only">（新しいタブで開く）</span></a></li>
+        <li><a href="https://www.jsae.or.jp/jaaic/index/" target="_blank" rel="noopener">自動運転AIチャレンジ 公式ページ<span class="sr-only">（新しいタブで開く）</span></a></li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ===== 詳細：Monovision_2 ===== -->
+  <article id="w-monovision-2" class="view work" hidden>
+    <a class="tbtn back" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M19.5 12H5.5M11 6l-6 6 6 6"/></svg>一覧へ戻る</a>
+    <header>
+      <p class="label"><time>2026</time> / RC Car</p>
+      <h1 class="hero"><span class="hero-box">Monovision_2</span></h1>
+      <p class="hero">市販のラジコンカーに Raspberry Pi とカメラを載せ、白線をたどって自動で走るようにした車です。第4回 MAGP で統合予選7位、決勝に進みました。</p>
+    </header>
+    <!-- 記録：反転フラップ式の表示（画面に入ると、数字が1枚ずつめくれて決まる）。dt＝何の記録か、dd＝値 -->
+    <dl class="rec" aria-label="記録">
+      <div><dt>統合予選</dt><dd>7位</dd></div>
+      <div><dt>ぶつからずに続けて走った周</dt><dd>8周</dd></div>
+      <div><dt>いちばん速い周</dt><dd>25.23秒</dd></div>
+    </dl>
+    <div class="body">
+      <h2>つくり</h2>
+      <ul>
+        <li>Raspberry Pi とカメラ1台で、白線を見つける</li>
+        <li>ハンドルとモーターを、Raspberry Pi から直接動かす</li>
+        <li>車輪の回転を数えるセンサーと、ゲームコントローラーを付けた</li>
+      </ul>
+      <p>配線と組み込みは自分で行いました。プログラムは、すでにある白線追従のプログラムを土台に、Codex も使って手を入れました。</p>
+      <figure>
+        <div class="strip">
+          <!-- 差し替え：src を変えるだけ -->
+          <img src="./assets/photos_candidates/08_magp_wiring_hands.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="配線コネクタを手でつないでいるところ">
+          <img src="./assets/site/magp-adjust.jpg" width="925" height="694" loading="lazy" decoding="async" alt="小型車両を床に置いて調整しているところ">
+          <img src="./assets/slides/magp-tt02-vehicle.jpg" width="1288" height="966" loading="lazy" decoding="async" alt="コース上のMonovision_2">
+        </div>
+        <figcaption>配線／走らせる前の調整／コースを走る Monovision_2</figcaption>
+      </figure>
+      <h2>工夫</h2>
+      <p>操作してから車が反応するまでの遅れを減らすために、画像を処理する部分と、ハンドルやモーターに指令を出す部分を分けました。</p>
+      <p>Raspberry Pi の上でプログラムだけを比べると、指令が出るまでの待ち時間は 9.81ms から 0.48ms に縮まりました。</p>
+      <h2>結果</h2>
+      <figure>
+        <!-- 差し替え：src を変えるだけ -->
+        <img src="./assets/site/magp-cars.jpg" width="925" height="694" loading="lazy" decoding="async" alt="自動走行の小型車両が並んでいるところ">
+        <figcaption>大会に集まった自動走行の小型車両</figcaption>
+      </figure>
+      <h2>関連リンク</h2>
+      <ul>
+        <li><a href="https://github.com/degawa1013-gif/magp-autonomous-race-20261115" target="_blank" rel="noopener">GitHub：magp-autonomous-race-20261115<span class="sr-only">（新しいタブで開く）</span></a></li>
+        <li><a href="#/works/magp-log">予選での接触を調べた「走行ログの解析」</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ===== 詳細：MAGP 予選のログ解析 ===== -->
+  <article id="w-magp-log" class="view work" hidden>
+    <a class="tbtn back" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M19.5 12H5.5M11 6l-6 6 6 6"/></svg>一覧へ戻る</a>
+    <header>
+      <p class="label"><time>2026</time> / Log Analysis</p>
+      <h1 class="hero"><span class="hero-box">走行ログの解析</span></h1>
+      <p class="hero">MAGP の予選で車がコースの仕切りに触れた場面を、走行中に保存していた画像と指令の記録から調べました。</p>
+    </header>
+    <!-- 記録：反転フラップ式の表示（画面に入ると、数字が1枚ずつめくれて決まる）。dt＝何の記録か、dd＝値 -->
+    <dl class="rec" aria-label="記録">
+      <div><dt>調べた記録</dt><dd>1,973件</dd></div>
+      <div><dt>自動で走っていた時間</dt><dd>261秒</dd></div>
+    </dl>
+    <div class="body">
+      <h2>見えたこと</h2>
+      <p>自動で走っていた261秒のあいだに保存された記録1,973件を、順に突き合わせました。接触の少し前に、車のすぐ近くの白線がカメラから見えなくなり、ハンドルの指令はまっすぐに戻り、前へ進む指令はそのまま続いていました。</p>
+      <figure>
+        <div class="strip">
+          <!-- 差し替え：src を変えるだけ（車載カメラの保存画像3枚） -->
+          <img src="./assets/slides/magp-frame-a.jpg" width="617" height="463" loading="eager" alt="右カーブで白線を追っている車載カメラの画像">
+          <img src="./assets/slides/magp-frame-b.jpg" width="617" height="463" loading="eager" alt="近くの白線が見えなくなった車載カメラの画像">
+          <img src="./assets/slides/magp-frame-c.jpg" width="617" height="463" loading="eager" alt="仕切りが前をふさいでいる車載カメラの画像">
+        </div>
+        <figcaption>車載カメラの画像：白線を追う → 白線が見えなくなる → 接触</figcaption>
+      </figure>
+      <h2>記録できていたもの・測れていなかったもの</h2>
+      <ul>
+        <li>記録できていた：カメラの画像、ハンドルと前進の指令、車輪の回転から計算した速度、処理にかかった時間</li>
+        <li>測れていなかった：実際にタイヤが切れた角度、地面に対する速度、車の位置と向き</li>
+      </ul>
+      <p>タイヤの実際の角度と速度が分からないので、「車が曲がりきれなかった」のか「白線を見失った」のかを切り分けられませんでした。</p>
+    </div>
+  </article>
+
+  <!-- ===== 詳細：OpenRC Autonomous Kart（製作中） ===== -->
+  <article id="w-openrc-kart" class="view work" hidden>
+    <a class="tbtn back" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M19.5 12H5.5M11 6l-6 6 6 6"/></svg>一覧へ戻る</a>
+    <header>
+      <p class="label"><time>2026</time> / Prototype</p>
+      <h1 class="hero"><span class="hero-box">OpenRC Autonomous Kart</span></h1>
+      <p class="hero">自動運転AIチャレンジのシステムを、そのまま走らせられる小型カートを作っています。コミュニティの誰もが実機にさわれる環境をつくるためです。いまは製作の途中で、3Dプリンターで作った部品を仮に組んでいます。</p>
+    </header>
+    <!-- 記録：反転フラップ式の表示（画面に入ると、数字が1枚ずつめくれて決まる）。dt＝何の記録か、dd＝値 -->
+    <dl class="rec" aria-label="記録">
+      <div><dt>設計した部品</dt><dd>67種類</dd></div>
+      <div><dt>いまの段階</dt><dd>仮組み</dd></div>
+    </dl>
+    <div class="body">
+      <h2>つくり</h2>
+      <ul>
+        <li>自動運転AIチャレンジと同じシステムを、そのまま載せて走らせる</li>
+        <li>車体・車輪まわり・センサーの台を、3Dプリンターで作る</li>
+        <li>部品は CAD で設計し、試しに作った部品を実物に合わせて直す</li>
+        <li>距離、車の動き、ハンドルの角度、速度を測るセンサーを載せる</li>
+      </ul>
+      <figure>
+        <div class="strip">
+          <!-- 差し替え：src を変えるだけ -->
+          <img src="./assets/photos_candidates/01_openrc_chassis.jpg" width="1600" height="1200" loading="eager" alt="3Dプリントした車体">
+          <img src="./assets/photos_candidates/03_openrc_steering.jpg" width="1600" height="1200" loading="eager" alt="ハンドルまわり">
+          <img src="./assets/photos_candidates/05_openrc_3dprint_plate.jpg" width="1600" height="1200" loading="eager" alt="3Dプリントで作った部品">
+        </div>
+        <figcaption>車体／ハンドルまわり／3Dプリントした部品</figcaption>
+      </figure>
+      <figure>
+        <!-- 差し替え：src を変えるだけ -->
+        <img src="./assets/slides/kart-render.png" width="1601" height="1066" loading="lazy" decoding="async" alt="カートの CAD 図">
+        <figcaption>カート全体の設計図</figcaption>
+      </figure>
+      <figure>
+        <!-- 差し替え：src を変えるだけ -->
+        <img src="./assets/slides/kart-as5600-exploded.png" width="1800" height="1250" loading="lazy" decoding="async" alt="角度センサーの台の分解図">
+        <figcaption>角度センサーの台の設計</figcaption>
+      </figure>
+      <h2>進み具合</h2>
+      <p>設計図と組み立ての説明書を作り、部品を仮に組むところまで進みました。システムを載せて走らせるのは、これからです。</p>
+      <h2>AIの使い方</h2>
+      <p>部品の形や図面・説明書を作るのに、Claude Code と Codex を使いました。どんな車にするか、どの部品を使うか、採用するかどうかは自分で決め、試作して確かめています。</p>
+      <h2>関連リンク</h2>
+      <ul>
+        <li><a href="#/works/ai-challenge">自動運転AIチャレンジ</a></li>
+        <li><a href="https://github.com/degawa1013-gif" target="_blank" rel="noopener">GitHub<span class="sr-only">（新しいタブで開く）</span></a></li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ===== 詳細：SUPER GT 2026 学生広報 ===== -->
+  <article id="w-supergt" class="view work" hidden>
+    <a class="tbtn back" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M19.5 12H5.5M11 6l-6 6 6 6"/></svg>一覧へ戻る</a>
+    <header>
+      <p class="label"><time>2026.10–11</time> / PR &amp; Media</p>
+      <h1 class="hero"><span class="hero-box">SUPER GT 2026 学生広報</span></h1>
+      <p class="hero">SUPER GT の GT300クラスで2026年のチャンピオンになった KONDO RACING #56 を、学校の学生広報チームとして最終戦のもてぎで取材し、動画で発信しました。</p>
+    </header>
+    <!-- 記録：反転フラップ式の表示（画面に入ると、数字が1枚ずつめくれて決まる）。dt＝何の記録か、dd＝値 -->
+    <dl class="rec" aria-label="記録">
+      <div><dt>取材したチーム</dt><dd>チャンピオン</dd></div>
+      <div><dt>Instagram の動画</dt><dd>7本</dd></div>
+      <div><dt>YouTube の本編</dt><dd>1本</dd></div>
+    </dl>
+    <div class="body">
+      <h2>やったこと</h2>
+      <ul>
+        <li>聞くことと撮り方を前もって決め、現場の言葉が伝わる動画にした</li>
+        <li>YouTube の本編動画を作った</li>
+        <li>Instagram の短い動画を7本公開した</li>
+        <li>公開する前に、映像と結果の数字を確かめた</li>
+      </ul>
+      <figure>
+        <!-- 差し替え：src を変えるだけ -->
+        <img src="./assets/photos_candidates/17_supergt_grid_push_56.jpg" width="1449" height="966" loading="lazy" decoding="async" alt="グリッドへ#56 GT-Rを押し出す学生とメカニック">
+        <figcaption>スタート位置へ車両を押し出す学生とメカニック</figcaption>
+      </figure>
+      <h2>作った道具</h2>
+      <ul>
+        <li>サーキットの騒音の中で録った声を、AI のノイズ除去で聞きやすくした</li>
+        <li>チャンピオンが決まる条件をその場で計算する Web 画面を作った</li>
+        <li>来季の発信用に、#56 GT-R の 3Dモデルを作った</li>
+      </ul>
+      <figure>
+        <!-- 差し替え：src を変えるだけ -->
+        <img src="./assets/photos_candidates/18_supergt_yt_56.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="YouTube本編のサムネイル。監督への学生取材">
+        <figcaption>YouTube 本編「シリーズチャンピオン獲得 もてぎ戦」より</figcaption>
+      </figure>
+      <figure>
+        <!-- 差し替え：src を変えるだけ -->
+        <img src="./assets/photos_candidates/16_supergt_3dmodel_56.jpg" width="1400" height="725" loading="lazy" decoding="async" alt="Blenderで制作した#56 GT-Rの3Dモデル">
+        <figcaption>レースのあとに作った #56 GT-R の 3Dモデル</figcaption>
+      </figure>
+      <h2>関連リンク</h2>
+      <ul>
+        <li><a href="https://www.youtube.com/@nissanamtc" target="_blank" rel="noopener">YouTube：@nissanamtc<span class="sr-only">（新しいタブで開く）</span></a></li>
+        <li><a href="https://www.instagram.com/nissan.amtc/" target="_blank" rel="noopener">Instagram：@nissan.amtc<span class="sr-only">（新しいタブで開く）</span></a></li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ===== 詳細：ベストカーWeb寄稿・JMS Bizweek登壇 ===== -->
+  <article id="w-media" class="view work" hidden>
+    <a class="tbtn back" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M19.5 12H5.5M11 6l-6 6 6 6"/></svg>一覧へ戻る</a>
+    <header>
+      <p class="label"><time>2025–2026</time> / Media</p>
+      <h1 class="hero"><span class="hero-box">ベストカーWeb寄稿・JMS Bizweek登壇</span></h1>
+      <p class="hero">自動車整備を学ぶ学生が自動運転に挑戦する過程を、記事と登壇で発信しています。</p>
+    </header>
+    <!-- 記録：反転フラップ式の表示（画面に入ると、数字が1枚ずつめくれて決まる）。dt＝何の記録か、dd＝値 -->
+    <dl class="rec" aria-label="記録">
+      <div><dt>ベストカーWeb への寄稿</dt><dd>3本</dd></div>
+      <div><dt>登壇</dt><dd>1回</dd></div>
+      <div><dt>技術記事</dt><dd>1本</dd></div>
+    </dl>
+    <div class="body">
+      <h2>登壇</h2>
+      <p>2026年10月15日、ジャパンモビリティショー Bizweek 2026 の「東京モビリティ会議2026 with ベストカー」に登壇しました。</p>
+      <figure>
+        <!-- 差し替え：src を変えるだけ -->
+        <img src="./assets/talk/group.jpg" width="925" height="551" loading="lazy" decoding="async" alt="ステージに並んで手を振る登壇者">
+        <figcaption>登壇者の集合写真</figcaption>
+      </figure>
+      <figure>
+        <div class="duo">
+          <img src="./assets/talk/screen.jpg" width="610" height="322" loading="lazy" decoding="async" alt="会場のスクリーン。Japan Mobility Show Bizweek 2026、10月15日 10時30分から、東京モビリティ会議2026 with ベストカー">
+          <img src="./assets/talk/sign.jpg" width="400" height="90" loading="lazy" decoding="async" class="fit" alt="サインボードに書いた「出川 貴久」の署名">
+        </div>
+        <figcaption>会場のスクリーン／サインボードに書いた名前</figcaption>
+      </figure>
+      <h2>発信の記録</h2>
+      <ul>
+        <li>2026年11月：ベストカーWeb に寄稿「シャコタンにしたらクルマが『前を見失う』!? 整備を学ぶ学生が自動運転を研究する学生にガチ質問!!」</li>
+        <li>2026年10月：ベストカーWeb に寄稿「自動運転と『走る楽しさ』は両立できる!! 未来のスポーツカーに必要なコトを学生が本気出して考えてみた!!」</li>
+        <li>2026年10月：ジャパンモビリティショー Bizweek 2026「東京モビリティ会議2026 with ベストカー」に登壇</li>
+        <li>2026年9月：ベストカーWeb に寄稿「プログラミングなんて知らなかった!! 自動車整備を学ぶ専門学校生が『AI自動運転』に挑戦中!!」</li>
+        <li>2026年：岐阜大学 iASL とのコラボ企画の特番</li>
+        <li>2025年12月：Zenn に技術記事「eモータースポーツ経験者が自動運転AIチャレンジをやってみた話」</li>
+        <li>母校の八戸北高校で、自動運転を題材にした探究活動に関わっています</li>
+      </ul>
+      <h2>関連リンク</h2>
+      <ul>
+        <li><a href="https://bestcarweb.jp/feature/column/1686089" target="_blank" rel="noopener">ベストカーWeb 第3弾<span class="sr-only">（新しいタブで開く）</span></a></li>
+        <li><a href="https://bestcarweb.jp/feature/column/1667344" target="_blank" rel="noopener">ベストカーWeb 第2弾<span class="sr-only">（新しいタブで開く）</span></a></li>
+        <li><a href="https://bestcarweb.jp/feature/column/1644552" target="_blank" rel="noopener">ベストカーWeb 第1弾<span class="sr-only">（新しいタブで開く）</span></a></li>
+        <li><a href="https://www.youtube.com/live/0LSKaUfbdlQ" target="_blank" rel="noopener">YouTube：東京モビリティ会議2026 with ベストカー<span class="sr-only">（新しいタブで開く）</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=UIYBGalH2QQ&amp;t=705s" target="_blank" rel="noopener">YouTube：iASL とのコラボ企画の特番<span class="sr-only">（新しいタブで開く）</span></a></li>
+        <li><a href="https://zenn.dev/degawa/articles/be03defbc51d7c" target="_blank" rel="noopener">Zenn：技術記事<span class="sr-only">（新しいタブで開く）</span></a></li>
+        <li><a href="https://zenn.dev/p/iasl" target="_blank" rel="noopener">Zenn：岐阜大学 iASL<span class="sr-only">（新しいタブで開く）</span></a></li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ===== 詳細：バーチャルからリアルへの道 ===== -->
+  <article id="w-tsukuba" class="view work" hidden>
+    <a class="tbtn back" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M19.5 12H5.5M11 6l-6 6 6 6"/></svg>一覧へ戻る</a>
+    <header>
+      <p class="label"><time>2025.04</time> / Driving</p>
+      <h1 class="hero"><span class="hero-box">バーチャルからリアルへの道</span></h1>
+      <p class="hero">グランツーリスモの競技を経て、マツダのプログラム「バーチャルからリアルへの道」に選ばれ、筑波サーキットを実車で走りました。</p>
+    </header>
+    <!-- 記録：反転フラップ式の表示（画面に入ると、数字が1枚ずつめくれて決まる）。dt＝何の記録か、dd＝値 -->
+    <dl class="rec" aria-label="記録">
+      <div><dt>アジア</dt><dd>1位</dd></div>
+      <div><dt>世界</dt><dd>8位</dd></div>
+      <div><dt>タイム</dt><dd>3'35.317</dd></div>
+      <div><dt>青森県代表</dt><dd>2年連続</dd></div>
+    </dl>
+    <div class="body">
+      <h2>経緯</h2>
+      <ul>
+        <li>2023年：全国都道府県対抗eスポーツ選手権 青森県代表</li>
+        <li>2024年：同選手権 青森県代表</li>
+        <li>2024年12月：オンラインのタイムトライアルでアジア1位・世界8位</li>
+        <li>2025年4月：「バーチャルからリアルへの道」に選ばれ、筑波サーキットを実車で走る</li>
+      </ul>
+      <h2>アジア1位の走行</h2>
+      <figure class="video">
+        <!-- 動画の差し替え：data-yt に YouTube の動画 ID、img にサムネイル。http/https で開いているときはその場で再生、ファイルを直接開いているときは YouTube を新しいタブで開く -->
+        <button type="button" class="yt" data-yt="OLDQT9gVgBE" aria-label="動画を再生：Daily Race C 3'35.317（アジア1位・世界8位）"><img src="./assets/slides/gt-asia1-thumb.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Daily Race C の走行動画のサムネイル"></button>
+        <figcaption><a href="https://www.youtube.com/watch?v=OLDQT9gVgBE" target="_blank" rel="noopener">YouTube で開く<span class="sr-only">（新しいタブで開く）</span></a></figcaption>
+      </figure>
+      <figure class="plain">
+        <!-- 受け取ったリーダーボードの画面から、見出しと1位の行だけを切り出したもの -->
+        <div class="wide" tabindex="0" role="group" aria-label="リーダーボードの画像（せまい画面では横にスクロールできます）"><img src="./assets/slides/gt-asia1-leaderboard.png" width="1313" height="127" loading="lazy" decoding="async" alt="リーダーボードの1位の行。FSH_Degawa、3分35秒317、Ford GT Race Car '18"></div>
+        <figcaption>順位表</figcaption>
+      </figure>
+      <h2>関連リンク</h2>
+      <ul>
+        <li><a href="https://www.youtube.com/watch?v=OLDQT9gVgBE" target="_blank" rel="noopener">YouTube：アジア1位の走行<span class="sr-only">（新しいタブで開く）</span></a></li>
+        <li><a href="#/works/ai-challenge">自動運転AIチャレンジ</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ===== 詳細：実車整備・故障診断の実習 ===== -->
+  <article id="w-maintenance" class="view work" hidden>
+    <a class="tbtn back" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M19.5 12H5.5M11 6l-6 6 6 6"/></svg>一覧へ戻る</a>
+    <header>
+      <p class="label"><time>2026</time> / Automotive</p>
+      <h1 class="hero"><span class="hero-box">実車整備・故障診断の実習</span></h1>
+      <p class="hero">日産栃木自動車大学校 一級自動車工学科で、実車の点検・整備と故障診断を学んでいます。</p>
+    </header>
+    <!-- 記録：反転フラップ式の表示（画面に入ると、数字が1枚ずつめくれて決まる）。dt＝何の記録か、dd＝値 -->
+    <dl class="rec" aria-label="記録">
+      <div><dt>二級整備士 取得予定</dt><dd>2027年</dd></div>
+      <div><dt>一級整備士 取得予定</dt><dd>2029年</dd></div>
+    </dl>
+    <div class="body">
+      <h2>実習の範囲</h2>
+      <p>ブレーキ・足回り・電装・EV の点検と故障診断に取り組んでいます。</p>
+      <h2>資格の予定</h2>
+      <ul>
+        <li>2027年：国家二級自動車整備士を取得予定</li>
+        <li>2029年3月：卒業予定・国家一級自動車整備士を取得予定</li>
+      </ul>
+      <h2>関連リンク</h2>
+      <ul>
+        <li><a href="https://www.nissan-gakuen.ac.jp/tochigi/" target="_blank" rel="noopener">日産栃木自動車大学校<span class="sr-only">（新しいタブで開く）</span></a></li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ===== プロフィール =====
+       1つの活動＝ <div class="org">：左に写真（.org-ph。写真がないときは .org-ph.txt に短い名前）、右に名前（h3）・ひとことの説明（.org-p）・年ごとのできごと（.tl） -->
+  <section id="v-profile" class="view work" hidden>
+    <header class="pf-head">
+      <div class="pf-photo"><img src="./assets/site/profile.jpg" width="444" height="370" alt="出川 貴久の写真"></div>
+      <div class="pf-name">
+        <p class="label">Profile</p>
+        <h1 class="hero"><span class="hero-box">出川 貴久</span></h1>
+        <p class="hero">日産栃木自動車大学校 一級自動車工学科 / 自動運転競技・試作</p>
+      </div>
+    </header>
+    <div class="body">
+      <p class="pf-intro">青森県八戸市出身。日産栃木自動車大学校で自動車の整備を学びながら、プログラミング未経験から自動運転の競技に挑戦しています。整備の知識とプログラミングを組み合わせて、自分の手でクルマを動かすことに取り組んでいます。</p>
+      <figure>
+        <div class="strip">
+          <!-- 差し替え：src を変えるだけ -->
+          <img src="./assets/site/learning.jpg" width="725" height="966" loading="lazy" decoding="async" alt="自動車技術の教材を使って学習しているところ">
+          <img src="./assets/site/test-bench.jpg" width="257" height="193" loading="lazy" decoding="async" alt="小型車両と PC を使った検証の環境">
+          <img src="./assets/site/data-check.jpg" width="342" height="192" loading="lazy" decoding="async" alt="車両のそばで PC を使って確認しているところ">
+        </div>
+        <figcaption>教材での学習／小型車両と PC での検証／車両のそばでの確認</figcaption>
+      </figure>
+
+      <section class="pf-group">
+        <h2 class="pf-h band">学校</h2>
+        <div class="org">
+          <a class="org-ph" href="#/works/maintenance" tabindex="-1" aria-hidden="true"><img src="./assets/thumbs/brake.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 45%"></a>
+          <div class="org-tx">
+            <h3 class="org-h">日産栃木自動車大学校 一級自動車工学科</h3>
+            <p class="org-p">4年制の学科で、自動車の整備と故障診断を、実車を使って学んでいます。</p>
+            <ul class="tl">
+              <li><time>2027年</time><span>国家二級自動車整備士を取得予定</span></li>
+              <li><time>2029年3月</time><span>卒業予定・国家一級自動車整備士を取得予定</span></li>
+            </ul>
+            <p class="org-l"><a class="to-work" href="#/works/maintenance">作品を見る →</a><a class="to-work" href="https://www.nissan-gakuen.ac.jp/tochigi/" target="_blank" rel="noopener">学校のサイト<span class="sr-only">（新しいタブで開く）</span></a></p>
+          </div>
+        </div>
+        <div class="org">
+          <span class="org-ph txt" aria-hidden="true"><b>八戸北高校</b></span>
+          <div class="org-tx">
+            <h3 class="org-h">青森県立八戸北高等学校</h3>
+            <p class="org-p">青森県八戸市の出身です。卒業後も、自動運転を題材にした探究活動に関わっています。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="pf-group">
+        <h2 class="pf-h band">チーム・制作</h2>
+        <div class="org">
+          <a class="org-ph" href="#/works/ai-challenge" tabindex="-1" aria-hidden="true"><img src="./assets/thumbs/ai-award.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 58%"></a>
+          <div class="org-tx">
+            <h3 class="org-h">NATC Tochigi drive LAB</h3>
+            <p class="org-p">自動運転AIチャレンジに出ている学生チームで、リーダーを務めています。</p>
+            <ul class="tl">
+              <li><time>2025年</time><span>予選3位・決勝4位・プレゼンテーション賞2位</span></li>
+              <li><time>2026年</time><span>4台が同時に走る決勝で、ベスト4</span></li>
+              <li><time>2026年</time><span>岐阜大学 iASL と<a href="https://www.youtube.com/watch?v=UIYBGalH2QQ&amp;t=705s" target="_blank" rel="noopener">コラボ企画</a></span></li>
+            </ul>
+            <p class="org-l"><a class="to-work" href="#/works/ai-challenge">作品を見る →</a></p>
+          </div>
+        </div>
+        <div class="org">
+          <a class="org-ph" href="#/works/monovision-2" tabindex="-1" aria-hidden="true"><img src="./assets/thumbs/magp-cars.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 70%"></a>
+          <div class="org-tx">
+            <h3 class="org-h">Monovision_2</h3>
+            <p class="org-p">白線をたどって自動で走るラジコンカーです。</p>
+            <ul class="tl">
+              <li><time>2026年11月</time><span>第4回 MAGP で統合予選7位・決勝進出</span></li>
+            </ul>
+            <p class="org-l"><a class="to-work" href="#/works/monovision-2">作品を見る →</a><a class="to-work" href="https://github.com/degawa1013-gif/magp-autonomous-race-20261115" target="_blank" rel="noopener">GitHub<span class="sr-only">（新しいタブで開く）</span></a></p>
+          </div>
+        </div>
+        <div class="org">
+          <a class="org-ph" href="#/works/supergt" tabindex="-1" aria-hidden="true"><img src="./assets/thumbs/gt-pit.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 62%"></a>
+          <div class="org-tx">
+            <h3 class="org-h">SUPER GT 2026 学生広報チーム</h3>
+            <p class="org-p">学校の学生広報チームとして、レースを取材して動画で発信しました。</p>
+            <ul class="tl">
+              <li><time>2026年10–11月</time><span>KONDO RACING #56 の最終戦で、企画・取材・動画編集を担当</span></li>
+            </ul>
+            <p class="org-l"><a class="to-work" href="#/works/supergt">作品を見る →</a></p>
+          </div>
+        </div>
+        <div class="org">
+          <a class="org-ph" href="#/works/openrc-kart" tabindex="-1" aria-hidden="true"><img src="./assets/thumbs/kart-photo.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="org-tx">
+            <h3 class="org-h">OpenRC Autonomous Kart</h3>
+            <p class="org-p">自動運転AIチャレンジのシステムを、そのまま走らせられる小型カートです。コミュニティの誰もが実機にさわれる環境をつくるために作っています。</p>
+            <ul class="tl">
+              <li><time>2026年11月〜</time><span>製作中</span></li>
+            </ul>
+            <p class="org-l"><a class="to-work" href="#/works/openrc-kart">作品を見る →</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="pf-group">
+        <h2 class="pf-h band">モータースポーツ</h2>
+        <div class="org">
+          <a class="org-ph" href="#/works/tsukuba" tabindex="-1" aria-hidden="true"><img src="./assets/thumbs/gt-asia1.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="org-tx">
+            <h3 class="org-h">グランツーリスモ</h3>
+            <p class="org-p">eスポーツの大会に、青森県の代表として出場しました。</p>
+            <ul class="tl">
+              <li><time>2023年</time><span>全国都道府県対抗eスポーツ選手権 青森県代表</span></li>
+              <li><time>2024年</time><span>同選手権 青森県代表</span></li>
+              <li><time>2024年12月</time><span>オンラインのタイムトライアルで<a href="https://www.youtube.com/watch?v=OLDQT9gVgBE" target="_blank" rel="noopener">アジア1位</a></span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="org">
+          <a class="org-ph" href="#/works/tsukuba" tabindex="-1" aria-hidden="true"><img src="./assets/thumbs/tsukuba.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 68%"></a>
+          <div class="org-tx">
+            <h3 class="org-h">マツダ「バーチャルからリアルへの道」</h3>
+            <p class="org-p">ゲームの競技を経て、実車で走りました。</p>
+            <ul class="tl">
+              <li><time>2025年4月</time><span>筑波サーキットを実車で走る</span></li>
+            </ul>
+            <p class="org-l"><a class="to-work" href="#/works/tsukuba">作品を見る →</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="pf-group">
+        <h2 class="pf-h band">発信・登壇</h2>
+        <div class="org">
+          <a class="org-ph" href="#/works/media" tabindex="-1" aria-hidden="true"><img src="./assets/thumbs/talk-panel.jpg" alt="" loading="lazy" decoding="async" style="object-position:62% 50%"></a>
+          <div class="org-tx">
+            <h3 class="org-h">ジャパンモビリティショー Bizweek 2026</h3>
+            <p class="org-p">「東京モビリティ会議2026 with ベストカー」に登壇しました。</p>
+            <ul class="tl">
+              <li><time>2026年10月</time><span><a href="https://www.youtube.com/live/0LSKaUfbdlQ" target="_blank" rel="noopener">登壇</a></span></li>
+            </ul>
+            <p class="org-l"><a class="to-work" href="#/works/media">作品を見る →</a></p>
+          </div>
+        </div>
+        <div class="org">
+          <span class="org-ph txt" aria-hidden="true"><b>ベストカーWeb</b></span>
+          <div class="org-tx">
+            <h3 class="org-h">ベストカーWeb</h3>
+            <p class="org-p">自動運転への挑戦について、3本の記事を書きました。</p>
+            <ul class="tl">
+              <li><time>2026年9月</time><span><a href="https://bestcarweb.jp/feature/column/1644552" target="_blank" rel="noopener">「プログラミングなんて知らなかった!! 自動車整備を学ぶ専門学校生が『AI自動運転』に挑戦中!!」</a></span></li>
+              <li><time>2026年10月</time><span><a href="https://bestcarweb.jp/feature/column/1667344" target="_blank" rel="noopener">「自動運転と『走る楽しさ』は両立できる!! 未来のスポーツカーに必要なコトを学生が本気出して考えてみた!!」</a></span></li>
+              <li><time>2026年11月</time><span><a href="https://bestcarweb.jp/feature/column/1686089" target="_blank" rel="noopener">「シャコタンにしたらクルマが『前を見失う』!? 整備を学ぶ学生が自動運転を研究する学生にガチ質問!!」</a></span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="org">
+          <span class="org-ph txt" aria-hidden="true"><b>Zenn</b></span>
+          <div class="org-tx">
+            <h3 class="org-h">Zenn</h3>
+            <ul class="tl">
+              <li><time>2025年12月</time><span><a href="https://zenn.dev/degawa/articles/be03defbc51d7c" target="_blank" rel="noopener">「eモータースポーツ経験者が自動運転AIチャレンジをやってみた話」</a></span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="pf-group">
+        <h2 class="pf-h band">使っているもの</h2>
+        <ul class="tl tools">
+          <li><time>プログラム</time><span>Python・OpenCV</span></li>
+          <li><time>自動運転のソフト</time><span>Autoware / ROS</span></li>
+          <li><time>小型コンピュータ</time><span>Raspberry Pi・Pico 2 W</span></li>
+          <li><time>ものづくり</time><span>3Dプリンター・CAD・Blender</span></li>
+          <li><time>開発の道具</time><span>Git / GitHub・Claude Code・Codex</span></li>
+        </ul>
+      </section>
+
+      <a class="cta" href="#/">作品一覧を見る<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M4.5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  </div>
+</div>
+</main>
+
+<footer class="footer">作ったもの by 出川 貴久</footer>
+</div>
+
+<!-- 折り順：詳細・プロフィールの節の見出しの一覧（下のスクリプトが見出しから作る。広い画面だけ表示） -->
+<nav id="toc" class="toc" aria-label="このページの見出し" hidden><p class="toc-h" aria-hidden="true">Steps</p><ol></ol></nav>
+
+<!-- 右上の折れた角：押すと紙を裏返す（配色を切り替える）。パソコン幅だけ。スマホでは Setting から -->
+<button type="button" id="flip" class="flip" aria-label="紙を裏返す（配色を切り替える）" title="紙を裏返す"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.5a8 8 0 0 1 14-3.2M19.5 14.5a8 8 0 0 1-14 3.2"/><path d="M19 2.5v4.2h-4.2M5 21.5v-4.2h4.2"/></svg></button>
+
+<div id="pop-search" popover class="pop" role="dialog" aria-labelledby="pop-search-t">
+  <h2 id="pop-search-t" class="pop-t">検索</h2>
+  <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 20.5 20.5"/><path d="M7.5 10.5a3 3 0 0 1 3-3"/></svg><span class="sr-only">作品名・説明で検索</span><input id="q" type="search" placeholder="作品名・説明で検索" autocomplete="off" aria-controls="list"></label>
+  <p id="q-status" class="pop-s" aria-live="polite"></p>
+  <div class="pop-a"><button type="button" class="tbtn" popovertarget="pop-search" popovertargetaction="hide">閉じる</button></div>
+</div>
+
+<div id="pop-settings" popover class="pop" role="dialog" aria-labelledby="pop-settings-t">
+  <h2 id="pop-settings-t" class="pop-t">設定</h2>
+  <div class="srow"><div><span id="m-s" class="srow-t">文字のパラパラ</span><span id="m-s-d" class="srow-d">工程の名前が変わるときの動き</span></div><div class="seg" role="group" aria-labelledby="m-s" aria-describedby="m-s-d"><button type="button" data-text="fold" aria-pressed="true">折り紙</button><button type="button" data-text="scramble" aria-pressed="false">文字化け</button><button type="button" data-text="off" aria-pressed="false">オフ</button></div></div>
+  <div class="srow"><div><span id="m-w" class="srow-t">折りの動き</span><span id="m-w-d" class="srow-d">めくる・折る・開く動き</span></div><button type="button" class="switch" role="switch" aria-checked="true" aria-labelledby="m-w" aria-describedby="m-w-d" id="sw-fold"><span class="h"></span></button></div>
+  <div class="srow"><div><span id="m-c" class="srow-t">配色</span><span id="m-c-d" class="srow-d">紙を裏返す</span></div><div class="seg" role="group" aria-labelledby="m-c" aria-describedby="m-c-d"><button type="button" data-scheme="white" aria-pressed="true">白×青</button><button type="button" data-scheme="blue" aria-pressed="false">青ベース</button></div></div>
+  <div class="pop-a"><button type="button" class="tbtn" popovertarget="pop-settings" popovertargetaction="hide">閉じる</button></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],root=document.documentElement;
+const items=$$('.item'),views=$$('.view'),facets=$$('.fc'),listEl=$('#list'),miuraEl=$('#miura');
+const textMode=()=>root.dataset.motionText;            /* fold（折り紙）| scramble（文字化け）| off */
+const foldOn=()=>root.dataset.motionFold==='on';       /* 折りの動き（シート・鶴・行・写真） */
+const norm=s=>s.normalize('NFKC').toLowerCase();
+const clamp01=v=>Math.min(1,Math.max(0,v));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let view='';
+
+/* 作品のデータは一覧の行から読む。行ごとに「降りてくる青い紙」（行の中身の写し）も作る */
+const W={};
+items.forEach(a=>{
+  const slug=a.getAttribute('href').split('/').pop(),h1=$('#w-'+slug+' h1'),metas=a.querySelectorAll('.meta'),row=a.querySelector('.row');
+  a.dataset.slug=slug;
+  a.dataset.search=norm(a.textContent+' '+(a.dataset.desc||''));
+  W[slug]={no:a.querySelector('.no').textContent,title:h1.textContent,cat:metas[1]?metas[1].textContent:'',href:a.getAttribute('href')};
+  const f=document.createElement('span');f.className='flapface';f.setAttribute('aria-hidden','true');f.append(row.cloneNode(true));a.append(f);
+});
+/* 行の向き（平行四辺形の傾き）は、見えている行だけで交互にする */
+function relean(){let k=0;$$('li',listEl).forEach(li=>{if(li.hidden)return;li.classList.toggle('alt',k%2===1);li.style.setProperty('--i',k++)})}
+
+/* ===== 文字のパラパラ ① 文字化け：乱れた英数字が左から順に元へ戻る（設定で選んだときだけ） =====
+   英数字と最小限の記号だけで乱す（カタカナは使わない）。日本語の位置は全角英数字にして幅のぶれを抑える */
+const NARROW=[...'0123456789ABCDEF/_-:.'],WIDE=[...'０１２３４５６７８９ＡＢＣＤＥＦ／＿－：．'],LN=/[\p{L}\p{N}]/u;
+const glyph=c=>{if(!LN.test(c))return c;const p=c.codePointAt(0)>0x2e7f?WIDE:NARROW;return p[Math.random()*p.length|0]};
+const textNodes=(el,keep)=>{
+  const out=[],tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+  for(let n=tw.nextNode();n;n=tw.nextNode()){
+    if(!keep(n).trim())continue;
+    const sk=n.parentElement&&n.parentElement.closest('.sr-only,svg');
+    if(sk&&(sk===el||el.contains(sk)))continue;
+    out.push(n);
+  }
+  return out;
+};
+const SCR=(()=>{
+  const jobs=new Map(),orig=new WeakMap(),blocks=new Map(),noop=()=>{};
+  let raf=0,lastG=0;
+  const texts=el=>textNodes(el,n=>orig.has(n)?orig.get(n):n.nodeValue);
+  const blockOf=el=>{for(let p=el.parentElement;p;p=p.parentElement){const d=getComputedStyle(p).display;if(d!=='inline'&&d!=='contents')return p}return null};
+  function measure(el){
+    const rects=el.getClientRects();
+    if(!rects.length)return null;
+    if(getComputedStyle(el).display==='inline'){
+      if(rects.length===1)return{mode:'inline',w:rects[0].width};
+      const b=blockOf(el);
+      return b?{mode:'block',b,h:b.getBoundingClientRect().height}:null;
+    }
+    const r=el.getBoundingClientRect();
+    return{mode:'box',w:r.width,h:r.height};
+  }
+  function lock(el,m){
+    if(m.mode==='inline'){
+      const st=el.style,prev=[st.display,st.width,st.whiteSpace];
+      st.display='inline-block';st.width=m.w+'px';st.whiteSpace='nowrap';
+      return()=>{st.display=prev[0];st.width=prev[1];st.whiteSpace=prev[2]};
+    }
+    const t=m.mode==='block'?m.b:el;
+    let L=blocks.get(t);
+    if(!L){L={n:0,prev:[t.style.width,t.style.height]};blocks.set(t,L);t.style.height=m.h+'px';if(m.mode==='box')t.style.width=m.w+'px'}
+    L.n++;
+    let done=false;
+    return()=>{if(done)return;done=true;if(--L.n>0)return;blocks.delete(t);t.style.width=L.prev[0];t.style.height=L.prev[1]};
+  }
+  function finish(el){const j=jobs.get(el);if(!j)return;jobs.delete(el);j.nodes.forEach(x=>{if(x.n.nodeValue!==x.final)x.n.nodeValue=x.final});j.unlock()}
+  const conflicts=el=>jobs.forEach((j,e)=>{if(e!==el&&(e.contains(el)||el.contains(e)))finish(e)});
+  function start(el,o,m,now){
+    const ns=texts(el);
+    el.classList.remove('sc-wait');
+    if(!ns.length)return;
+    const finals=ns.map(n=>{if(!orig.has(n))orig.set(n,n.nodeValue);return orig.get(n)});
+    const total=finals.reduce((a,s)=>a+[...s].filter(c=>LN.test(c)).length,0);
+    if(!total)return;
+    const hold=o.hold!==undefined?o.hold:(o.fast?10:60);
+    const span=o.span!==undefined?o.span:(o.fast?Math.min(380,80+total*10):Math.min(620,160+total*14));
+    const per=span/total,t0=now+(o.delay||0)+hold;
+    let gi=0;
+    const nodes=ns.map((n,k)=>{
+      const chars=[...finals[k]],res=chars.map(c=>LN.test(c)?t0+(gi++)*per+Math.random()*40:0),cur=chars.map(glyph);
+      n.nodeValue=cur.join('');
+      return{n,chars,res,cur,final:finals[k]};
+    });
+    jobs.set(el,{nodes,unlock:m?lock(el,m):noop});
+  }
+  function tick(now){
+    raf=0;
+    const refresh=now-lastG>46;
+    if(refresh)lastG=now;
+    jobs.forEach((j,el)=>{
+      if(!el.isConnected){jobs.delete(el);j.unlock();return}
+      let done=true;
+      j.nodes.forEach(x=>{
+        let out='';
+        for(let i=0;i<x.chars.length;i++){
+          if(now>=x.res[i]){out+=x.chars[i];continue}
+          done=false;
+          if(refresh)x.cur[i]=glyph(x.chars[i]);
+          out+=x.cur[i];
+        }
+        if(x.n.nodeValue!==out)x.n.nodeValue=out;
+      });
+      if(done){jobs.delete(el);j.unlock()}
+    });
+    if(jobs.size)raf=requestAnimationFrame(tick);
+  }
+  function runMany(its){
+    its.forEach(({el})=>{conflicts(el);finish(el)});
+    const ms=its.map(({el})=>measure(el)),now=performance.now();
+    its.forEach(({el,o},k)=>start(el,o||{},ms[k],now));
+    if(jobs.size&&!raf)raf=requestAnimationFrame(tick);
+  }
+  return{runMany,finish,stopAll:()=>[...jobs.keys()].forEach(finish)};
+})();
+
+/* ===== 文字のパラパラ ② 折り紙（標準）：文字を2字ほどのかたまりに分け、紙片が縦に返って文字が出る =====
+   ・動かす間だけ、文字をかたまりごとの <span class="fl"> に分ける。終わったら（止めたときも）必ず元の文字に戻す
+   ・分ける前に各文字の行を測っておき、同じ位置で改行する（動いている間に行の折り返しが変わらないように）
+   ・返す順番が来たかたまりにだけ動きを付ける（同時に動く数を少なく保つ）。リンクなどの子要素はそのまま */
+const FLAP=(()=>{
+  const live=new Map(),rng=document.createRange();
+  let raf=0;
+  const texts=el=>textNodes(el,n=>n.nodeValue).filter(n=>!n.parentElement.closest('.fl'));
+  const wide=ch=>ch.codePointAt(0)>0x2e7f?1:.5;                 /* 全角は1、半角は0.5 として、2 ぐらいで区切る */
+  function finish(el){const j=live.get(el);if(!j)return;live.delete(el);j.restore()}
+  const conflicts=el=>live.forEach((j,e)=>{if(e!==el&&(e.contains(el)||el.contains(e)))finish(e)});
+  function measure(el){
+    if(!el.getClientRects().length)return null;
+    return texts(el).map(n=>{
+      const chars=[...n.nodeValue],tops=[];let off=0;
+      chars.forEach(ch=>{rng.setStart(n,off);rng.setEnd(n,off+ch.length);off+=ch.length;const r=rng.getClientRects();tops.push(r.length&&r[0].width?[r[0].left,r[0].top]:null)});
+      return{n,chars,tops};
+    });
+  }
+  function start(el,o,m,now){
+    el.classList.remove('sc-wait');
+    if(!m||!m.length)return;
+    const fast=!!o.fast,per=o.per||(fast?24:34),swaps=[],chunks=[];
+    let last=null,lines=1;
+    m.forEach(({n,chars,tops})=>{
+      const h=document.createElement('span');h.className='fl-w';
+      let cur=null,acc=0;
+      chars.forEach((ch,i)=>{
+        /* 前の文字より左へ戻り、かつ下にある文字は、次の行の先頭（文字の大きさがちがっても、倒れている途中でも誤らない） */
+        const top=tops[i];
+        if(top){if(last&&top[0]<last[0]-1&&top[1]>last[1]+2){h.append(document.createElement('br'));lines++;cur=null}last=top}
+        if(!ch.trim()){h.append(ch);cur=null;return}
+        if(!cur||acc>=2){cur=document.createElement('span');cur.className='fl';h.append(cur);chunks.push(cur);acc=0}
+        cur.textContent+=ch;acc+=wide(ch);
+      });
+      n.replaceWith(h);swaps.push([h,n]);
+    });
+    if(!chunks.length){swaps.forEach(([h,n])=>h.replaceWith(n));return}
+    const prev=el.style.whiteSpace,t0=now+(o.delay||0),steps=Math.min(chunks.length,48);
+    if(lines>1)el.style.whiteSpace='nowrap';
+    if(fast)el.classList.add('fl-fast');
+    const restore=()=>{swaps.forEach(([h,n])=>{if(h.isConnected)h.replaceWith(n)});el.style.whiteSpace=prev;el.classList.remove('fl-fast')};
+    live.set(el,{chunks,next:0,t0,per,end:t0+steps*per+(fast?260:340)+50,restore});
+  }
+  function tick(now){
+    raf=0;
+    live.forEach((j,el)=>{
+      if(!el.isConnected){live.delete(el);return}
+      while(j.next<j.chunks.length&&now>=j.t0+Math.min(j.next,48)*j.per)j.chunks[j.next++].classList.add('go');
+      if(now>=j.end)finish(el);
+    });
+    if(live.size)raf=requestAnimationFrame(tick);
+  }
+  function runMany(its){
+    its.forEach(({el})=>{conflicts(el);finish(el)});
+    const ms=its.map(({el})=>measure(el)),now=performance.now();
+    its.forEach(({el,o},k)=>start(el,o||{},ms[k],now));
+    if(live.size&&!raf)raf=requestAnimationFrame(tick);
+  }
+  return{runMany,finish,stopAll:()=>[...live.keys()].forEach(finish)};
+})();
+
+/* 設定で選んだ方の動きで文字を出す。list：[{el,o}]。o = {delay, fast, …} */
+const TXT={
+  runMany(list){
+    const its=list.filter(x=>x&&x.el&&x.el.isConnected),m=textMode();
+    if(m==='fold')FLAP.runMany(its);
+    else if(m==='scramble')SCR.runMany(its);
+    else its.forEach(({el})=>el.classList.remove('sc-wait'));
+  },
+  set(el,text,o){if(!el)return;FLAP.finish(el);SCR.finish(el);el.textContent=text;this.runMany([{el,o}])},
+  stopAll(){FLAP.stopAll();SCR.stopAll()}
+};
+
+/* 画面に入った見出し・写真を開く（IntersectionObserver・threshold 0.1）。
+   切り替え直後に見えているものはすぐ、下にあるものはスクロールで入ったときに動く */
+let io=null,waiting=[],sweepRaf=0;
+const curView=()=>views.find(x=>!x.hidden);
+function clearWait(){$$('.sc-wait').forEach(e=>e.classList.remove('sc-wait'));$$('.unf-wait,.unf-go').forEach(e=>e.classList.remove('unf-wait','unf-go'));$$('.rec-wait').forEach(e=>REC.show(e));waiting=[]}
+/* 途中へ飛んだときなどに通り過ぎた（画面より上にある）待ちの要素は、動かさずにそのまま出す */
+function sweep(){
+  sweepRaf=0;
+  if(!waiting.length)return;
+  waiting=waiting.filter(e=>{
+    if(!e.classList.contains('sc-wait')&&!e.classList.contains('unf-wait')&&!e.classList.contains('rec-wait'))return false;
+    if(e.getBoundingClientRect().bottom>=0)return true;
+    if(e.classList.contains('rec-wait'))REC.show(e);
+    e.classList.remove('sc-wait','unf-wait');if(io)io.unobserve(e);
+    return false;
+  });
+}
+addEventListener('scroll',()=>{if(waiting.length&&!sweepRaf)sweepRaf=requestAnimationFrame(sweep)},{passive:true});
+function playBand(el){el.classList.remove('go');void el.offsetWidth;el.classList.add('go')}
+function reveal(list){
+  const tx=[];
+  list.forEach(el=>{
+    if(el.classList.contains('band'))playBand(el);
+    if(el.classList.contains('unf')&&el.classList.contains('unf-wait')){el.classList.remove('unf-wait');el.classList.add('unf-go')}
+    if(el.classList.contains('rec-wait'))REC.play(el);
+    if(el.hasAttribute('data-scramble'))tx.push(el);
+  });
+  TXT.runMany(tx.map((el,i)=>({el,o:{delay:Math.min(i*60,600)}})));
+}
+function observeView(v){
+  if(io){io.disconnect();io=null}
+  clearWait();
+  if(!v)return;
+  const tm=textMode()!=='off',fm=foldOn();
+  if(!tm&&!fm)return;
+  const els=[...(tm?$$('[data-scramble]',v).filter(e=>e.textContent.trim()&&!e.closest('.flapface')):[]),...(fm?$$('.band,.unf,.rec',v):[])].filter((e,i,a)=>a.indexOf(e)===i);
+  if(!('IntersectionObserver' in window)){reveal(els);return}
+  els.forEach(e=>{if(tm&&e.hasAttribute('data-scramble'))e.classList.add('sc-wait');if(e.classList.contains('unf'))e.classList.add('unf-wait');if(e.classList.contains('rec'))REC.prime(e)});
+  waiting=els.slice();
+  const ob=new IntersectionObserver(es=>{
+    const hits=[];
+    es.forEach(en=>{if(!en.isIntersecting)return;ob.unobserve(en.target);if(en.target.classList.contains('sc-wait')||en.target.classList.contains('unf-wait')||en.target.classList.contains('rec-wait')||en.target.classList.contains('band'))hits.push(en.target)});
+    if(!hits.length)return;
+    hits.sort((a,b)=>(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING)?-1:1);
+    reveal(hits);
+  },{threshold:.1});
+  els.forEach(e=>ob.observe(e));
+  io=ob;
+}
+
+/* 文字は、内容が変わるときだけめくる（写真の面の工程の名前・本の工程の名前・記録の数字・メニューの Profile／Works）。
+   見出しや本文のように変わらない文字は動かさない */
+
+/* ===== 写真のシート：ミウラ折り =====
+   平行四辺形の面（辺の長さ a・b、鋭角 67.5°）を敷きつめた紙。折れ角 θ（0＝平ら、90°＝たたみきった状態）ひとつで全体の形が決まる。
+     高さ H = a·sinθ·sinγ　　行の間隔 S = b·cosθ·tanγ / √(1+cos²θ·tan²γ)
+     列の間隔 L = a·√(1−sin²θ·sin²γ)　　ジグザグのずれ V = b / √(1+cos²θ·tan²γ)
+   頂点 P(c,r) = ( c·L + (r が奇数なら V), r·S, (c が奇数なら H) )。
+   面は「傾けた四角形」で、上の辺の向き・斜めの辺の向き・面の向きの3本を並べた行列（matrix3d）で置く。
+   平らなとき（θ=0）は translate と skewX だけになり、立体の扱いをやめる（写真と文字がにじまない）。
+   面の明るさは、面の向きと光の向きから決める（平らなときも、わずかに折れている紙のように列ごとに少し変える） */
+const M=(()=>{
+  const stage=$('.miura-stage'),el=miuraEl,fcs=facets;
+  const G=67.5*Math.PI/180,SG=Math.sin(G),TG=Math.tan(G),K=1/TG,RAD=Math.PI/180,REST=7*RAD;
+  const LIGHT=(v=>{const l=Math.hypot(...v);return v.map(x=>x/l)})([-.42,-.5,.76]);
+  let cols=4,rows=3,a=0,S0=0,V0=0,b=0,gap=3,hx=0,base=0,sc=0,anim=0,raf=0,laid=false,is3d=false;
+  /* 札の文字は <i> で包む（札は面と一緒に傾くので、文字だけ逆に傾けてまっすぐに戻す）。かすみの一枚（.mv）も足す */
+  fcs.forEach(f=>$$('.fc-tag b,.fc-tag span',f).forEach(e=>{const i=document.createElement('i');i.textContent=e.textContent;e.textContent='';e.append(i)}));
+  const veil=document.createElement('i');veil.className='mv';veil.setAttribute('aria-hidden','true');el.append(veil);
+  const fold=t=>{const st=Math.sin(t),ct=Math.cos(t),den=Math.sqrt(1+ct*ct*TG*TG);return{H:a*st*SG,S:b*ct*TG/den,L:a*Math.sqrt(1-st*st*SG*SG),V:b/den}};
+  /* 面 (c,r) の3本の向き：f1＝上の辺（長さ1）、v＝斜めの辺（面の高さ S0 あたり）、n＝面の向き */
+  function frame(F,c,r){
+    const dz=((c+1)%2?F.H:0)-(c%2?F.H:0),f1=[F.L/a,0,dz/a];
+    const v=[(((r+1)%2?F.V:0)-(r%2?F.V:0))/S0,F.S/S0,0];
+    let n=[-f1[2]*v[1],f1[2]*v[0],f1[0]*v[1]];const nl=Math.hypot(n[0],n[1],n[2]);n=[n[0]/nl,n[1]/nl,n[2]/nl];
+    return{f1,v,n};
+  }
+  function layout(){
+    const Wd=stage.clientWidth;
+    if(!Wd)return;
+    cols=Wd>=660?4:3;rows=Math.ceil(fcs.length/cols);
+    const ratio=cols===4?1.2:1.14;                    /* 面の幅 ÷ 高さ */
+    S0=Math.round(Wd/(cols*ratio+K));V0=S0*K;a=(Wd-V0)/cols;b=S0/SG;
+    gap=cols===4?3:2;hx=gap/2/SG;                     /* 面の間のすき間（折り目） */
+    const w=a-2*hx,h=S0-gap,kh=K*h,f2=x=>x.toFixed(2);
+    el.style.height=rows*S0+'px';
+    el.classList.toggle('is-small',cols===3);
+    fcs.forEach((f,i)=>{
+      const c=i%cols,r=(i/cols)|0,lean=r%2,inn=f.firstElementChild;
+      f._c=c;f._r=r;
+      f.style.width=f2(w)+'px';f.style.height=f2(h)+'px';
+      inn.style.width=f2(w+kh)+'px';inn.style.left=lean?f2(-kh)+'px':'0';
+      f.classList.toggle('lean-a',!lean);f.classList.toggle('lean-b',!!lean);
+    });
+    laid=true;
+  }
+  function pose(t){
+    if(!laid)return;
+    const flat=t<1e-4;
+    if(is3d===flat){is3d=!flat;el.classList.toggle('is-3d',is3d)}
+    const F=fold(t),Fs=fold(Math.max(t,REST)),g2=gap/2;
+    const cx=(cols*a+V0-cols*F.L-F.V)/2,cy=rows*(S0-F.S)/2,cz=-F.H/2,p=x=>x.toFixed(5),q=x=>x.toFixed(2);
+    fcs.forEach(f=>{
+      const c=f._c,r=f._r,lean=r%2;
+      if(flat)f.style.transform=`translate(${q(c*a+hx+(lean?V0-K*g2:K*g2))}px,${q(r*S0+g2)}px) skewX(${lean?-22.5:22.5}deg)`;
+      else{
+        const{f1,v,n}=frame(F,c,r);
+        const tx=c*F.L+(lean?F.V:0)+hx*f1[0]+g2*v[0]+cx,ty=r*F.S+hx*f1[1]+g2*v[1]+cy,tz=(c%2?F.H:0)+hx*f1[2]+g2*v[2]+cz;
+        f.style.transform=`matrix3d(${p(f1[0])},${p(f1[1])},${p(f1[2])},0,${p(v[0])},${p(v[1])},${p(v[2])},0,${p(n[0])},${p(n[1])},${p(n[2])},0,${q(tx)},${q(ty)},${q(tz)},1)`;
+      }
+      const ns=frame(Fs,c,r).n,k=(ns[0]*LIGHT[0]+ns[1]*LIGHT[1]+ns[2]*LIGHT[2])/LIGHT[2];
+      const br=Math.round(Math.min(1.22,Math.max(.56,1+(k-1)*.9))*50)/50;
+      if(f._br!==br){f._br=br;f.style.filter=br===1?'':`brightness(${br})`}
+    });
+    el.style.transform=flat?'':`rotateX(${(t/RAD*.3).toFixed(2)}deg)`;
+  }
+  const apply=()=>pose(Math.max(base,sc));
+  /* 開く：たたんだ状態（from 度）から平らへ。見かけの幅が滑らかに広がるように進める */
+  function deploy(from,dur){
+    cancelAnimationFrame(anim);anim=0;
+    if(!laid)layout();
+    if(!foldOn()){base=0;apply();return}
+    const t0=performance.now(),a0=from*RAD,w0=Math.sqrt(1-Math.pow(Math.sin(a0)*SG,2));
+    const ez=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+    const at=x=>{const w=w0+(1-w0)*ez(x);return Math.asin(Math.min(1,Math.sqrt(Math.max(0,1-w*w))/SG))};
+    const step=now=>{const x=Math.min(1,(now-t0)/dur);base=x<1?at(x):0;apply();anim=x<1?requestAnimationFrame(step):0};
+    base=a0;apply();anim=requestAnimationFrame(step);
+  }
+  const hold=from=>{if(!laid)layout();base=foldOn()?from*RAD:0;apply()};
+  /* ページを下へ進めて、シートが画面の上へ出ていくにつれて、たたまれていく（戻すと開く） */
+  function onScroll(){
+    raf=0;
+    let t=0;
+    if(view==='list'&&foldOn()&&laid){const r=stage.getBoundingClientRect(),out=clamp01((-r.top-r.height*.2)/(r.height*.7));t=out*out*50*RAD}
+    if(Math.abs(t-sc)>1e-4){sc=t;if(!anim)apply()}
+  }
+  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(onScroll)},{passive:true});
+  let rz=0;
+  addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>{layout();apply()})});
+  return{layout,deploy,hold,refresh(){layout();if(!foldOn())base=0;sc=0;apply();onScroll()}};
+})();
+
+/* 工程の写真の並び（<script id="steps">）。詳細ページの写真（本）が、この順に1枚ずつ見せる。写真の面は動かさない */
+const STEPS=JSON.parse($('#steps').textContent);
+const stepSrc=(s,size)=>`./assets/steps/${size}/${s.id}.jpg`;
+const decodeImg=im=>im.decode?im.decode().catch(()=>{}):Promise.resolve();
+
+/* ===== めくる②：記録は反転フラップ式の表示（駅や競技場の表示のように、1枚ずつめくれて数字が決まる） =====
+   数字は少し前の数字から順にめくれて、本当の値で止まる。数字以外の文字は、空のタイルが1回めくれて出る */
+const REC=(()=>{
+  $$('.rec dd').forEach(dd=>{
+    const v=dd.textContent.trim(),sr=document.createElement('span'),w=document.createElement('span');
+    sr.className='sr-only';sr.textContent=v;w.className='sfw';w.setAttribute('aria-hidden','true');
+    for(const ch of v){const c=document.createElement('i');c.className='sf'+(/[0-9]/.test(ch)?' d':/[\s.,:'’・\/]/.test(ch)?' p':'');c.textContent=c.dataset.v=ch;w.append(c)}
+    dd.textContent='';dd.append(sr,w);
+  });
+  const cellsOf=dl=>$$('.sf:not(.p)',dl);
+  const half=(c,from,to,dur,ease)=>c.animate([{transform:`rotateX(${from}deg)`},{transform:`rotateX(${to}deg)`}],{duration:dur,easing:ease}).finished.catch(()=>{});
+  async function flipCell(c,swap,dur,ok){await half(c,0,90,dur/2,'ease-in');if(!ok())return;swap();await half(c,-90,0,dur/2,'ease-out')}
+  function prime(dl){dl.classList.add('rec-wait');dl._tk=(dl._tk||0)+1;cellsOf(dl).forEach(c=>{c.textContent=c.dataset.v;c.classList.add('h')})}
+  function show(dl){dl.classList.remove('rec-wait');dl._tk=(dl._tk||0)+1;cellsOf(dl).forEach(c=>{c.getAnimations().forEach(a=>a.cancel());c.textContent=c.dataset.v;c.classList.remove('h')})}
+  async function play(dl){
+    dl.classList.remove('rec-wait');
+    const tk=dl._tk=(dl._tk||0)+1,ok=()=>dl._tk===tk;
+    await Promise.all(cellsOf(dl).map(async(c,k)=>{
+      await wait(k*55);
+      if(!ok())return;
+      const v=c.dataset.v;
+      if(c.classList.contains('d')){
+        const t=+v,len=4+(k*3)%5;let d=(t-len+1+20)%10;
+        c.textContent=String(d);c.classList.remove('h');
+        for(let s=1;s<len;s++){if(!ok())return;d=(d+1)%10;const n=d;await flipCell(c,()=>{c.textContent=String(n)},96,ok)}
+      }else await flipCell(c,()=>c.classList.remove('h'),220,ok);
+    }));
+    if(ok())cellsOf(dl).forEach(c=>{c.textContent=c.dataset.v;c.classList.remove('h')});
+  }
+  return{prime,show,play};
+})();
+
+/* ===== 一覧の行と写真の面：触れた作品（hover・focus）を選ぶ =====
+   選んだ行には青い紙が降り、同じ作品の面は札が開く。ほかの面は、上に重ねた一枚（.mv）で白くかすむ */
+let active=null,hit=null,clearT=0;
+function relight(){
+  const filtered=!!hit&&hit.size<items.length;
+  facets.forEach(f=>{const s=f.dataset.slug;f.classList.toggle('on',s===active);f.classList.toggle('lit',active?s===active:filtered&&hit.has(s))});
+  miuraEl.classList.toggle('dim',!!active);
+  miuraEl.classList.toggle('dim2',!active&&filtered);
+}
+function setActive(slug){
+  if(active===slug)return;
+  active=slug;
+  items.forEach(a=>{
+    const on=a.dataset.slug===slug;
+    if(on&&!a.hasAttribute('data-shown'))a.setAttribute('data-shown','');
+    else if(!on&&a.hasAttribute('data-shown'))a.removeAttribute('data-shown');
+  });
+  relight();
+}
+[...items,...facets].forEach(a=>{
+  /* 同じ作品の面から面へ移るときに青い紙がばたつかないよう、離れてから少しだけ待って戻す */
+  const enter=()=>{clearTimeout(clearT);setActive(a.dataset.slug)},leave=()=>{clearTimeout(clearT);clearT=setTimeout(()=>{if(active===a.dataset.slug)setActive(null)},80)};
+  a.addEventListener('mouseenter',enter);a.addEventListener('focus',enter);
+  a.addEventListener('mouseleave',leave);a.addEventListener('blur',leave);
+});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&active)setActive(null)});
+
+/* ===== 詳細の写真：工程の写真を1枚ずつ見せる =====
+   最初は、ホームの写真の面と同じ工程を見せる。‹ › か、写真の左右をタップ（スワイプ）で前後の工程へ。写真は動かさず入れ替えるだけ */
+const holder=$('.holder'),card=$('#card'),heroL=$('#hero-l'),heroR=$('#hero-r'),cardNo=$('#card-no');
+const BK=(()=>{
+  const box=$('#bk'),prev=$('#bk-prev'),next=$('#bk-next'),num=$('#bk-n'),ttl=$('#bk-t');
+  /* epoch＝開いているページが変わったかの印（写真の読み込みを待っている間に別のページを開いたら、入れ替えをやめる） */
+  let st=[],i=0,epoch=0,slug='';
+  const setImg=(im,s)=>{im.src=stepSrc(s,1280);im.style.objectPosition=s.pos||'50% 50%';im.classList.toggle('contain',s.fit==='contain')};
+  function cap(talk){
+    num.textContent=(i+1)+'/'+st.length;
+    if(talk)TXT.set(ttl,st[i].t,{fast:true});else ttl.textContent=st[i].t;
+    prev.setAttribute('aria-disabled',String(i===0));next.setAttribute('aria-disabled',String(i===st.length-1));
+    heroL.alt=W[slug].title+'：'+st[i].t;
+  }
+  function show(k){i=k;setImg(heroL,st[i]);setImg(heroR,st[i]);cap(false)}
+  async function go(dir){
+    const j=i+dir,ep=epoch;
+    if(j<0||j>=st.length)return;
+    const im=new Image();im.src=stepSrc(st[j],1280);await decodeImg(im);   /* 読み込んでから入れ替える（白く抜けないように） */
+    if(ep!==epoch||i+dir!==j)return;
+    i=j;setImg(heroL,st[i]);setImg(heroR,st[i]);cap(true);
+  }
+  function open(sl){
+    epoch++;slug=sl;st=STEPS[sl]||[];
+    box.hidden=st.length<2;card.classList.toggle('can',st.length>1);
+    if(!st.length)return;
+    const f=document.querySelector(`.fc[data-slug="${sl}"]`),k=f?+f.dataset.step||0:0;
+    show(Math.max(0,Math.min(st.length-1,k)));
+  }
+  prev.addEventListener('click',()=>go(-1));
+  next.addEventListener('click',()=>go(1));
+  box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}else if(e.key==='ArrowRight'){e.preventDefault();go(1)}});
+  let px=null;
+  card.addEventListener('pointerdown',e=>{px=e.clientX});
+  card.addEventListener('pointercancel',()=>{px=null});
+  card.addEventListener('pointerup',e=>{
+    if(px===null||st.length<2)return;
+    const dx=e.clientX-px;px=null;
+    if(Math.abs(dx)>40){go(dx<0?1:-1);return}
+    const r=card.getBoundingClientRect();go(e.clientX<r.left+r.width/2?-1:1);
+  });
+  return{open,stop(){epoch++}};
+})();
+function setHero(slug){
+  cardNo.textContent=W[slug].no;
+  card.classList.add('is-shut');void card.offsetWidth;
+  BK.open(slug);
+  if(foldOn())requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.remove('is-shut')));
+  else card.classList.remove('is-shut');
+}
+
+/* YouTube の動画：クリックでサイト内再生（http/https のとき）。ファイルを直接開いているときは YouTube を新しいタブで開く */
+$$('.yt').forEach(b=>b.addEventListener('click',()=>{
+  const id=b.dataset.yt,watch='https://www.youtube.com/watch?v='+id;
+  if(!/^https?:$/.test(location.protocol)){window.open(watch,'_blank','noopener');return}
+  const f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label')||'YouTube';
+  f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+  b.hidden=true;b.after(f);
+}));
+const resetVideos=()=>$$('.video iframe').forEach(f=>{const b=f.previousElementSibling;f.remove();if(b)b.hidden=false});
+/* 手元の動画（.vid）：画面に半分以上入ったら音なしで再生、出たら止める（動きを切っているときは、再生ボタンを押すまで止まったまま） */
+if('IntersectionObserver' in window){
+  const vo=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting&&foldOn()){const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}else v.pause()}),{threshold:.5});
+  $$('.vid').forEach(v=>vo.observe(v));
+}
+
+/* ===== 折り順：いまの画面の節の見出し（h2）から、右の一覧を作る。読み進めた位置に合わせて印を変える ===== */
+const toc=$('#toc'),tocList=toc.querySelector('ol');
+let tocHs=[],tocRaf=0;
+function syncToc(){
+  tocRaf=0;
+  if(toc.hidden)return;
+  /* いまの節＝画面の上から 38% の線を越えた最後の見出し。ページの終わりが近づくと線を下げていき、最後の短い節にも順に当たるようにする */
+  const max=document.documentElement.scrollHeight-innerHeight,t=max>0?clamp01((scrollY-(max-innerHeight*.6))/(innerHeight*.6)):1,line=innerHeight*(.38+.62*t);
+  let cur=-1;
+  tocHs.forEach((h,i)=>{if(h.getBoundingClientRect().top<line)cur=i});
+  [...tocList.children].forEach((li,i)=>{li.classList.toggle('is-done',i<cur);li.classList.toggle('is-cur',i===cur);li.firstChild.toggleAttribute('aria-current',i===cur)});
+}
+function buildToc(v){
+  tocList.textContent='';
+  tocHs=v&&view!=='list'?$$('.body h2',v):[];
+  toc.hidden=tocHs.length<2;
+  tocHs.forEach(h=>{
+    const li=document.createElement('li'),a=document.createElement('a');
+    a.href='#';a.textContent=h.textContent;
+    a.addEventListener('click',e=>{e.preventDefault();h.scrollIntoView({behavior:foldOn()?'smooth':'auto',block:'start'})});
+    li.append(a);tocList.append(li);
+  });
+  syncToc();
+}
+addEventListener('scroll',()=>{if(!toc.hidden&&!tocRaf)tocRaf=requestAnimationFrame(syncToc)},{passive:true});
+
+/* ページ切替（#/ 一覧、#/works/〇〇 詳細、#/profile プロフィール）。古い形式（#works・#profile・#work/〇〇）も受け付ける */
+const OLD=[[/^#works?$/,'#/'],[/^#profile$/,'#/profile'],[/^#work\/([\w-]+)$/,'#/works/$1']];
+let first=true;
+function route(){
+  const h=location.hash;
+  for(const[re,to]of OLD)if(re.test(h)){location.replace(h.replace(re,to));return}
+  if(h&&!h.startsWith('#/'))return;
+  const p=h.slice(2),slug=p.startsWith('works/')?p.slice(6):'';
+  const key=W[slug]?slug:p==='profile'?'profile':'list';
+  const el=W[key]?$('#w-'+key):$('#v-'+key);
+  const changed=view!==key;view=key;
+  views.forEach(v=>v.hidden=v!==el);
+  const home=$('#rail-home'),toList=key==='profile',lt=toList?'Works':'Profile',lbl=$('#rail-home-label');
+  home.href=toList?'#/':'#/profile';
+  home.setAttribute('aria-label',toList?'作品一覧':'プロフィール');
+  home.dataset.to=toList?'works':'profile';
+  if(lbl.textContent!==lt)TXT.set(lbl,lt,{fast:true});
+  holder.hidden=!W[key];
+  document.title=(W[key]?W[key].title:toList?'プロフィール':'作品一覧')+' | 出川 貴久';
+  if(!changed)return;
+  setActive(null);resetVideos();scrollTo(0,0);
+  if(W[key])setHero(key);else BK.stop();
+  if(key==='list'){
+    relean();M.layout();
+    if(first){
+      /* 最初は、写真とフォントの読み込みを少し待ってから大きく開く（開く途中で読み込みが重ならないように） */
+      M.hold(76);
+      const imgs=$$('img',miuraEl).map(i=>i.decode?i.decode().catch(()=>{}):0);
+      const txt=$('.flap').textContent+$('#v-list').textContent;
+      const fonts=document.fonts&&document.fonts.load?[300,500].map(w=>document.fonts.load(w+' 16px "Noto Sans JP"',txt).catch(()=>{})):[];
+      Promise.race([Promise.all([...imgs,...fonts]),new Promise(r=>setTimeout(r,1200))]).then(()=>setTimeout(()=>{if(view==='list')M.deploy(76,1900)},80));
+    }else M.deploy(46,900);
+    if(foldOn()){listEl.classList.remove('is-in');void listEl.offsetWidth;listEl.classList.add('is-in')}
+  }
+  first=false;
+  buildToc(el);
+  observeView(el);
+  CR.refresh();
+}
+addEventListener('hashchange',route);
+
+/* 検索：作品名・分類・説明で絞り込む（空白区切りで複数語。一覧以外で打ったら一覧へ戻る）。当てはまらない作品の面は白くかすむ */
+const q=$('#q'),qs=$('#q-status'),none=$('#no-result');
+q.addEventListener('input',()=>{
+  if(view!=='list')location.hash='#/';
+  const ks=norm(q.value.trim()).split(/\s+/).filter(Boolean);
+  hit=new Set();
+  items.forEach(a=>{const ok=ks.every(k=>a.dataset.search.includes(k));a.parentElement.hidden=!ok;if(ok)hit.add(a.dataset.slug)});
+  listEl.classList.remove('is-in');relean();relight();
+  qs.textContent=ks.length?hit.size+'件の作品が見つかりました':'';
+  none.hidden=hit.size>0;
+});
+
+/* ポップアップの開閉状態をメニューのボタンへ反映。検索は開いたら入力欄へ */
+$$('.tab[popovertarget]').forEach(b=>{
+  const p=document.getElementById(b.getAttribute('popovertarget'));
+  p.addEventListener('toggle',e=>{const open=e.newState==='open';b.setAttribute('aria-expanded',open);if(open)p.querySelector('input')?.focus()});
+});
+
+/* 設定：文字のパラパラ（折り紙／文字化け／オフ）と折りの動きを保存。切り替えたら今の画面にすぐ反映 */
+const saveMotion=()=>{try{localStorage.setItem('motion2',JSON.stringify({text:root.dataset.motionText,fold:root.dataset.motionFold}))}catch(e){}};
+const textBtns=$$('.seg [data-text]');
+const syncText=()=>textBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.text===textMode())));
+textBtns.forEach(b=>b.addEventListener('click',()=>{TXT.stopAll();root.dataset.motionText=b.dataset.text;syncText();saveMotion();observeView(curView())}));
+syncText();
+const swFold=$('#sw-fold');
+swFold.setAttribute('aria-checked',String(foldOn()));
+swFold.addEventListener('click',()=>{
+  const v=!foldOn();
+  root.dataset.motionFold=v?'on':'off';swFold.setAttribute('aria-checked',String(v));saveMotion();
+  card.classList.remove('is-shut');listEl.classList.remove('is-in');BK.stop();
+  observeView(curView());M.refresh();CR.refresh();
+});
+
+/* 配色：白×青（紙の表）／青ベース（紙を裏返す）。選んだ配色はブラウザに保存し、ブラウザのテーマ色も合わせる */
+const META=$('meta[name="theme-color"]');
+function applyScheme(c,save){
+  root.dataset.scheme=c;
+  $$('.seg [data-scheme]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scheme===c)));
+  if(META)META.setAttribute('content',c==='blue'?'#FFFFFF':'#0134A3');
+  if(save)try{localStorage.setItem('scheme',c)}catch(e){}
+}
+/* 紙を裏返す：次の配色の紙の色をした一枚が、左の辺を軸に画面をおおい、配色を入れ替えてから、右の辺を軸に開いて去る */
+const turn=document.createElement('div');
+turn.className='turn';turn.hidden=true;turn.setAttribute('aria-hidden','true');document.body.append(turn);
+let flipping=false;
+function flipTo(c){
+  if(c===root.dataset.scheme||flipping)return;
+  if(!foldOn()||!turn.animate){applyScheme(c,true);return}
+  flipping=true;
+  const P='perspective(2400px) ',E='cubic-bezier(.4,0,.2,1)';
+  turn.style.background=c==='blue'?'#0134A3':'#FFFFFF';turn.style.transformOrigin='0 50%';turn.hidden=false;
+  turn.animate([{transform:P+'rotateY(92deg)'},{transform:P+'rotateY(0deg)'}],{duration:280,easing:E,fill:'forwards'}).onfinish=()=>{
+    applyScheme(c,true);
+    turn.style.transformOrigin='100% 50%';
+    turn.animate([{transform:P+'rotateY(0deg)'},{transform:P+'rotateY(-92deg)'}],{duration:320,easing:E,fill:'forwards'}).onfinish=()=>{
+      turn.hidden=true;turn.getAnimations().forEach(x=>x.cancel());flipping=false;
+    };
+  };
+}
+$$('.seg [data-scheme]').forEach(b=>b.addEventListener('click',()=>flipTo(b.dataset.scheme)));
+$('#flip').addEventListener('click',()=>flipTo(root.dataset.scheme==='blue'?'white':'blue'));
+applyScheme(root.dataset.scheme==='blue'?'blue':'white',false);
+
+/* ===== 折り鶴：開く量（0＝折り上がった形、1＝開ききった形）に合わせて、ピースが1枚ずつ返って分解図のように開く =====
+   開く量 = ページのスクロール量。鶴に触れている間と、ページを開いた直後も動く。上へ戻せば折り上がる。
+   CRANE_PLAN：ピースごとの [返る回数, 返る軸の向き(度), 横の移動, 縦の移動, 回転(度), 動き出す位置]。移動の単位は SVG の座標（鶴の幅が 920）
+   返る＝軸のまわりに裏返す（裏返ると、紙の裏＝地の色に線だけの形になる）。動かすのは transform だけ */
+const CRANE_PLAN={
+  beak:[1,-14,-74,-128,-14,0],cap:[1,0,-16,-196,0,.04],eye:[0,0,26,-150,0,.07],neck:[1,37,-52,-66,7,.12],
+  wingT:[1,-70,34,-176,9,.18],wingR:[1,-27,84,-118,-12,.22],wingL:[1,-21,-86,52,-8,.28],tail:[1,-20,112,-34,10,.32],
+  rb:[1,-19,96,62,8,.36],core:[1,0,0,-8,0,.42],wheelL:[0,0,-40,124,-18,.46],wheelR:[0,0,44,124,18,.48],
+  roadL:[0,0,-64,186,-4,.5],roadM:[0,0,0,196,0,.5],roadR:[0,0,64,186,4,.5]
+};
+const CR=(()=>{
+  const link=$('.crane-link'),svg=link&&link.querySelector('.crane');
+  if(!svg)return{refresh(){},intro(){}};
+  const ps=$$('.pc',svg).map(g=>{const v=CRANE_PLAN[g.dataset.p]||[0,0,0,0,0,0],bb=g.getBBox(),al=v[1]*Math.PI/180;return{g,flips:v[0],nx:-Math.sin(al),ny:Math.cos(al),dx:v[2],dy:v[3],rot:v[4]*Math.PI/180,s:v[5],cx:bb.x+bb.width/2,cy:bb.y+bb.height/2,last:-1}});
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  let scrollP=0,extra=0,raf=0,tw=0,maxY=0;
+  function draw(){
+    raf=0;
+    const pr=foldOn()?Math.max(scrollP,extra):0;
+    ps.forEach(p=>{
+      const t=Math.round(ease(clamp01((pr-p.s)/.5))*250)/250;
+      if(t===p.last)return;
+      p.last=t;
+      if(!t){p.g.removeAttribute('transform');p.g.classList.remove('is-back');return}
+      const k=Math.cos(Math.PI*t*p.flips),a11=1+(k-1)*p.nx*p.nx,a12=(k-1)*p.nx*p.ny,a22=1+(k-1)*p.ny*p.ny;
+      const co=Math.cos(p.rot*t),si=Math.sin(p.rot*t);
+      const m11=co*a11-si*a12,m12=co*a12-si*a22,m21=si*a11+co*a12,m22=si*a12+co*a22;
+      const e=p.cx+p.dx*t-(m11*p.cx+m12*p.cy),f=p.cy+p.dy*t-(m21*p.cx+m22*p.cy);
+      p.g.setAttribute('transform',`matrix(${m11.toFixed(4)} ${m21.toFixed(4)} ${m12.toFixed(4)} ${m22.toFixed(4)} ${e.toFixed(2)} ${f.toFixed(2)})`);
+      p.g.classList.toggle('is-back',k<0);
+    });
+  }
+  const queue=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+  /* ページの長さは、画面を切り替えたときと大きさが変わったときにだけ測る（スクロールのたびには測らない） */
+  const measure=()=>{maxY=document.documentElement.scrollHeight-innerHeight};
+  function onScroll(){scrollP=maxY>24?clamp01(scrollY/maxY):0;queue()}
+  /* extra（触れたとき・開いた直後の開く量）を to まで動かす */
+  function tween(to,dur){
+    cancelAnimationFrame(tw);
+    if(!foldOn()){extra=0;queue();return}
+    const from=extra,t0=performance.now();
+    const step=now=>{const p=Math.min(1,(now-t0)/dur);extra=from+(to-from)*p;queue();if(p<1)tw=requestAnimationFrame(step)};
+    tw=requestAnimationFrame(step);
+  }
+  link.addEventListener('mouseenter',()=>tween(1,1100));
+  link.addEventListener('mouseleave',()=>tween(0,900));
+  link.addEventListener('focus',()=>tween(1,1100));
+  link.addEventListener('blur',()=>tween(0,900));
+  /* 鶴のリンク：一覧を開いているときは、ページの先頭へ戻す（鶴が折り上がる） */
+  link.addEventListener('click',e=>{if(view!=='list')return;e.preventDefault();scrollTo({top:0,behavior:foldOn()?'smooth':'auto'})});
+  addEventListener('scroll',onScroll,{passive:true});
+  const refresh=()=>{measure();onScroll()};
+  addEventListener('resize',refresh);
+  if('ResizeObserver' in window)new ResizeObserver(refresh).observe($('#content'));
+  return{refresh,intro(){if(!foldOn())return;extra=1;draw();setTimeout(()=>tween(0,1500),260)}};
+})();
+
+/* 写真：1枚だけの figure には折れた角、どの figure も画面に入ったら上の折り目から開く */
+$$('.body figure').forEach(f=>{f.classList.add('unf');if(f.querySelector(':scope>img')&&!f.classList.contains('plain'))f.classList.add('pic')});
+
+relean();
+M.layout();
+route();
+CR.intro();
+</script>
+</body>
+</html>

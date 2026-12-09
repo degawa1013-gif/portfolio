@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 8 920 390">
+  <title>NATC Tochigi Drive LAB（折り鶴）</title>
+  <defs><mask id="cr-wrench" maskUnits="userSpaceOnUse" x="600" y="200" width="220" height="150"><rect x="600" y="200" width="220" height="150" fill="#fff"/><path fill="#000" d="M707.5 261.5 699.5 264.5 695.5 268.5 693.5 272.5 693.5 280.5 696.5 287.5 670.6 324.3 690.7 317.4 706.5 294.5 714.5 293.5 722.5 287.5 724.5 283.5 724.5 276.5 717.5 283.5 710.5 283.5 701.5 274.5Z"/></mask></defs>
+  <path id="roadL" fill="#001741" d="M14 364H185V376H14Z"/>
+  <path id="roadM" fill="#001741" d="M346 364H635V376H346Z"/>
+  <path id="roadR" fill="#001741" d="M780 364H912V376H780Z"/>
+  <path id="wheelL" fill="#001741" d="M218.35 354.5A49.5 49.5 0 0 0 314.65 354.5H293.12A29 29 0 0 1 239.88 354.5Z"/>
+  <path id="wheelR" fill="#001741" d="M660.85 354.5A49.5 49.5 0 0 0 757.15 354.5H735.62A29 29 0 0 1 682.38 354.5Z"/>
+  <path id="wingL" fill="#0134A3" d="M178.3 340 335.9 340 394.8 258.1Z"/>
+  <path id="core" fill="#0134A3" d="M501.4 143.6 356 340 620.2 340Z"/>
+  <path id="wingT" fill="#0134A3" d="M515.3 134.5 623.8 313 728.7 13Z"/>
+  <path id="rb" fill="#0134A3" d="M645.3 340 768 340 817.2 280.2Z"/>
+  <path id="wingR" fill="#0134A3" d="M922.8 163 764.7 243.1 824 268.9Z"/>
+  <path id="tail" fill="#001741" mask="url(#cr-wrench)" d="M675 217.9 633.1 331.9 799.1 272.4Z"/>
+  <path id="neck" fill="#0134A3" d="M229.35 123.25 396.15 248.18 288.71 283.81 208.97 160.72A36.63 36.63 0 0 0 229.35 123.25Z"/>
+  <path id="beak" fill="#AC905E" d="M169.2 124.3 12.2 203.4 194.9 161.9Z"/>
+  <path id="cap" fill="#001741" d="M184 106V85A11 11 0 0 1 195 74H214A11 11 0 0 1 225 85V106Z"/>
+  <circle id="eye" fill="#001741" cx="205.8" cy="137.5" r="13.1"/>
+</svg>

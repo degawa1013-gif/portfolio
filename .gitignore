@@ -1,0 +1,16 @@
+# Python の一時ファイル
+__pycache__/
+*.pyc
+
+# 退避用の古い版（手元にだけ残す）
+*-backup.html
+
+# 使っていない素材（手元にだけ残す）
+assets/photos/
+assets/photos_candidates/curated_14_candidates.jpg
+assets/slides/swap/
+
+# OS・エディタ
+.DS_Store
+Thumbs.db
+*.swp
