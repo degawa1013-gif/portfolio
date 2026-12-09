@@ -26,10 +26,12 @@
 
 ## GitHub
 
+- サイト：https://degawa1013-gif.github.io/portfolio/ （GitHub Pages。main に push すると、1〜2分で反映される）
 - リポジトリ：https://github.com/degawa1013-gif/portfolio （公開。2026-12-09 に本人の指示で公開にした）
 - 直したら：`git add -A`、`git commit -m "…"`、`git push`
 - 入れていないもの：退避用の古い版（`*-backup.html`）、写真の候補を並べた画像、使っていない写真のコピー（`assets/photos/`）。どれも手元には残っている（`.gitignore`）
-- 公開しているので、写真や文章を足すときは、誰でも見られる前提で選ぶ（写っている人・ロゴ・面談用のメモ）。GitHub Pages でサイトとして見られるようにするには、リポジトリの設定の Pages で main を選ぶ
+- 公開しているので、写真や文章を足すときは、誰でも見られる前提で選ぶ（写っている人・ロゴ・面談用のメモ）
+- `.nojekyll` は、GitHub Pages にファイルをそのまま配らせるための空のファイル。消さない
 
 ## スマホで見る（プレビュー）
 
