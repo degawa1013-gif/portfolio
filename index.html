@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>作品一覧 | 出川 貴久</title>
+<title>出川 貴久 | ポートフォリオ</title>
 <meta name="description" content="出川 貴久（日産栃木自動車大学校 一級自動車工学科）の作ったもの。自動運転AIチャレンジ、MAGP、3Dプリント自動運転カート、SUPER GT 学生広報ほか。">
 <meta name="theme-color" content="#0134A3">
 <!-- スマホのホーム画面に追加したときのアイコン＝折り鶴（チームロゴを描き直した SVG から 180px で書き出し） -->
@@ -136,9 +136,9 @@ time,.meta,.label,.tl,.no,.fc-tag{font-variant-numeric:tabular-nums}
 /* メニューの1行：触れると、白い紙片（表）が上の折り目から降りてきて、文字とアイコンが青になる */
 .tab{position:relative;isolation:isolate;display:flex;align-items:center;gap:14px;width:100%;min-height:44px;color:var(--on-back);text-decoration:none;perspective:500px;transition:color .16s var(--ease) .08s}
 .tab::before{content:"";position:absolute;inset:0 10px 0 -40px;z-index:-1;background:var(--paper);transform-origin:50% 0;transform:rotateX(96deg) skewX(-22.5deg);backface-visibility:hidden;transition:transform var(--dur) var(--ease)}
-.tab:hover,.tab:focus-visible,.tab[aria-expanded=true]{color:var(--accent)}
-:root[data-scheme=blue] .tab:hover,:root[data-scheme=blue] .tab:focus-visible,:root[data-scheme=blue] .tab[aria-expanded=true]{color:#FFFFFF}
-.tab:hover::before,.tab:focus-visible::before,.tab[aria-expanded=true]::before{transform:rotateX(0deg) skewX(-22.5deg)}
+.tab:hover,.tab:focus-visible,.tab[aria-expanded=true],.tab[aria-current=page]{color:var(--accent)}
+:root[data-scheme=blue] .tab:hover,:root[data-scheme=blue] .tab:focus-visible,:root[data-scheme=blue] .tab[aria-expanded=true],:root[data-scheme=blue] .tab[aria-current=page]{color:#FFFFFF}
+.tab:hover::before,.tab:focus-visible::before,.tab[aria-expanded=true]::before,.tab[aria-current=page]::before{transform:rotateX(0deg) skewX(-22.5deg)}
 .tab:focus-visible{outline-color:var(--on-back);outline-offset:-3px}
 .tab svg{flex:none;display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square;stroke-linejoin:miter}
 .tab .lbl{font-size:13px;line-height:20px;font-weight:500;letter-spacing:.08em;white-space:nowrap}
@@ -157,7 +157,7 @@ time,.meta,.label,.tl,.no,.fc-tag{font-variant-numeric:tabular-nums}
   .tabs{display:flex;align-items:center;justify-content:space-between;gap:2px;padding:2px 8px}
   .tab{justify-content:center;min-width:44px;min-height:48px}
   .tab::before{inset:0;transform:rotateX(96deg)}
-  .tab:hover::before,.tab:focus-visible::before,.tab[aria-expanded=true]::before{transform:rotateX(0deg)}
+  .tab:hover::before,.tab:focus-visible::before,.tab[aria-expanded=true]::before,.tab[aria-current=page]::before{transform:rotateX(0deg)}
   .tab .lbl{display:none}
   .flip{display:none}
 }
@@ -461,6 +461,129 @@ p.hero,.body p,.body li{text-wrap:pretty}
 .toc .is-cur a::before{border-color:var(--back);background:var(--back)}
 
 @media print{.sc-wait{opacity:1!important}.unf.unf-wait{opacity:1}}
+
+/* ===== 構成：TOP（名前とターミナル → 主な作品 → お知らせ → 私について → リンク）・全作品一覧（分類ごとのカード）・作品ページ（概要カード・工程）・お知らせ
+   形は折り紙の決まりのまま：角は 0、影なし。斜めは 22.5°。区切りは折り目の線と、面の明るさの差 ===== */
+.crumb{margin:0 0 16px;font-size:12px;line-height:20px;font-weight:500;letter-spacing:.06em;color:var(--muted)}
+.crumb ol{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;list-style:none;margin:0;padding:0}
+.crumb li{display:flex;align-items:center;min-width:0}
+.crumb li+li::before{content:"";flex:none;width:6px;height:6px;margin:0 12px 0 8px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
+.crumb a{color:inherit;text-decoration:none;padding:6px 0}
+.crumb a:hover{color:var(--accent);text-decoration:underline 1px;text-underline-offset:4px}
+.crumb [aria-current]{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg-head .label{margin-top:0}
+.kick{display:flex;align-items:center;gap:9px;margin:0;font-size:12px;line-height:20px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.kick::before{content:"";width:11px;height:11px;background:var(--back);clip-path:polygon(0 0,100% 0,0 100%)}
+.sec{margin-top:96px}
+.sec-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;padding-bottom:14px;border-bottom:1px solid var(--crease)}
+.sec-h h2{margin:4px 0 0;font-size:26px;line-height:1.4;font-weight:300;letter-spacing:.04em}
+.more{display:inline-flex;align-items:center;gap:8px;padding:8px 0;font-size:13px;line-height:20px;font-weight:500;letter-spacing:.06em;color:var(--accent);text-decoration:underline 1px;text-underline-offset:4px}
+.more::after{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat}
+.more:hover{text-decoration-thickness:2px}
+/* TOP：名前（左）とターミナル（右） */
+.top-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:44px;align-items:end;margin-top:8px}
+@media (max-width:1079px){.top-hero{grid-template-columns:minmax(0,1fr);gap:32px}}
+.top-name .label{margin-top:0}
+.top-name .ro{margin-top:6px;font-size:13px;line-height:20px;font-weight:500;letter-spacing:.24em;color:var(--muted)}
+.top-name .lead{margin-top:22px;font-size:16px;line-height:1.9}
+.top-meta{list-style:none;margin:22px 0 0;padding:14px 0 0;border-top:1px solid var(--crease);font-size:13px;line-height:26px;color:var(--muted)}
+/* ターミナル：紙の裏（青）を一枚折り返した面。右上の角が折れている */
+.term{position:relative;background:var(--back);color:var(--on-back);font-family:var(--mono);font-size:13px;line-height:1.75;letter-spacing:0;font-feature-settings:normal;cursor:text}
+.term::after{content:"";position:absolute;top:0;right:0;width:36px;height:36px;background:linear-gradient(225deg,var(--paper) 50%,var(--back-3) 50%);pointer-events:none}
+.term:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+.term-bar{display:flex;align-items:center;gap:10px;margin:0;padding:9px 48px 9px 16px;border-bottom:1px solid color-mix(in srgb,var(--on-back) 18%,transparent);font-size:12px;line-height:20px;color:var(--on-back-muted)}
+.term-bar::before{content:"";width:9px;height:9px;background:var(--crane-b);clip-path:polygon(0 0,100% 0,0 100%)}
+.term-out{height:296px;overflow:auto;padding:12px 16px 4px;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-width:thin;scrollbar-color:var(--on-back-muted) transparent}
+.term-out div{min-height:1.75em}
+.term .ps{color:var(--crane-b)}
+.term .o{color:var(--on-back-muted)}
+.term .r{font-weight:700}
+.term .c{color:var(--on-back-muted);font-style:normal}
+.term .cur{display:inline-block;width:.6em;height:1.15em;margin-left:1px;vertical-align:-.2em;background:var(--on-back);animation:blink 1.05s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.term-in{display:flex;align-items:center;gap:8px;padding:0 16px 14px}
+.term-in input{flex:1;min-width:0;height:28px;padding:0;border:0;background:none;color:inherit;font:inherit;outline:0;caret-color:var(--on-back)}
+.term-in input::placeholder{color:var(--on-back-muted);opacity:.7}
+.keys{display:flex;flex-wrap:wrap;gap:8px 6px;margin-top:12px;padding-left:8px}
+.key{position:relative;isolation:isolate;min-width:44px;height:38px;padding:0 16px;font-family:var(--mono);font-size:12.5px;letter-spacing:0;color:var(--ink)}
+.key::before{content:"";position:absolute;inset:0;z-index:-1;border:1px solid var(--crease);background:var(--paper-2);transform:skewX(calc(var(--sa)*-1));transition:background-color .16s var(--ease)}
+.key:hover::before,.key:active::before{background:var(--paper-3)}
+/* 作品のカード：写真は平行四辺形の窓 */
+.wlist{margin-top:8px}
+.grp{margin-top:72px}
+.grp-h{display:flex;align-items:center;gap:12px;margin:0;padding-bottom:12px;border-bottom:1px solid var(--crease);font-size:20px;line-height:1.4;font-weight:300;letter-spacing:.04em}
+.grp-h::before{content:"";flex:none;width:13px;height:13px;background:var(--back);clip-path:polygon(0 0,100% 0,0 100%)}
+.grp-h small{font-size:11px;line-height:20px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,248px),1fr));gap:44px 28px;list-style:none;margin:28px 0 0;padding:0}
+.wc{display:block;color:var(--ink);text-decoration:none;outline:0}
+.wc:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+.wc-ph{position:relative;display:block;margin:0 11%;aspect-ratio:8/5;overflow:hidden;background:var(--paper-3);transform:skewX(calc(var(--sa)*-1))}
+.wc-ph img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transform:skewX(var(--sa)) scale(1.34);transition:transform .5s var(--ease)}
+.wc:hover .wc-ph img,.wc:focus-visible .wc-ph img{transform:skewX(var(--sa)) scale(1.42)}
+.wc-tx{display:block;padding:16px 2px 0}
+.wc-m{display:flex;gap:14px;font-size:12px;line-height:18px;font-weight:500;letter-spacing:.06em;color:var(--muted)}
+.wc-m .no{color:var(--accent)}
+.wc-t{display:block;margin-top:6px;font-size:17px;line-height:1.5;font-weight:500;letter-spacing:.04em;text-wrap:balance}
+.wc:hover .wc-t,.wc:focus-visible .wc-t{color:var(--accent);text-decoration:underline 1px;text-underline-offset:5px}
+.wc-d{display:block;margin-top:8px;font-size:13px;line-height:1.85;color:var(--muted)}
+/* 分類のタグ：細い折り目で囲んだ平行四辺形 */
+.tags{display:flex;flex-wrap:wrap;gap:6px 12px;margin:10px 0 0;padding:0 0 0 5px;list-style:none}
+.tag{position:relative;isolation:isolate;display:inline-block;padding:1px 9px;font-size:11px;line-height:18px;font-weight:500;letter-spacing:.06em;color:var(--muted)}
+.tag::before{content:"";position:absolute;inset:0;z-index:-1;border:1px solid var(--crease);transform:skewX(calc(var(--sa)*-1))}
+header .tags{margin-top:12px}
+.body .tags,.facts .tags{padding-left:5px}
+.facts .tags.in{margin-top:4px}
+.facts .tag{color:var(--ink);font-size:12px}
+.facts .tag::before{border-color:color-mix(in srgb,var(--ink) 22%,transparent)}
+/* 作品ページの概要カード：折り面を並べる（明るさを交互に） */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,196px),1fr));gap:3px;margin:36px 0 0}
+.facts>div{padding:16px 18px 18px;background:var(--paper-2)}
+.facts>div:nth-child(even){background:var(--paper-3)}
+.facts dt{display:flex;align-items:center;gap:8px;font-size:12px;line-height:18px;font-weight:500;letter-spacing:.08em;color:var(--muted)}
+.facts dt::before{content:"";flex:none;width:9px;height:9px;background:var(--back);clip-path:polygon(0 0,100% 0,0 100%)}
+.facts dd{margin:8px 0 0;font-size:14px;line-height:1.75}
+/* 工程：工程の写真を並べる。押すと上の写真がその工程に替わる */
+.body .jn{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,168px),1fr));gap:22px 14px;list-style:none;margin:0;padding:0}
+.body .jn li{margin:0}
+.jn button{display:block;width:100%;text-align:left}
+.jn img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--paper-3);transition:opacity .2s var(--ease)}
+.jn button:hover img{opacity:.82}
+.jn button[aria-current=step] img{outline:2px solid var(--accent);outline-offset:2px}
+.jn .jt{display:flex;gap:10px;margin-top:8px;font-size:13px;line-height:1.6}
+.jn .jt b{flex:none;font-weight:500;color:var(--accent);font-variant-numeric:tabular-nums}
+/* お知らせ */
+.news{list-style:none;margin:8px 0 0;padding:0}
+.news li{border-bottom:1px solid var(--crease)}
+.news a{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:4px 20px;align-items:baseline;padding:16px 4px;color:var(--ink);text-decoration:none}
+.news time{font-size:13px;line-height:20px;font-weight:500;color:var(--muted)}
+.news .nt{font-size:15px;line-height:1.7}
+.news .nk{position:relative;isolation:isolate;padding:0 9px;font-size:11px;line-height:18px;font-weight:500;letter-spacing:.06em;color:var(--muted)}
+.news .nk::before{content:"";position:absolute;inset:0;z-index:-1;border:1px solid var(--crease);transform:skewX(calc(var(--sa)*-1))}
+.news a:hover .nt,.news a:focus-visible .nt{color:var(--accent);text-decoration:underline 1px;text-underline-offset:4px}
+.news a[target]::after{content:"";grid-column:3;justify-self:end;width:14px;height:14px;background:var(--muted);-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;transform:rotate(-45deg)}
+@media (max-width:599px){.news a{grid-template-columns:minmax(0,1fr) auto}.news time{grid-column:1}.news .nk{grid-column:2;grid-row:1;justify-self:end}.news .nt{grid-column:1/-1}.news a[target]::after{display:none}}
+/* 私について（TOP） */
+.about-t{display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px;align-items:center;margin-top:32px}
+@media (max-width:599px){.about-t{grid-template-columns:minmax(0,1fr);gap:22px}}
+.about-ph{position:relative;display:block;margin:0 36px;aspect-ratio:6/5;overflow:hidden;background:var(--paper-3);transform:skewX(calc(var(--sa)*-1))}
+@media (max-width:599px){.about-ph{width:200px}}
+.about-ph img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transform:skewX(var(--sa)) scale(1.36)}
+.about-n{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:22px;line-height:1.5;font-weight:500;letter-spacing:.06em}
+.about-n span{font-size:12px;font-weight:500;letter-spacing:.2em;color:var(--muted)}
+.about-a{margin-top:6px;font-size:13px;line-height:1.7;color:var(--muted)}
+.about-p{margin-top:14px;font-size:15px;line-height:1.9}
+.about-t .more{margin-top:10px}
+/* リンク */
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:3px;list-style:none;margin:28px 0 0;padding:0}
+.links a{display:flex;align-items:center;gap:16px;min-height:68px;padding:12px 18px;background:var(--paper-2);color:var(--ink);text-decoration:none}
+.links li:nth-child(even) a{background:var(--paper-3)}
+.links svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square;stroke-linejoin:miter}
+.links b{display:block;font-size:14px;line-height:20px;font-weight:500}
+.links small{display:block;font-size:12px;line-height:18px;color:var(--muted)}
+.links a:hover b,.links a:focus-visible b{color:var(--accent);text-decoration:underline 1px;text-underline-offset:4px}
+.ft-links{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:8px}
+.ft-links a{padding:6px 0;color:var(--muted);text-decoration:none}
+.ft-links a:hover{color:var(--accent);text-decoration:underline 1px;text-underline-offset:4px}
 </style>
 </head>
 <body>
@@ -494,7 +617,7 @@ p.hero,.body p,.body li{text-wrap:pretty}
       <div class="crane-zone">
         <!-- 折り鶴。ページを下へ進めるほど、ピースが1枚ずつ返って分解図のように開く（上へ戻すと折り上がる）。
              触れても開く。data-p＝ピースの名前（開き方は下のスクリプトの CRANE_PLAN） -->
-        <a class="crane-link" href="#/" aria-label="NATC Tochigi Drive LAB（作品一覧の先頭へ）">
+        <a class="crane-link" href="#/" aria-label="NATC Tochigi Drive LAB（TOPへ）">
           <svg class="crane" viewBox="8 8 920 390" aria-hidden="true" focusable="false">
             <g class="pc pb" data-p="roadL"><use href="#cr-roadL"/></g>
             <g class="pc pb" data-p="roadM"><use href="#cr-roadM"/></g>
@@ -525,12 +648,10 @@ p.hero,.body p,.body li{text-wrap:pretty}
     <nav aria-label="メインメニュー">
       <ul class="tabs">
         <li><button type="button" class="tab" popovertarget="pop-search" aria-label="検索" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 20.5 20.5"/><path d="M7.5 10.5a3 3 0 0 1 3-3"/></svg><span class="lbl" aria-hidden="true">Search</span></button></li>
-        <!-- 一覧・詳細では「Profile」、プロフィールでは「Works」に切り替わる -->
-        <li><a id="rail-home" class="tab" href="#/profile" aria-label="プロフィール" data-to="profile"><svg class="ic-profile" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20.5 8.5 14.5h7l3.5 6"/></svg><svg class="ic-works" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3.5h7v7h-7zM13.5 3.5h7v7h-7zM3.5 13.5h7v7h-7zM13.5 20.5h7l-7-7z"/></svg><span id="rail-home-label" class="lbl" aria-hidden="true" data-scramble>Profile</span></a></li>
-        <li><a class="tab" href="https://github.com/degawa1013-gif" target="_blank" rel="noopener" aria-label="GitHub（新しいタブで開く）"><!-- 公式マークの猫の輪郭をそのまま線画にしたもの --><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(1.8 -.9) scale(1.32)"><path stroke-width="1.36" d="M6.02 16.4V15.21c0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2v1.19"/></g></svg><span class="lbl" aria-hidden="true">GitHub</span></a></li>
-        <li><a class="tab" href="https://zenn.dev/degawa" target="_blank" rel="noopener" aria-label="Zenn（新しいタブで開く）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5h13l-13 13h13"/><path d="M10.5 18.5a5 5 0 0 0-1.46-3.54"/></svg><span class="lbl" aria-hidden="true">Zenn</span></a></li>
-        <li><a class="tab" href="https://bestcarweb.jp/feature/column/1644552" target="_blank" rel="noopener" aria-label="ベストカーWebの寄稿記事（新しいタブで開く）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.1 16.5H3V15l9-5.5h4l5 4v3h-2.1M8.9 16.5h6.2"/><circle cx="7" cy="16.5" r="1.9"/><circle cx="17" cy="16.5" r="1.9"/></svg><span class="lbl" aria-hidden="true">Best Car</span></a></li>
-        <li><a class="tab" href="https://www.youtube.com/live/0LSKaUfbdlQ" target="_blank" rel="noopener" aria-label="YouTube の登壇映像（新しいタブで開く）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14l2.5 2.5v8L19 18.5H5L2.5 16V8z"/><path d="M10 9v6l5.5-3z"/></svg><span class="lbl" aria-hidden="true">YouTube</span></a></li>
+        <li><a class="tab" href="#/" data-nav="top" aria-label="TOP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 3.5l8.5 7.5"/><path d="M6 9v11.5h12V9"/><path d="M10 20.5v-5.5h4v5.5"/></svg><span class="lbl" aria-hidden="true" data-scramble>Top</span></a></li>
+        <li><a class="tab" href="#/news" data-nav="news" aria-label="お知らせ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3.5h9l4 4v13h-13z"/><path d="M14.5 3.5v4h4"/><path d="M8.5 12h7M8.5 15.5h7M8.5 19h4"/></svg><span class="lbl" aria-hidden="true" data-scramble>News</span></a></li>
+        <li><a class="tab" href="#/works" data-nav="list" aria-label="全作品一覧"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3.5h7v7h-7zM13.5 3.5h7v7h-7zM3.5 13.5h7v7h-7zM13.5 20.5h7l-7-7z"/></svg><span class="lbl" aria-hidden="true" data-scramble>Works</span></a></li>
+        <li><a class="tab" href="#/profile" data-nav="profile" aria-label="私について"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20.5 8.5 14.5h7l3.5 6"/></svg><span class="lbl" aria-hidden="true" data-scramble>Profile</span></a></li>
         <li><button type="button" class="tab" popovertarget="pop-settings" aria-label="設定" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8H6M12 8h8.5M3.5 16H12M18 16h2.5"/><path d="M9 5l3 3-3 3-3-3zM15 13l3 3-3 3-3-3z"/></svg><span class="lbl" aria-hidden="true">Setting</span></button></li>
       </ul>
     </nav>
@@ -541,6 +662,7 @@ p.hero,.body p,.body li{text-wrap:pretty}
 <div class="wrap">
   <!-- 詳細ページの写真：真ん中の折り目で二つ折りにしたカード（左右の半分に同じ写真を半分ずつ見せている）。
        ‹ › で工程の写真を入れ替える。写真と工程の名前は、下の <script id="steps"> の、その作品の並び -->
+  <nav class="crumb" id="crumb" aria-label="現在地" hidden><ol></ol></nav>
   <div class="holder" hidden>
     <div class="card is-shut" id="card">
       <span class="half l"><img id="hero-l" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""></span><span class="half r"><img id="hero-r" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" aria-hidden="true"></span>
@@ -555,13 +677,70 @@ p.hero,.body p,.body li{text-wrap:pretty}
 
   <div id="content">
 
-  <!-- ===== ホーム =====
+  <!-- ===== TOP：名前とターミナル → 主な作品 → お知らせ → 私について → リンク =====
+       ターミナル：開くと、AIチャレンジの開発を始める流れを打ってみせる（出す結果は、作品ページに書いた本当の結果だけ）。
+       打ち終わったら、コマンドを入れられる（help・ls・open 番号・results・whoami・profile・news・clear）。下の札を押しても同じ -->
+  <section id="v-top" class="view" hidden>
+    <div class="top-hero">
+      <div class="top-name">
+        <p class="label">Portfolio</p>
+        <h1 class="hero"><span class="hero-box">出川 貴久</span></h1>
+        <p class="ro" lang="en">Degawa Takahisa</p>
+        <p class="lead">自動車の整備を学びながら、プログラミング未経験から自動運転の競技に挑戦しています。</p>
+        <ul class="top-meta">
+          <li>日産栃木自動車大学校 一級自動車工学科</li>
+          <li>NATC Tochigi drive LAB リーダー</li>
+          <li>青森県八戸市出身</li>
+        </ul>
+      </div>
+      <div class="term-wrap">
+        <div class="term" id="term">
+          <p class="term-bar" aria-hidden="true">degawa@natc-lab: ~/aichallenge</p>
+          <div class="term-out" id="term-out" role="log" aria-live="off" aria-label="ターミナル"></div>
+          <form class="term-in" id="term-form" autocomplete="off"><label class="ps" for="term-in">$</label><input id="term-in" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="help" aria-label="コマンドを入力。help で一覧"></form>
+        </div>
+        <div class="keys" role="group" aria-label="コマンドを打つ"><button type="button" class="key" data-cmd="help">help</button><button type="button" class="key" data-cmd="ls">ls</button><button type="button" class="key" data-cmd="open 01">open 01</button><button type="button" class="key" data-cmd="results">results</button><button type="button" class="key" data-cmd="whoami">whoami</button></div>
+      </div>
+    </div>
+
+    <section class="sec" aria-labelledby="top-pick">
+      <div class="sec-h"><div><p class="kick" lang="en">Pick up</p><h2 id="top-pick">主な作品</h2></div><a class="more" href="#/works">全作品一覧へ</a></div>
+      <!-- 主な作品：全作品一覧のカードを写して並べる（どれを出すかは、スクリプトの PICK） -->
+      <ul class="wgrid" id="pickup"></ul>
+    </section>
+
+    <section class="sec" aria-labelledby="top-news">
+      <div class="sec-h"><div><p class="kick" lang="en">News</p><h2 id="top-news">お知らせ</h2></div><a class="more" href="#/news">お知らせ一覧へ</a></div>
+      <!-- お知らせの新しい3件（お知らせの一覧 #news-all の先頭から写す） -->
+      <ul class="news" id="news-top"></ul>
+    </section>
+
+    <section class="sec" aria-labelledby="top-about">
+      <div class="sec-h"><div><p class="kick" lang="en">About</p><h2 id="top-about">私について</h2></div></div>
+      <div class="about-t">
+        <a class="about-ph" href="#/profile" tabindex="-1" aria-hidden="true"><img src="./assets/site/profile.jpg" alt="" width="444" height="370" loading="lazy" decoding="async"></a>
+        <div>
+          <p class="about-n">出川 貴久<span lang="en">Degawa Takahisa</span></p>
+          <p class="about-a">日産栃木自動車大学校 一級自動車工学科 / NATC Tochigi drive LAB</p>
+          <p class="about-p">青森県八戸市出身。整備の知識とプログラミングを組み合わせて、自分の手でクルマを動かすことに取り組んでいます。</p>
+          <a class="more" href="#/profile">詳しく見る</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="top-links">
+      <div class="sec-h"><div><p class="kick" lang="en">Links</p><h2 id="top-links">リンク</h2></div></div>
+      <ul class="links"><li><a href="https://github.com/degawa1013-gif" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(1.8 -.9) scale(1.32)"><path stroke-width="1.36" d="M6.02 16.4V15.21c0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2v1.19"/></g></svg><span><b>GitHub</b><small>作品のコード</small></span><span class="sr-only">（新しいタブで開く）</span></a></li><li><a href="https://zenn.dev/degawa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5h13l-13 13h13"/><path d="M10.5 18.5a5 5 0 0 0-1.46-3.54"/></svg><span><b>Zenn</b><small>技術記事</small></span><span class="sr-only">（新しいタブで開く）</span></a></li><li><a href="https://bestcarweb.jp/feature/column/1644552" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.1 16.5H3V15l9-5.5h4l5 4v3h-2.1M8.9 16.5h6.2"/><circle cx="7" cy="16.5" r="1.9"/><circle cx="17" cy="16.5" r="1.9"/></svg><span><b>ベストカーWeb</b><small>寄稿した記事</small></span><span class="sr-only">（新しいタブで開く）</span></a></li><li><a href="https://www.youtube.com/live/0LSKaUfbdlQ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14l2.5 2.5v8L19 18.5H5L2.5 16V8z"/><path d="M10 9v6l5.5-3z"/></svg><span><b>YouTube</b><small>登壇の映像</small></span><span class="sr-only">（新しいタブで開く）</span></a></li></ul>
+    </section>
+  </section>
+
+  <!-- ===== 全作品一覧 =====
        写真のシート（.miura）：<a class="fc"> 1枚が1つの面。data-slug＝開く作品。並べた順に左上から敷きつめる（幅が広いと4列、せまいと3列）
          面の中は <span class="fc-in"><img></span>（写真）と <span class="fc-tag"><b>番号</b><span>短い名前</span></span>（左下の札）
        作品の一覧（#list）：<li> 1行が1作品。data-desc＝検索に使う言葉。行の順番を入れ替えると一覧の並びが変わる
        （詳細ページの写真は、下の <script id="steps"> の工程の写真） -->
   <section id="v-list" class="view">
-    <h1 class="sr-only">作品一覧</h1>
+    <header class="pg-head"><p class="label" lang="en">Works</p><h1 class="hero"><span class="hero-box">全作品一覧</span></h1></header>
     <p class="home-l"><span class="k" aria-hidden="true">Works</span><span aria-hidden="true">作ったもの 01–10</span></p>
     <div class="miura-stage">
       <div class="miura" id="miura">
@@ -652,26 +831,47 @@ p.hero,.body p,.body li{text-wrap:pretty}
  ]
 }
     </script>
-    <ul id="list" class="list">
-      <li><a class="item" href="#/works/ai-challenge" data-desc="Autoware 実車 EVカート 自律走行 Rosbag Pure Pursuit 予選3位 決勝4位 プレゼン賞 プレゼンテーション賞 ベスト4 リーダー NATC Tochigi drive LAB Zenn iASL 岐阜大学 アレックス研究室 コラボ B-CORE 複数台 動画"><span class="row"><span class="no">01</span><span class="meta">2026</span><span class="meta">Autoware</span><span class="tt"><span class="t">自動運転AIチャレンジ</span><span class="d">2年連続で決勝ベスト4。学生チームのリーダー</span></span></span></a></li>
-      <li><a class="item" href="#/works/monovision-2" data-desc="MAGP TT-02 Raspberry Pi 単眼 カメラ 白線追従 ラジコン PWM DualSense 統合予選7位 決勝進出 GitHub"><span class="row"><span class="no">02</span><span class="meta">2026</span><span class="meta">RC Car</span><span class="tt"><span class="t">自動運転ラジコンカー Monovision_2</span><span class="d">第4回 MAGP で統合予選7位、決勝に進出</span></span></span></a></li>
-      <li><a class="item" href="#/works/magp-log" data-desc="MAGP 走行ログ 解析 接触 実舵角 対地速度 1,973件 記録"><span class="row"><span class="no">03</span><span class="meta">2026</span><span class="meta">Log Analysis</span><span class="tt"><span class="t">走行ログの解析</span><span class="d">予選での接触の前に何が起きたかを、走行中の記録から調べた</span></span></span></a></li>
-      <li><a class="item" href="#/works/openrc-kart" data-desc="OpenRC 自作カート 小型カート 自動運転AIチャレンジ Autoware コミュニティ 実機 3Dプリント AS5600 LiDAR Pico 2 W IMU 製作中 CAD"><span class="row"><span class="no">04</span><span class="meta">2026</span><span class="meta">Prototype</span><span class="tt"><span class="t">小型自動運転カート OpenRC Autonomous Kart</span><span class="d">自動運転AIチャレンジのシステムをそのまま走らせる小型カート。製作中</span></span></span></a></li>
-      <li><a class="item" href="#/works/supergt" data-desc="SUPER GT GT300 KONDO RACING 56 GT-R シリーズチャンピオン もてぎ 学生広報 YouTube Instagram リール 動画編集 音声 ノイズ除去 Blender 3Dモデル"><span class="row"><span class="no">05</span><span class="meta">2026</span><span class="meta">PR &amp; Media</span><span class="tt"><span class="t">SUPER GT 2026 学生広報</span><span class="d">チャンピオンになった KONDO RACING #56 を取材し、動画で発信</span></span></span></a></li>
-      <li><a class="item" href="#/works/media" data-desc="ベストカーWeb 寄稿 ジャパンモビリティショー Bizweek 登壇 東京モビリティ会議 Zenn 記事 八戸北高校 探究 iASL 岐阜大学 アレックス研究室 質問 コラボ 特番 対話するスポーツカー シャコタン 整備士"><span class="row"><span class="no">06</span><span class="meta">2026</span><span class="meta">Media</span><span class="tt"><span class="t">ベストカーWeb寄稿・JMS Bizweek登壇</span><span class="d">ベストカーWeb に3本寄稿。ジャパンモビリティショーで登壇</span></span></span></a></li>
-      <li><a class="item" href="#/works/tsukuba" data-desc="バーチャルからリアルへの道 マツダ 筑波サーキット グランツーリスモ eスポーツ 青森県代表 アジア1位 世界8位 Daily Race C 動画 YouTube"><span class="row"><span class="no">07</span><span class="meta">2025</span><span class="meta">Driving</span><span class="tt"><span class="t">バーチャルからリアルへの道</span><span class="d">マツダのプログラムに選ばれ、筑波サーキットを実車で走った</span></span></span></a></li>
-      <li><a class="item" href="#/works/maintenance" data-desc="実車整備 故障診断 ブレーキ 足回り 電装 EV e-POWER 一級自動車工学科 整備士"><span class="row"><span class="no">08</span><span class="meta">2026</span><span class="meta">Automotive</span><span class="tt"><span class="t">実車整備・故障診断の実習</span><span class="d">ブレーキ・足回り・電装・EV の点検と故障診断</span></span></span></a></li>
-      <li><a class="item" href="#/works/outreach" data-desc="八戸北高校 母校 3Dプリンター Bambu Lab P2S 文化祭 体験入学 中学生 展示 授業 総合的な探究の時間 ロボットカー micro:Maqueen 自動運転 MAGP 先生 青森県 造形"><span class="row"><span class="no">09</span><span class="meta">2026</span><span class="meta">Outreach</span><span class="tt"><span class="t">母校での3Dプリンター活用紹介</span><span class="d">八戸北高校で、3Dプリンターと自動運転を紹介した</span></span></span></a></li>
-      <li><a class="item" href="#/works/meetup" data-desc="八戸北高校 母校 交流会 自動運転AIチャレンジ 高校生 2年生 3年生 進路 講演 自動運転ラジコン ライン 実演 デスクトップPC MAGP ポスター 質問 自動車エンジニア 体験"><span class="row"><span class="no">10</span><span class="meta">2026</span><span class="meta">Outreach</span><span class="tt"><span class="t">母校でのAIチャレンジ交流会</span><span class="d">八戸北高校の生徒に、AIチャレンジの楽しさを伝えた</span></span></span></a></li>
-    </ul>
+    <!-- 作品のカード：1枚が1作品（.wc）。data-desc＝検索に使う言葉。分類（.grp）の中の順が、一覧の並び -->
+    <div id="list" class="wlist">
+      <section class="grp" aria-label="自動運転">
+        <h2 class="grp-h">自動運転<small lang="en">Autonomous</small></h2>
+        <ul class="wgrid">
+          <li><a class="wc" href="#/works/ai-challenge" data-desc="Autoware 実車 EVカート 自律走行 Rosbag Pure Pursuit 予選3位 決勝4位 プレゼン賞 プレゼンテーション賞 ベスト4 リーダー NATC Tochigi drive LAB Zenn iASL 岐阜大学 アレックス研究室 コラボ B-CORE 複数台 動画"><span class="wc-ph"><img src="./assets/steps/640/ai-7.jpg" alt="" loading="lazy" decoding="async" style="object-position:38% 26%"></span><span class="wc-tx"><span class="wc-m"><span class="no">01</span><span class="meta">2026</span><span class="meta">Autoware</span></span><span class="wc-t">自動運転AIチャレンジ</span><span class="tags"><span class="tag">大会</span><span class="tag">チーム</span><span class="tag">リーダー</span></span><span class="wc-d">2年連続で決勝ベスト4。学生チームのリーダー</span></span></a></li>
+          <li><a class="wc" href="#/works/monovision-2" data-desc="MAGP TT-02 Raspberry Pi 単眼 カメラ 白線追従 ラジコン PWM DualSense 統合予選7位 決勝進出 GitHub"><span class="wc-ph"><img src="./assets/steps/640/mv-2.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 78%"></span><span class="wc-tx"><span class="wc-m"><span class="no">02</span><span class="meta">2026</span><span class="meta">RC Car</span></span><span class="wc-t">自動運転ラジコンカー Monovision_2</span><span class="tags"><span class="tag">大会</span><span class="tag">ラジコン</span></span><span class="wc-d">第4回 MAGP で統合予選7位、決勝に進出</span></span></a></li>
+          <li><a class="wc" href="#/works/magp-log" data-desc="MAGP 走行ログ 解析 接触 実舵角 対地速度 1,973件 記録"><span class="wc-ph"><img src="./assets/steps/640/log-4.jpg" alt="" loading="lazy" decoding="async" style="object-position:62% 18%"></span><span class="wc-tx"><span class="wc-m"><span class="no">03</span><span class="meta">2026</span><span class="meta">Log Analysis</span></span><span class="wc-t">走行ログの解析</span><span class="tags"><span class="tag">解析</span></span><span class="wc-d">予選での接触の前に何が起きたかを、走行中の記録から調べた</span></span></a></li>
+          <li><a class="wc" href="#/works/openrc-kart" data-desc="OpenRC 自作カート 小型カート 自動運転AIチャレンジ Autoware コミュニティ 実機 3Dプリント AS5600 LiDAR Pico 2 W IMU 製作中 CAD"><span class="wc-ph"><img src="./assets/steps/640/kart-7.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></span><span class="wc-tx"><span class="wc-m"><span class="no">04</span><span class="meta">2026</span><span class="meta">Prototype</span></span><span class="wc-t">小型自動運転カート OpenRC Autonomous Kart</span><span class="tags"><span class="tag">製作中</span><span class="tag">3Dプリント</span></span><span class="wc-d">自動運転AIチャレンジのシステムをそのまま走らせる小型カート。製作中</span></span></a></li>
+        </ul>
+      </section>
+      <section class="grp" aria-label="発信・広報">
+        <h2 class="grp-h">発信・広報<small lang="en">Media</small></h2>
+        <ul class="wgrid">
+          <li><a class="wc" href="#/works/supergt" data-desc="SUPER GT GT300 KONDO RACING 56 GT-R シリーズチャンピオン もてぎ 学生広報 YouTube Instagram リール 動画編集 音声 ノイズ除去 Blender 3Dモデル"><span class="wc-ph"><img src="./assets/steps/640/gt-1.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 62%"></span><span class="wc-tx"><span class="wc-m"><span class="no">05</span><span class="meta">2026</span><span class="meta">PR &amp; Media</span></span><span class="wc-t">SUPER GT 2026 学生広報</span><span class="tags"><span class="tag">広報</span><span class="tag">動画</span></span><span class="wc-d">チャンピオンになった KONDO RACING #56 を取材し、動画で発信</span></span></a></li>
+          <li><a class="wc" href="#/works/media" data-desc="ベストカーWeb 寄稿 ジャパンモビリティショー Bizweek 登壇 東京モビリティ会議 Zenn 記事 八戸北高校 探究 iASL 岐阜大学 アレックス研究室 質問 コラボ 特番 対話するスポーツカー シャコタン 整備士"><span class="wc-ph"><img src="./assets/steps/640/media-2.jpg" alt="" loading="lazy" decoding="async" style="object-position:62% 50%"></span><span class="wc-tx"><span class="wc-m"><span class="no">06</span><span class="meta">2026</span><span class="meta">Media</span></span><span class="wc-t">ベストカーWeb寄稿・JMS Bizweek登壇</span><span class="tags"><span class="tag">寄稿</span><span class="tag">登壇</span></span><span class="wc-d">ベストカーWeb に3本寄稿。ジャパンモビリティショーで登壇</span></span></a></li>
+        </ul>
+      </section>
+      <section class="grp" aria-label="クルマ">
+        <h2 class="grp-h">クルマ<small lang="en">Driving</small></h2>
+        <ul class="wgrid">
+          <li><a class="wc" href="#/works/tsukuba" data-desc="バーチャルからリアルへの道 マツダ 筑波サーキット グランツーリスモ eスポーツ 青森県代表 アジア1位 世界8位 Daily Race C 動画 YouTube"><span class="wc-ph"><img src="./assets/steps/640/tsukuba-2.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 68%"></span><span class="wc-tx"><span class="wc-m"><span class="no">07</span><span class="meta">2025</span><span class="meta">Driving</span></span><span class="wc-t">バーチャルからリアルへの道</span><span class="tags"><span class="tag">eスポーツ</span><span class="tag">実車</span></span><span class="wc-d">マツダのプログラムに選ばれ、筑波サーキットを実車で走った</span></span></a></li>
+          <li><a class="wc" href="#/works/maintenance" data-desc="実車整備 故障診断 ブレーキ 足回り 電装 EV e-POWER 一級自動車工学科 整備士"><span class="wc-ph"><img src="./assets/steps/640/maint-2.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 45%"></span><span class="wc-tx"><span class="wc-m"><span class="no">08</span><span class="meta">2026</span><span class="meta">Automotive</span></span><span class="wc-t">実車整備・故障診断の実習</span><span class="tags"><span class="tag">実習</span><span class="tag">整備</span></span><span class="wc-d">ブレーキ・足回り・電装・EV の点検と故障診断</span></span></a></li>
+        </ul>
+      </section>
+      <section class="grp" aria-label="母校での活動">
+        <h2 class="grp-h">母校での活動<small lang="en">Outreach</small></h2>
+        <ul class="wgrid">
+          <li><a class="wc" href="#/works/outreach" data-desc="八戸北高校 母校 3Dプリンター Bambu Lab P2S 文化祭 体験入学 中学生 展示 授業 総合的な探究の時間 ロボットカー micro:Maqueen 自動運転 MAGP 先生 青森県 造形"><span class="wc-ph"><img src="./assets/steps/640/hs-3.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 58%"></span><span class="wc-tx"><span class="wc-m"><span class="no">09</span><span class="meta">2026</span><span class="meta">Outreach</span></span><span class="wc-t">母校での3Dプリンター活用紹介</span><span class="tags"><span class="tag">母校</span><span class="tag">展示</span></span><span class="wc-d">八戸北高校で、3Dプリンターと自動運転を紹介した</span></span></a></li>
+          <li><a class="wc" href="#/works/meetup" data-desc="八戸北高校 母校 交流会 自動運転AIチャレンジ 高校生 2年生 3年生 進路 講演 自動運転ラジコン ライン 実演 デスクトップPC MAGP ポスター 質問 自動車エンジニア 体験"><span class="wc-ph"><img src="./assets/steps/640/mt-3.jpg" alt="" loading="lazy" decoding="async" style="object-position:53% 50%"></span><span class="wc-tx"><span class="wc-m"><span class="no">10</span><span class="meta">2026</span><span class="meta">Outreach</span></span><span class="wc-t">母校でのAIチャレンジ交流会</span><span class="tags"><span class="tag">母校</span><span class="tag">講演</span></span><span class="wc-d">八戸北高校の生徒に、AIチャレンジの楽しさを伝えた</span></span></a></li>
+        </ul>
+      </section>
+    </div>
     <p id="no-result" class="empty" hidden>該当する作品がありません。</p>
   </section>
 
   <!-- ===== 詳細：自動運転AIチャレンジ（メイン） ===== -->
   <article id="w-ai-challenge" class="view work" hidden>
-    <a class="tbtn back" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M19.5 12H5.5M11 6l-6 6 6 6"/></svg>一覧へ戻る</a>
     <header>
       <p class="label"><time>2025–2026</time> / Autoware</p>
+      <ul class="tags" aria-label="分類"><li class="tag">大会</li><li class="tag">チーム</li><li class="tag">リーダー</li></ul>
       <h1 class="hero"><span class="hero-box">自動運転AIチャレンジ</span></h1>
       <p class="hero">実車のEVカートを自動運転で走らせる大会です。学生チーム NATC Tochigi drive LAB のリーダーとして、2年連続で決勝ベスト4に入りました。</p>
     </header>
@@ -682,6 +882,7 @@ p.hero,.body p,.body li{text-wrap:pretty}
       <div><dt>プレゼンテーション賞</dt><dd>2位</dd></div>
       <div><dt>2026年 決勝</dt><dd>ベスト4</dd></div>
     </dl>
+    <dl class="facts" aria-label="概要"><div><dt>時期</dt><dd>2025–2026</dd></div><div><dt>体制</dt><dd>学生チーム NATC Tochigi drive LAB のリーダー</dd></div><div><dt>取り組み</dt><dd>走行記録の比較・設定値の調整・試す回数を増やす仕組み</dd></div><div><dt>使った技術</dt><dd><ul class="tags in" aria-label="使った技術"><li class="tag">Autoware</li><li class="tag">ROS</li><li class="tag">Rosbag</li><li class="tag">Pure Pursuit</li></ul></dd></div></dl>
     <div class="body">
       <h2>結果</h2>
       <figure>
@@ -749,14 +950,15 @@ p.hero,.body p,.body li{text-wrap:pretty}
         <li><a href="https://zenn.dev/p/iasl" target="_blank" rel="noopener">Zenn：岐阜大学 iASL<span class="sr-only">（新しいタブで開く）</span></a></li>
         <li><a href="https://www.jsae.or.jp/jaaic/index/" target="_blank" rel="noopener">自動運転AIチャレンジ 公式ページ<span class="sr-only">（新しいタブで開く）</span></a></li>
       </ul>
+      <a class="cta" href="#/works">全作品一覧へ戻る<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M4.5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </article>
 
   <!-- ===== 詳細：Monovision_2 ===== -->
   <article id="w-monovision-2" class="view work" hidden>
-    <a class="tbtn back" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M19.5 12H5.5M11 6l-6 6 6 6"/></svg>一覧へ戻る</a>
     <header>
       <p class="label"><time>2026</time> / RC Car</p>
+      <ul class="tags" aria-label="分類"><li class="tag">大会</li><li class="tag">ラジコン</li></ul>
       <h1 class="hero"><span class="hero-box">Monovision_2</span></h1>
       <p class="hero">市販のラジコンカーに Raspberry Pi とカメラを載せ、白線をたどって自動で走るようにした車です。第4回 MAGP で統合予選7位、決勝に進みました。</p>
     </header>
@@ -766,6 +968,7 @@ p.hero,.body p,.body li{text-wrap:pretty}
       <div><dt>ぶつからずに続けて走った周</dt><dd>8周</dd></div>
       <div><dt>いちばん速い周</dt><dd>25.23秒</dd></div>
     </dl>
+    <dl class="facts" aria-label="概要"><div><dt>時期</dt><dd>2026</dd></div><div><dt>大会</dt><dd>第4回 MAGP</dd></div><div><dt>担当</dt><dd>配線・組み込み・プログラムの改良</dd></div><div><dt>使った技術</dt><dd><ul class="tags in" aria-label="使った技術"><li class="tag">Raspberry Pi</li><li class="tag">Picamera2</li><li class="tag">pigpio</li><li class="tag">Codex</li></ul></dd></div></dl>
     <div class="body">
       <h2>つくり</h2>
       <ul>
@@ -797,14 +1000,15 @@ p.hero,.body p,.body li{text-wrap:pretty}
         <li><a href="https://github.com/degawa1013-gif/magp-autonomous-race-20261115" target="_blank" rel="noopener">GitHub：magp-autonomous-race-20261115<span class="sr-only">（新しいタブで開く）</span></a></li>
         <li><a href="#/works/magp-log">予選での接触を調べた「走行ログの解析」</a></li>
       </ul>
+      <a class="cta" href="#/works">全作品一覧へ戻る<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M4.5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </article>
 
   <!-- ===== 詳細：MAGP 予選のログ解析 ===== -->
   <article id="w-magp-log" class="view work" hidden>
-    <a class="tbtn back" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M19.5 12H5.5M11 6l-6 6 6 6"/></svg>一覧へ戻る</a>
     <header>
       <p class="label"><time>2026</time> / Log Analysis</p>
+      <ul class="tags" aria-label="分類"><li class="tag">解析</li></ul>
       <h1 class="hero"><span class="hero-box">走行ログの解析</span></h1>
       <p class="hero">MAGP の予選で車がコースの仕切りに触れた場面を、走行中に保存していた画像と指令の記録から調べました。</p>
     </header>
@@ -813,6 +1017,7 @@ p.hero,.body p,.body li{text-wrap:pretty}
       <div><dt>調べた記録</dt><dd>1,973件</dd></div>
       <div><dt>自動で走っていた時間</dt><dd>261秒</dd></div>
     </dl>
+    <dl class="facts" aria-label="概要"><div><dt>時期</dt><dd>2026</dd></div><div><dt>対象</dt><dd>MAGP 予選の走行記録</dd></div><div><dt>担当</dt><dd>記録の突き合わせ・原因の切り分け</dd></div></dl>
     <div class="body">
       <h2>見えたこと</h2>
       <p>自動で走っていた261秒のあいだに保存された記録1,973件を、順に突き合わせました。接触の少し前に、車のすぐ近くの白線がカメラから見えなくなり、ハンドルの指令はまっすぐに戻り、前へ進む指令はそのまま続いていました。</p>
@@ -831,14 +1036,15 @@ p.hero,.body p,.body li{text-wrap:pretty}
         <li>測れていなかった：実際にタイヤが切れた角度、地面に対する速度、車の位置と向き</li>
       </ul>
       <p>タイヤの実際の角度と速度が分からないので、「車が曲がりきれなかった」のか「白線を見失った」のかを切り分けられませんでした。</p>
+      <a class="cta" href="#/works">全作品一覧へ戻る<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M4.5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </article>
 
   <!-- ===== 詳細：OpenRC Autonomous Kart（製作中） ===== -->
   <article id="w-openrc-kart" class="view work" hidden>
-    <a class="tbtn back" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M19.5 12H5.5M11 6l-6 6 6 6"/></svg>一覧へ戻る</a>
     <header>
       <p class="label"><time>2026</time> / Prototype</p>
+      <ul class="tags" aria-label="分類"><li class="tag">製作中</li><li class="tag">3Dプリント</li></ul>
       <h1 class="hero"><span class="hero-box">OpenRC Autonomous Kart</span></h1>
       <p class="hero">自動運転AIチャレンジのシステムを、そのまま走らせられる小型カートを作っています。コミュニティの誰もが実機にさわれる環境をつくるためです。いまは製作の途中で、3Dプリンターで作った部品を仮に組んでいます。</p>
     </header>
@@ -847,6 +1053,7 @@ p.hero,.body p,.body li{text-wrap:pretty}
       <div><dt>設計した部品</dt><dd>67種類</dd></div>
       <div><dt>いまの段階</dt><dd>仮組み</dd></div>
     </dl>
+    <dl class="facts" aria-label="概要"><div><dt>時期</dt><dd>2026年11月から製作中</dd></div><div><dt>目的</dt><dd>誰もが実機にさわれる環境をつくる</dd></div><div><dt>担当</dt><dd>設計・3Dプリント・仮組み</dd></div><div><dt>使った技術</dt><dd><ul class="tags in" aria-label="使った技術"><li class="tag">CAD</li><li class="tag">3Dプリンター</li><li class="tag">LiDAR</li><li class="tag">Pico 2 W</li><li class="tag">IMU</li><li class="tag">Claude Code</li><li class="tag">Codex</li></ul></dd></div></dl>
     <div class="body">
       <h2>つくり</h2>
       <ul>
@@ -883,14 +1090,15 @@ p.hero,.body p,.body li{text-wrap:pretty}
         <li><a href="#/works/ai-challenge">自動運転AIチャレンジ</a></li>
         <li><a href="https://github.com/degawa1013-gif" target="_blank" rel="noopener">GitHub<span class="sr-only">（新しいタブで開く）</span></a></li>
       </ul>
+      <a class="cta" href="#/works">全作品一覧へ戻る<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M4.5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </article>
 
   <!-- ===== 詳細：SUPER GT 2026 学生広報 ===== -->
   <article id="w-supergt" class="view work" hidden>
-    <a class="tbtn back" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M19.5 12H5.5M11 6l-6 6 6 6"/></svg>一覧へ戻る</a>
     <header>
       <p class="label"><time>2026.10–11</time> / PR &amp; Media</p>
+      <ul class="tags" aria-label="分類"><li class="tag">広報</li><li class="tag">動画</li></ul>
       <h1 class="hero"><span class="hero-box">SUPER GT 2026 学生広報</span></h1>
       <p class="hero">SUPER GT の GT300クラスで2026年のチャンピオンになった KONDO RACING #56 を、学校の学生広報チームとして最終戦のもてぎで取材し、動画で発信しました。</p>
     </header>
@@ -900,6 +1108,7 @@ p.hero,.body p,.body li{text-wrap:pretty}
       <div><dt>Instagram の動画</dt><dd>7本</dd></div>
       <div><dt>YouTube の本編</dt><dd>1本</dd></div>
     </dl>
+    <dl class="facts" aria-label="概要"><div><dt>時期</dt><dd>2026年10–11月</dd></div><div><dt>体制</dt><dd>学校の学生広報チーム</dd></div><div><dt>担当</dt><dd>企画・取材・動画編集</dd></div><div><dt>使った技術</dt><dd><ul class="tags in" aria-label="使った技術"><li class="tag">動画編集</li><li class="tag">AIのノイズ除去</li><li class="tag">Web画面</li><li class="tag">3Dモデル</li></ul></dd></div></dl>
     <div class="body">
       <h2>やったこと</h2>
       <ul>
@@ -934,14 +1143,15 @@ p.hero,.body p,.body li{text-wrap:pretty}
         <li><a href="https://www.youtube.com/@nissanamtc" target="_blank" rel="noopener">YouTube：@nissanamtc<span class="sr-only">（新しいタブで開く）</span></a></li>
         <li><a href="https://www.instagram.com/nissan.amtc/" target="_blank" rel="noopener">Instagram：@nissan.amtc<span class="sr-only">（新しいタブで開く）</span></a></li>
       </ul>
+      <a class="cta" href="#/works">全作品一覧へ戻る<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M4.5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </article>
 
   <!-- ===== 詳細：ベストカーWeb寄稿・JMS Bizweek登壇 ===== -->
   <article id="w-media" class="view work" hidden>
-    <a class="tbtn back" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M19.5 12H5.5M11 6l-6 6 6 6"/></svg>一覧へ戻る</a>
     <header>
       <p class="label"><time>2025–2026</time> / Media</p>
+      <ul class="tags" aria-label="分類"><li class="tag">寄稿</li><li class="tag">登壇</li></ul>
       <h1 class="hero"><span class="hero-box">ベストカーWeb寄稿・JMS Bizweek登壇</span></h1>
       <p class="hero">自動車整備を学ぶ学生が自動運転に挑戦する過程を、記事と登壇で発信しています。</p>
     </header>
@@ -951,6 +1161,7 @@ p.hero,.body p,.body li{text-wrap:pretty}
       <div><dt>登壇</dt><dd>1回</dd></div>
       <div><dt>技術記事</dt><dd>1本</dd></div>
     </dl>
+    <dl class="facts" aria-label="概要"><div><dt>時期</dt><dd>2025–2026</dd></div><div><dt>発信</dt><dd>寄稿3本・登壇1回・技術記事1本</dd></div><div><dt>媒体</dt><dd><ul class="tags in" aria-label="媒体"><li class="tag">ベストカーWeb</li><li class="tag">JMS Bizweek</li><li class="tag">Zenn</li></ul></dd></div></dl>
     <div class="body">
       <h2>登壇</h2>
       <p>2026年10月15日、ジャパンモビリティショー Bizweek 2026 の「東京モビリティ会議2026 with ベストカー」に登壇しました。</p>
@@ -987,14 +1198,15 @@ p.hero,.body p,.body li{text-wrap:pretty}
         <li><a href="https://zenn.dev/degawa/articles/be03defbc51d7c" target="_blank" rel="noopener">Zenn：技術記事<span class="sr-only">（新しいタブで開く）</span></a></li>
         <li><a href="https://zenn.dev/p/iasl" target="_blank" rel="noopener">Zenn：岐阜大学 iASL<span class="sr-only">（新しいタブで開く）</span></a></li>
       </ul>
+      <a class="cta" href="#/works">全作品一覧へ戻る<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M4.5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </article>
 
   <!-- ===== 詳細：バーチャルからリアルへの道 ===== -->
   <article id="w-tsukuba" class="view work" hidden>
-    <a class="tbtn back" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M19.5 12H5.5M11 6l-6 6 6 6"/></svg>一覧へ戻る</a>
     <header>
       <p class="label"><time>2025.04</time> / Driving</p>
+      <ul class="tags" aria-label="分類"><li class="tag">eスポーツ</li><li class="tag">実車</li></ul>
       <h1 class="hero"><span class="hero-box">バーチャルからリアルへの道</span></h1>
       <p class="hero">グランツーリスモの競技を経て、マツダのプログラム「バーチャルからリアルへの道」に選ばれ、筑波サーキットを実車で走りました。</p>
     </header>
@@ -1005,6 +1217,7 @@ p.hero,.body p,.body li{text-wrap:pretty}
       <div><dt>タイム</dt><dd>3'35.317</dd></div>
       <div><dt>青森県代表</dt><dd>2年連続</dd></div>
     </dl>
+    <dl class="facts" aria-label="概要"><div><dt>時期</dt><dd>2023–2025</dd></div><div><dt>大会</dt><dd>全国都道府県対抗eスポーツ選手権 青森県代表</dd></div><div><dt>結果</dt><dd>アジア1位・世界8位</dd></div><div><dt>舞台</dt><dd><ul class="tags in" aria-label="舞台"><li class="tag">グランツーリスモ</li><li class="tag">筑波サーキット</li></ul></dd></div></dl>
     <div class="body">
       <h2>経緯</h2>
       <ul>
@@ -1029,14 +1242,15 @@ p.hero,.body p,.body li{text-wrap:pretty}
         <li><a href="https://www.youtube.com/watch?v=OLDQT9gVgBE" target="_blank" rel="noopener">YouTube：アジア1位の走行<span class="sr-only">（新しいタブで開く）</span></a></li>
         <li><a href="#/works/ai-challenge">自動運転AIチャレンジ</a></li>
       </ul>
+      <a class="cta" href="#/works">全作品一覧へ戻る<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M4.5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </article>
 
   <!-- ===== 詳細：実車整備・故障診断の実習 ===== -->
   <article id="w-maintenance" class="view work" hidden>
-    <a class="tbtn back" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M19.5 12H5.5M11 6l-6 6 6 6"/></svg>一覧へ戻る</a>
     <header>
       <p class="label"><time>2026</time> / Automotive</p>
+      <ul class="tags" aria-label="分類"><li class="tag">実習</li><li class="tag">整備</li></ul>
       <h1 class="hero"><span class="hero-box">実車整備・故障診断の実習</span></h1>
       <p class="hero">日産栃木自動車大学校 一級自動車工学科で、実車の点検・整備と故障診断を学んでいます。</p>
     </header>
@@ -1045,6 +1259,7 @@ p.hero,.body p,.body li{text-wrap:pretty}
       <div><dt>二級整備士 取得予定</dt><dd>2027年</dd></div>
       <div><dt>一級整備士 取得予定</dt><dd>2029年</dd></div>
     </dl>
+    <dl class="facts" aria-label="概要"><div><dt>学校</dt><dd>日産栃木自動車大学校 一級自動車工学科</dd></div><div><dt>範囲</dt><dd>ブレーキ・足回り・電装・EV</dd></div><div><dt>資格</dt><dd>二級は2027年・一級は2029年に取得予定</dd></div></dl>
     <div class="body">
       <h2>実習の範囲</h2>
       <p>ブレーキ・足回り・電装・EV の点検と故障診断に取り組んでいます。</p>
@@ -1057,14 +1272,15 @@ p.hero,.body p,.body li{text-wrap:pretty}
       <ul>
         <li><a href="https://www.nissan-gakuen.ac.jp/tochigi/" target="_blank" rel="noopener">日産栃木自動車大学校<span class="sr-only">（新しいタブで開く）</span></a></li>
       </ul>
+      <a class="cta" href="#/works">全作品一覧へ戻る<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M4.5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </article>
 
   <!-- ===== 詳細：母校での3Dプリンター活用紹介 ===== -->
   <article id="w-outreach" class="view work" hidden>
-    <a class="tbtn back" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M19.5 12H5.5M11 6l-6 6 6 6"/></svg>一覧へ戻る</a>
     <header>
       <p class="label"><time>2026.07–08</time> / Outreach</p>
+      <ul class="tags" aria-label="分類"><li class="tag">母校</li><li class="tag">展示</li></ul>
       <h1 class="hero"><span class="hero-box">母校での3Dプリンター活用紹介</span></h1>
       <p class="hero">母校の八戸北高校で、3Dプリンターと自動運転を紹介しました。文化祭と中学生の体験入学で展示をし、総合的な探究の時間では、自動運転を学ぶ授業を手伝いました。</p>
     </header>
@@ -1073,6 +1289,7 @@ p.hero,.body p,.body li{text-wrap:pretty}
       <div><dt>展示</dt><dd>2回</dd></div>
       <div><dt>伝えた相手</dt><dd>生徒・保護者・先生</dd></div>
     </dl>
+    <dl class="facts" aria-label="概要"><div><dt>時期</dt><dd>2026年7–8月</dd></div><div><dt>立場</dt><dd>卒業生</dd></div><div><dt>内容</dt><dd>展示2回・授業のサポート</dd></div><div><dt>使ったもの</dt><dd><ul class="tags in" aria-label="使ったもの"><li class="tag">3Dプリンター</li><li class="tag">ロボットカー</li><li class="tag">自動運転ラジコン</li></ul></dd></div></dl>
     <div class="body">
       <h2>展示</h2>
       <p>学校に入ったばかりの3Dプリンターを、7月の文化祭と8月の中学生の体験入学で紹介しました。</p>
@@ -1106,14 +1323,15 @@ p.hero,.body p,.body li{text-wrap:pretty}
         <li><a href="#/works/ai-challenge">自動運転AIチャレンジ</a></li>
         <li><a href="#/works/monovision-2">Monovision_2</a></li>
       </ul>
+      <a class="cta" href="#/works">全作品一覧へ戻る<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M4.5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </article>
 
   <!-- ===== 詳細：母校でのAIチャレンジ交流会 ===== -->
   <article id="w-meetup" class="view work" hidden>
-    <a class="tbtn back" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M19.5 12H5.5M11 6l-6 6 6 6"/></svg>一覧へ戻る</a>
     <header>
       <p class="label"><time>2026</time> / Outreach</p>
+      <ul class="tags" aria-label="分類"><li class="tag">母校</li><li class="tag">講演</li></ul>
       <h1 class="hero"><span class="hero-box">母校でのAIチャレンジ交流会</span></h1>
       <p class="hero">母校の八戸北高校で、2・3年生との交流会を開きました。自動運転AIチャレンジの楽しさと、興味を持ったことを続けてきた経験を話し、自動運転のラジコンを走らせて見せました。</p>
     </header>
@@ -1122,6 +1340,7 @@ p.hero,.body p,.body li{text-wrap:pretty}
       <div><dt>参加した生徒</dt><dd>約20名</dd></div>
       <div><dt>質問に来た生徒</dt><dd>2人</dd></div>
     </dl>
+    <dl class="facts" aria-label="概要"><div><dt>時期</dt><dd>2026</dd></div><div><dt>立場</dt><dd>主催</dd></div><div><dt>参加</dt><dd>2・3年生 約20名</dd></div><div><dt>使ったもの</dt><dd><ul class="tags in" aria-label="使ったもの"><li class="tag">自動運転ラジコン</li><li class="tag">デスクトップPC</li><li class="tag">発表資料</li></ul></dd></div></dl>
     <div class="body">
       <h2>話したこと</h2>
       <p>AIの仕組みを細かく説明するよりも、AIで何ができるのか、なぜ面白いと感じたのかを、大会での体験を交えて伝えました。</p>
@@ -1162,6 +1381,7 @@ p.hero,.body p,.body li{text-wrap:pretty}
         <li><a href="#/works/monovision-2">Monovision_2</a></li>
         <li><a href="#/works/outreach">母校での3Dプリンター活用紹介</a></li>
       </ul>
+      <a class="cta" href="#/works">全作品一覧へ戻る<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M4.5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </article>
 
@@ -1330,6 +1550,15 @@ p.hero,.body p,.body li{text-wrap:pretty}
       </section>
 
       <section class="pf-group">
+        <h2 class="pf-h band">AIの使い方</h2>
+        <ul>
+          <li>部品の形のデータ・図面・組み立ての説明書は、Claude Code と Codex で作りました</li>
+          <li>MAGP のラジコンのプログラムの改良にも、Codex を使いました</li>
+          <li>何を測るか、どの部品を使うか、印刷して現物に合わせること、採用するかどうかは、自分で決めています</li>
+        </ul>
+      </section>
+
+      <section class="pf-group">
         <h2 class="pf-h band">使っているもの</h2>
         <ul class="tl tools">
           <li><time>プログラム</time><span>Python・OpenCV</span></li>
@@ -1340,15 +1569,36 @@ p.hero,.body p,.body li{text-wrap:pretty}
         </ul>
       </section>
 
-      <a class="cta" href="#/">作品一覧を見る<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M4.5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="cta" href="#/works">全作品一覧を見る<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M4.5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
+  </section>
+
+  <!-- ===== お知らせ：新しい順。TOP には先頭の3件が出る ===== -->
+  <section id="v-news" class="view" hidden>
+    <header class="pg-head"><p class="label" lang="en">News</p><h1 class="hero"><span class="hero-box">お知らせ</span></h1></header>
+    <ul class="news" id="news-all">
+      <li><a href="https://bestcarweb.jp/feature/column/1686089" target="_blank" rel="noopener"><time datetime="2026-11">2026.11</time><span class="nt">ベストカーWeb に3本目の記事を寄稿<span class="sr-only">（新しいタブで開く）</span></span><span class="nk">寄稿</span></a></li>
+      <li><a href="#/works/monovision-2"><time datetime="2026-11">2026.11</time><span class="nt">第4回 MAGP で統合予選7位、決勝に進出</span><span class="nk">大会</span></a></li>
+      <li><a href="#/works/openrc-kart"><time datetime="2026-11">2026.11</time><span class="nt">小型自動運転カート OpenRC Autonomous Kart の製作を開始</span><span class="nk">製作</span></a></li>
+      <li><a href="#/works/supergt"><time datetime="2026-10">2026.10</time><span class="nt">SUPER GT 最終戦を、学生広報として取材</span><span class="nk">取材</span></a></li>
+      <li><a href="#/works/media"><time datetime="2026-10">2026.10</time><span class="nt">ジャパンモビリティショー Bizweek 2026 に登壇</span><span class="nk">登壇</span></a></li>
+      <li><a href="https://bestcarweb.jp/feature/column/1667344" target="_blank" rel="noopener"><time datetime="2026-10">2026.10</time><span class="nt">ベストカーWeb に2本目の記事を寄稿<span class="sr-only">（新しいタブで開く）</span></span><span class="nk">寄稿</span></a></li>
+      <li><a href="https://bestcarweb.jp/feature/column/1644552" target="_blank" rel="noopener"><time datetime="2026-09">2026.09</time><span class="nt">ベストカーWeb に1本目の記事を寄稿<span class="sr-only">（新しいタブで開く）</span></span><span class="nk">寄稿</span></a></li>
+      <li><a href="#/works/outreach"><time datetime="2026-07">2026.07</time><span class="nt">母校の文化祭と体験入学で、3Dプリンターと自動運転を紹介</span><span class="nk">母校</span></a></li>
+      <li><a href="#/works/meetup"><time datetime="2026">2026</time><span class="nt">母校でAIチャレンジの交流会を開催</span><span class="nk">母校</span></a></li>
+      <li><a href="#/works/ai-challenge"><time datetime="2026">2026</time><span class="nt">自動運転AIチャレンジ、4台が同時に走る決勝でベスト4</span><span class="nk">大会</span></a></li>
+      <li><a href="#/works/ai-challenge"><time datetime="2026">2026</time><span class="nt">岐阜大学 iASL とのコラボ企画を全4戦で実施</span><span class="nk">大会</span></a></li>
+      <li><a href="https://zenn.dev/degawa/articles/be03defbc51d7c" target="_blank" rel="noopener"><time datetime="2025-12">2025.12</time><span class="nt">Zenn に技術記事を公開<span class="sr-only">（新しいタブで開く）</span></span><span class="nk">記事</span></a></li>
+      <li><a href="#/works/tsukuba"><time datetime="2025-04">2025.04</time><span class="nt">マツダ「バーチャルからリアルへの道」で、筑波サーキットを実車で走る</span><span class="nk">実車</span></a></li>
+      <li><a href="#/works/ai-challenge"><time datetime="2025">2025</time><span class="nt">自動運転AIチャレンジで予選3位・決勝4位・プレゼンテーション賞2位</span><span class="nk">大会</span></a></li>
+    </ul>
   </section>
 
   </div>
 </div>
 </main>
 
-<footer class="footer">作ったもの by 出川 貴久</footer>
+<footer class="footer"><nav class="ft-links" aria-label="外部のリンク"><a href="https://github.com/degawa1013-gif" target="_blank" rel="noopener">GitHub<span class="sr-only">（新しいタブで開く）</span></a><a href="https://zenn.dev/degawa" target="_blank" rel="noopener">Zenn<span class="sr-only">（新しいタブで開く）</span></a><a href="https://bestcarweb.jp/feature/column/1644552" target="_blank" rel="noopener">ベストカーWeb<span class="sr-only">（新しいタブで開く）</span></a><a href="https://www.youtube.com/live/0LSKaUfbdlQ" target="_blank" rel="noopener">YouTube<span class="sr-only">（新しいタブで開く）</span></a></nav><p>作ったもの by 出川 貴久</p></footer>
 </div>
 
 <!-- 折り順：詳細・プロフィールの節の見出しの一覧（下のスクリプトが見出しから作る。広い画面だけ表示） -->
@@ -1374,7 +1624,7 @@ p.hero,.body p,.body li{text-wrap:pretty}
 
 <script>
 const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],root=document.documentElement;
-const items=$$('.item'),views=$$('.view'),facets=$$('.fc'),listEl=$('#list'),miuraEl=$('#miura');
+const items=$$('#list .wc'),views=$$('.view'),facets=$$('.fc'),listEl=$('#list'),miuraEl=$('#miura');
 const textMode=()=>root.dataset.motionText;            /* fold（折り紙）| scramble（文字化け）| off */
 const foldOn=()=>root.dataset.motionFold==='on';       /* 折りの動き（シート・鶴・行・写真） */
 const norm=s=>s.normalize('NFKC').toLowerCase();
@@ -1389,7 +1639,7 @@ items.forEach(a=>{
   a.dataset.slug=slug;
   a.dataset.search=norm(a.textContent+' '+(a.dataset.desc||''));
   W[slug]={no:a.querySelector('.no').textContent,title:h1.textContent,cat:metas[1]?metas[1].textContent:'',href:a.getAttribute('href')};
-  const f=document.createElement('span');f.className='flapface';f.setAttribute('aria-hidden','true');f.append(row.cloneNode(true));a.append(f);
+  if(row){const f=document.createElement('span');f.className='flapface';f.setAttribute('aria-hidden','true');f.append(row.cloneNode(true));a.append(f)}
 });
 /* 行の向き（平行四辺形の傾き）は、見えている行だけで交互にする */
 function relean(){let k=0;$$('li',listEl).forEach(li=>{if(li.hidden)return;li.classList.toggle('alt',k%2===1);li.style.setProperty('--i',k++)})}
@@ -1780,6 +2030,7 @@ const BK=(()=>{
     if(talk)TXT.set(ttl,st[i].t,{fast:true});else ttl.textContent=st[i].t;
     prev.setAttribute('aria-disabled',String(i===0));next.setAttribute('aria-disabled',String(i===st.length-1));
     heroL.alt=W[slug].title+'：'+st[i].t;
+    $$('#w-'+slug+' .jn button').forEach((b,k)=>b.setAttribute('aria-current',k===i?'step':'false'));
   }
   function show(k){i=k;setImg(heroL,st[i]);setImg(heroR,st[i]);cap(false)}
   async function go(dir){
@@ -1808,7 +2059,7 @@ const BK=(()=>{
     if(Math.abs(dx)>40){go(dx<0?1:-1);return}
     const r=card.getBoundingClientRect();go(e.clientX<r.left+r.width/2?-1:1);
   });
-  return{open,stop(){epoch++}};
+  return{open,stop(){epoch++},jump(k){if(k>=0&&k<st.length&&k!==i)go(k-i)}};
 })();
 function setHero(slug){
   cardNo.textContent=W[slug].no;
@@ -1848,7 +2099,7 @@ function syncToc(){
 }
 function buildToc(v){
   tocList.textContent='';
-  tocHs=v&&view!=='list'?$$('.body h2',v):[];
+  tocHs=v&&(W[view]||view==='profile')?$$('.body h2',v):[];
   toc.hidden=tocHs.length<2;
   tocHs.forEach(h=>{
     const li=document.createElement('li'),a=document.createElement('a');
@@ -1860,31 +2111,130 @@ function buildToc(v){
 }
 addEventListener('scroll',()=>{if(!toc.hidden&&!tocRaf)tocRaf=requestAnimationFrame(syncToc)},{passive:true});
 
-/* ページ切替（#/ 一覧、#/works/〇〇 詳細、#/profile プロフィール）。古い形式（#works・#profile・#work/〇〇）も受け付ける */
-const OLD=[[/^#works?$/,'#/'],[/^#profile$/,'#/profile'],[/^#work\/([\w-]+)$/,'#/works/$1']];
-let first=true;
+/* ===== 作品ページの「工程」：工程の写真を並べる。押すと、上の写真がその工程に替わる ===== */
+Object.keys(W).forEach(slug=>{
+  const st=STEPS[slug],art=$('#w-'+slug);
+  if(!st||st.length<2||!art)return;
+  const body=art.querySelector('.body'),rel=$$('h2',body).find(h=>h.textContent.trim()==='関連リンク'),cta=body.querySelector('.cta');
+  const h=document.createElement('h2'),ol=document.createElement('ol');
+  h.textContent='工程';ol.className='jn';
+  st.forEach((s,k)=>{
+    const li=document.createElement('li'),b=document.createElement('button'),im=new Image(),t=document.createElement('span'),n=document.createElement('b'),x=document.createElement('span');
+    b.type='button';b.setAttribute('aria-current','false');
+    im.src=stepSrc(s,640);im.alt='';im.loading='lazy';im.decoding='async';im.style.objectPosition=s.pos||'50% 50%';
+    t.className='jt';n.textContent=String(k+1).padStart(2,'0');x.textContent=s.t;t.append(n,x);
+    b.append(im,t);li.append(b);ol.append(li);
+    b.addEventListener('click',()=>{BK.jump(k);holder.scrollIntoView({behavior:foldOn()?'smooth':'auto',block:'start'})});
+  });
+  body.insertBefore(h,rel||cta);body.insertBefore(ol,rel||cta);
+});
+
+/* ===== TOP：主な作品（全作品一覧のカードを写す）と、お知らせの新しい3件 ===== */
+const PICK=['ai-challenge','monovision-2','openrc-kart'];
+PICK.forEach(sl=>{const a=items.find(x=>x.dataset.slug===sl);if(!a)return;const li=document.createElement('li'),c=a.cloneNode(true);c.removeAttribute('data-shown');li.append(c);$('#pickup').append(li)});
+$$('#news-all li').slice(0,3).forEach(li=>$('#news-top').append(li.cloneNode(true)));
+
+/* ===== TOP のターミナル：AIチャレンジの開発を始める流れを打ってみせ、そのあとはコマンドを受け付ける =====
+   出す結果は、作品ページに書いた本当の結果だけ（数字を作らない） */
+const TERM=(()=>{
+  const box=$('#term'),out=$('#term-out'),form=$('#term-form'),inp=$('#term-in');
+  const PS='~/aichallenge$ ';
+  const RESULTS=['2025  予選 3位 / 決勝 4位 / プレゼンテーション賞 2位','2026  4台が同時に走る決勝で ベスト4'];
+  const SCRIPT=[['$','./docker_run.sh dev'],['o','開発用のコンテナを起動しました'],['$','./build_autoware.bash'],['o','Autoware のビルドが終わりました'],['$','./run_evaluation.bash'],['o','[INFO] シミュレーターに接続しました'],['o','[INFO] 自動運転で走行を始めます'],['o','[INFO] 走行記録を保存しました'],['$','cat results.txt'],...RESULTS.map(t=>['r',t]),['c','# help と打つと、ほかのコマンドが出ます']];
+  const scrollEnd=()=>{out.scrollTop=out.scrollHeight};
+  const line=(t,c)=>{const d=document.createElement('div');if(c)d.className=c;d.textContent=t;out.append(d);scrollEnd();return d};
+  const cmdLine=t=>{const d=document.createElement('div'),p=document.createElement('span');p.className='ps';p.textContent=PS;d.append(p,document.createTextNode(t));out.append(d);scrollEnd();return d};
+  const nav=h=>setTimeout(()=>{location.hash=h},foldOn()?380:0);
+  const list=()=>Object.keys(W).map(k=>W[k].no+'  '+W[k].title);
+  const CMDS={
+    help:()=>['ls             作品の一覧','open <番号>    作品を開く 例: open 01','results        自動運転AIチャレンジの結果','whoami         自己紹介','profile        私についてを開く','news           お知らせを開く','clear          画面を消す'],
+    ls:list,works:list,
+    results:()=>RESULTS,
+    whoami:()=>['出川 貴久 / Degawa Takahisa','日産栃木自動車大学校 一級自動車工学科','NATC Tochigi drive LAB リーダー'],
+    profile:()=>{nav('#/profile');return['私についてを開きます']},
+    news:()=>{nav('#/news');return['お知らせを開きます']},
+    clear:()=>{out.textContent='';return[]},
+    open:a=>{
+      const q=a.trim(),k=Object.keys(W).find(k=>k===q||(/^\d+$/.test(q)&&+W[k].no===+q));
+      if(!q)return['open: 番号を入れてください 例: open 01'];
+      if(!k)return['open: '+q+' という作品はありません ls で一覧'];
+      nav(W[k].href);return[W[k].no+' '+W[k].title+' を開きます'];
+    }
+  };
+  let played=false,tk=0;const hist=[];let hi=0;
+  function run(raw){
+    finish();
+    const t=raw.trim();cmdLine(t);if(!t)return;
+    hist.push(t);hi=hist.length;
+    const [c,...a]=t.split(/\s+/),f=CMDS[c.toLowerCase()];
+    (f?f(a.join(' ')):['command not found: '+c+'  help で一覧']).forEach(x=>line(x,'o'));
+  }
+  function printAll(){out.textContent='';SCRIPT.forEach(([k,t])=>k==='$'?cmdLine(t):line(t,k))}
+  function finish(){if(played)return;played=true;tk++;printAll();out.setAttribute('aria-live','polite')}
+  async function start(){
+    if(played||tk)return;
+    if(!foldOn()){finish();return}
+    const my=++tk,ok=()=>my===tk;
+    for(const [k,t] of SCRIPT){
+      if(k==='$'){
+        const d=cmdLine(''),tx=document.createTextNode(''),cur=document.createElement('span');cur.className='cur';d.append(tx,cur);
+        await wait(260);if(!ok())return;
+        for(let n=1;n<=t.length;n++){tx.data=t.slice(0,n);await wait(34+Math.random()*40);if(!ok())return}
+        await wait(200);cur.remove();if(!ok())return;
+      }else{await wait(k==='o'?150:110);if(!ok())return;line(t,k)}
+    }
+    played=true;out.setAttribute('aria-live','polite');
+  }
+  form.addEventListener('submit',e=>{e.preventDefault();run(inp.value);inp.value=''});
+  inp.addEventListener('keydown',e=>{
+    if(e.key==='ArrowUp'&&hist.length){e.preventDefault();hi=Math.max(0,hi-1);inp.value=hist[hi]}
+    else if(e.key==='ArrowDown'&&hist.length){e.preventDefault();hi=Math.min(hist.length,hi+1);inp.value=hist[hi]||''}
+  });
+  inp.addEventListener('focus',finish);
+  box.addEventListener('click',()=>{if(!getSelection().toString()&&matchMedia('(pointer:fine)').matches)inp.focus({preventScroll:true})});
+  $$('.key[data-cmd]').forEach(b=>b.addEventListener('click',()=>run(b.dataset.cmd)));
+  return{start};
+})();
+
+/* パンくず：TOP ＞ 全作品一覧 ＞ 作品名 */
+const crumb=$('#crumb'),crumbOl=crumb.querySelector('ol');
+const NAMES={top:'TOP',list:'全作品一覧',profile:'私について',news:'お知らせ'};
+function setCrumb(key){
+  crumbOl.textContent='';crumb.hidden=key==='top';
+  if(crumb.hidden)return;
+  const parts=[['TOP','#/']];
+  if(W[key])parts.push(['全作品一覧','#/works'],[W[key].title]);else parts.push([NAMES[key]]);
+  parts.forEach(([t,h])=>{
+    const li=document.createElement('li'),e=document.createElement(h?'a':'span');
+    e.textContent=t;if(h)e.href=h;else e.setAttribute('aria-current','page');
+    li.append(e);crumbOl.append(li);
+  });
+}
+
+/* ページ切替（#/ TOP、#/works 全作品一覧、#/works/〇〇 作品、#/profile 私について、#/news お知らせ）。古い形式（#works・#profile・#work/〇〇）も受け付ける */
+const OLD=[[/^#works?$/,'#/works'],[/^#profile$/,'#/profile'],[/^#work\/([\w-]+)$/,'#/works/$1']];
+let first=true,listSeen=false;const T0='出川 貴久 | ポートフォリオ';
+const VIEWS={'':'top',works:'list',profile:'profile',news:'news'};
 function route(){
   const h=location.hash;
   for(const[re,to]of OLD)if(re.test(h)){location.replace(h.replace(re,to));return}
   if(h&&!h.startsWith('#/'))return;
-  const p=h.slice(2),slug=p.startsWith('works/')?p.slice(6):'';
-  const key=W[slug]?slug:p==='profile'?'profile':'list';
+  const p=h.slice(2).replace(/\/$/,''),slug=p.startsWith('works/')?p.slice(6):'';
+  const key=W[slug]?slug:(VIEWS[p]||'top');
   const el=W[key]?$('#w-'+key):$('#v-'+key);
   const changed=view!==key;view=key;
   views.forEach(v=>v.hidden=v!==el);
-  const home=$('#rail-home'),toList=key==='profile',lt=toList?'Works':'Profile',lbl=$('#rail-home-label');
-  home.href=toList?'#/':'#/profile';
-  home.setAttribute('aria-label',toList?'作品一覧':'プロフィール');
-  home.dataset.to=toList?'works':'profile';
-  if(lbl.textContent!==lt)TXT.set(lbl,lt,{fast:true});
+  $$('.tab[data-nav]').forEach(t=>{if(t.dataset.nav===(W[key]?'list':key))t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
   holder.hidden=!W[key];
-  document.title=(W[key]?W[key].title:toList?'プロフィール':'作品一覧')+' | 出川 貴久';
+  setCrumb(key);
+  document.title=key==='top'?T0:(W[key]?W[key].title:NAMES[key])+' | 出川 貴久';
   if(!changed)return;
   setActive(null);resetVideos();scrollTo(0,0);
   if(W[key])setHero(key);else BK.stop();
   if(key==='list'){
     relean();M.layout();
-    if(first){
+    if(!listSeen){
+      listSeen=true;
       /* 最初は、写真とフォントの読み込みを少し待ってから大きく開く（開く途中で読み込みが重ならないように） */
       M.hold(76);
       const imgs=$$('img',miuraEl).map(i=>i.decode?i.decode().catch(()=>{}):0);
@@ -1892,8 +2242,8 @@ function route(){
       const fonts=document.fonts&&document.fonts.load?[300,500].map(w=>document.fonts.load(w+' 16px "Noto Sans JP"',txt).catch(()=>{})):[];
       Promise.race([Promise.all([...imgs,...fonts]),new Promise(r=>setTimeout(r,1200))]).then(()=>setTimeout(()=>{if(view==='list')M.deploy(76,1900)},80));
     }else M.deploy(46,900);
-    if(foldOn()){listEl.classList.remove('is-in');void listEl.offsetWidth;listEl.classList.add('is-in')}
   }
+  if(key==='top')TERM.start();
   first=false;
   buildToc(el);
   observeView(el);
@@ -1904,11 +2254,12 @@ addEventListener('hashchange',route);
 /* 検索：作品名・分類・説明で絞り込む（空白区切りで複数語。一覧以外で打ったら一覧へ戻る）。当てはまらない作品の面は白くかすむ */
 const q=$('#q'),qs=$('#q-status'),none=$('#no-result');
 q.addEventListener('input',()=>{
-  if(view!=='list')location.hash='#/';
+  if(view!=='list')location.hash='#/works';
   const ks=norm(q.value.trim()).split(/\s+/).filter(Boolean);
   hit=new Set();
   items.forEach(a=>{const ok=ks.every(k=>a.dataset.search.includes(k));a.parentElement.hidden=!ok;if(ok)hit.add(a.dataset.slug)});
-  listEl.classList.remove('is-in');relean();relight();
+  $$('.grp',listEl).forEach(g=>g.hidden=!$$('li',g).some(li=>!li.hidden));
+  relean();relight();
   qs.textContent=ks.length?hit.size+'件の作品が見つかりました':'';
   none.hidden=hit.size>0;
 });
@@ -2013,7 +2364,7 @@ const CR=(()=>{
   link.addEventListener('focus',()=>tween(1,1100));
   link.addEventListener('blur',()=>tween(0,900));
   /* 鶴のリンク：一覧を開いているときは、ページの先頭へ戻す（鶴が折り上がる） */
-  link.addEventListener('click',e=>{if(view!=='list')return;e.preventDefault();scrollTo({top:0,behavior:foldOn()?'smooth':'auto'})});
+  link.addEventListener('click',e=>{if(view!=='top')return;e.preventDefault();scrollTo({top:0,behavior:foldOn()?'smooth':'auto'})});
   addEventListener('scroll',onScroll,{passive:true});
   const refresh=()=>{measure();onScroll()};
   addEventListener('resize',refresh);
